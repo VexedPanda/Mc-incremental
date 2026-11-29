@@ -77,12 +77,13 @@ dials for sweeps; `generate.py --model`-style checks are `GEN_OUT=gen.json pytho
 
 The model only steers the pins; the game is checked, so a new dump is needed whenever recipes or values change:
 
-1. Copy `scripts/smoke-test.sh` and run it with `SMOKE_WORK_DIR` set and a hook, after the Pack is installed and
-   before the server boots, that appends `dump.js` and `dump_eu.js` to the work dir's
-   `kubejs/server_scripts/smoke_test.js` and calls `emcPricingDump(server)` and `emcEuDump(server)` first thing in its
-   `runAssertions`.
-2. Strip the log: `grep -oE '(EMCDUMP|FLUIDDUMP|TAGDUMP|RDUMP|EMC Exploit:).*' console.log | xz -9 > dump.txt.xz` and
-   `grep -oE 'EUDUMP.*' console.log | xz -9 > eu.txt.xz`.
+1. Run `SMOKE_EMC_DUMP=1 SMOKE_WORK_DIR=<dir> scripts/smoke-test.sh`: it appends `dump.js` and `dump_eu.js` to the
+   installed smoke test, calls `emcPricingDump(server)` and `emcEuDump(server)` first thing in its `runAssertions`, and
+   writes the stripped dumps to `<dir>/dump.txt.xz` and `<dir>/eu.txt.xz`. Where the Pack's downloads are blocked, run
+   the `Smoke test` workflow on the branch with `emc_dump` ticked instead: it uploads both files and also prints them
+   base64 between `EMCDUMP-B64-BEGIN <file>` and `EMCDUMP-B64-END <file>` lines in the job log (readable through the
+   job-logs API when artifact storage is blocked).
+2. Copy both files here.
 3. `python3 generate.py --write`, `packwiz refresh` in `pack/`, and run the smoke test. Values settle within a few
    runs: the generator reads from the dump what the game leaves at 0 although its inputs have values (one layer per
    run: what is 0 only because an input was is left to the next) and what the game derives for each unlisted fluid (its
