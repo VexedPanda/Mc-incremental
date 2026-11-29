@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/ProjectE/custom_emc.json"
-hash = "bebbd026b1bf54fd57dfa4abbcf30649a06e47fb100b43045ffe08ff73bff200"
+hash = "39bb6187698c98bf39a3634243beaeec7a68f786a6206ca9bef799ebd4a04a62"
 
 [[files]]
 file = "config/ProjectE/mapping.toml"
@@ -26,7 +26,7 @@ hash = "30f63c616328836a8ea0b42e715b60a9ab8f7833732195dad091b5298500ec72"
 
 [[files]]
 file = "kubejs/data/mcincremental_prestige/fluid_emc/fluids.json"
-hash = "f4db7b04fcdd840eac07552ea3bb2daaf28a1294fe7d58f2e67da373d1389de2"
+hash = "63ed85ba8a31ce56ea8640c93ea5958ce04e8dc544e0dc57b0ceb584ef8cb05e"
 
 [[files]]
 file = "kubejs/data/projecte/pe_custom_conversions/metals.json"
