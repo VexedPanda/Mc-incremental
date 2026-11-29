@@ -1,4 +1,4 @@
-# EMC pricing (#55, re-based in #59, #68, #72, #81 and #85)
+# EMC pricing (#55, re-based in #59, #68, #72, #81, #85 and #63)
 
 Generates the Pack's EMC values, `pack/config/ProjectE/custom_emc.json` and
 `pack/kubejs/data/mcincremental_prestige/fluid_emc/fluids.json`, so that every obtainable item and fluid but water has
@@ -20,8 +20,15 @@ pin is the one value no route lowers (the GT recipe mapper never lowers one), so
 rarity-priced material that a GT recipe makes for less, as its guaranteed first output, is pinned at that recipe's cost
 instead (`generate.py`'s `recipe_ceilings()`): its inputs at the game's values plus the recipe's built-in time and EU,
 minus its byproducts, per unit, worked out once the units are pinned (gypsum from apatite, itself rarity-priced:
-8,192 → 58; rutile from bauxite sludge 2,048 → 174) and before the ores that yield it, so they follow. Routes through the material's own products don't count (salt from
-sodium and chlorine, which come from salt), nor do late-tier floors or ProjectE's defaults. A raw material is pinned on its dust or gem only: its ingot, plate and block derive from it (#81), and
+8,192 → 58; rutile from bauxite sludge 2,048 → 174) and before the ores that yield it, so they follow. Routes through the material's own products don't count, nor do late-tier floors or ProjectE's defaults. R1 runs again on the finished model, where a route
+that only looked circular shows as independent (salt from sodium and chlorine: sodium has cheaper sources than salt,
+4,096 → 105); a ceiling found there is kept and the pass re-run, so the ores follow. Stale `game_zero.json` pins that
+the game derives below (#63 groups 1, 4 and 5: sodium nitrite, allyl chloride, PBI, ethylbenzene, tiny blaze dust,
+iridium, depleted UF6, reinforced epoxy, olivine rod) are listed in `hand_values.json`'s `left_to_recipes`, which
+`generate.py` never pins as the game's zeros again. The PGS secondaries (802) and the impure naquadah and naquadria solutions (4,284/B) keep
+their pins: unpinned, the game's share split gives them 3 EMC and 13 EMC/B, R1 then lowers palladium (1,024 → 203)
+and antimony (8,192 → 1,343) through them, and their separations gain more than before. The tiny dark ash pin stays
+too: unpinned, the game leaves it at 0. A raw material is pinned on its dust or gem only: its ingot, plate and block derive from it (#81), and
 ProjectE's own metal defaults (tin, lead, silver, ... at multiples of iron) are gone, as the Pack replaces ProjectE's
 `metals.json` with its vanilla entries (`pack/kubejs/data/projecte/pe_custom_conversions/metals.json`, which
 `emcmodel.py` reads too).
@@ -36,7 +43,7 @@ discovering the tier's materials. `prestiges_per_tier.py` reports it from a dump
 |---|---|
 | `generate.py` | Writes both files (`--write`); without it, prints the report only. |
 | `emcmodel.py` | Offline replay of ProjectE's mapping and the GT recipe mapper's first-output conversions (#52), from a dump. It steers the pins; the game (a dump) is what the reports read. |
-| `hand_values.json` | Hand-set values (with reasons): natural items no recipe makes, ProjectE defaults and the overrides they need, the explicit fluids, the late-tier `floors`, tag pins, and `accepted_exploits` (outputs the smoke test exempts, each with its reason). Edit this, then re-run. |
+| `hand_values.json` | Hand-set values (with reasons): natural items no recipe makes, ProjectE defaults and the overrides they need, the explicit fluids, the late-tier `floors`, tag pins, `left_to_recipes` (stale zero pins the game derives below, never re-pinned) and `accepted_exploits` (outputs the smoke test exempts, each with its reason). Edit this, then re-run. |
 | `rarity.py` → `rarity.json` | Rarity prices: material units per Run in the dimension that yields the most, and their EMC value. `EXPONENT` and `MAX_VALUE` are the dials. |
 | `extract_ores.py` → `ore_counts.json` | Mean blocks per Run area per dimension (ores and every other block), from the research dumps (`../emc-economy.md`, `../dimensions.md`). End areas with too little land are left out. |
 | `extract_yields.py` → `ore_yields.json` | What crushing and processing each ore yields (ore washer and chemical bath routes), and what crushing each rock yields, from a recipe dump. |

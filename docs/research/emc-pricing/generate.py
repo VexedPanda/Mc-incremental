@@ -25,7 +25,7 @@ mapper's first-output conversions offline; the game, read back from a dump, corr
     the game derives it, and this model's estimate of it only values the ores that yield it; so is a rarity-priced
     material a dump shows the game making for less (game_route_units(), #81). Once the units, floors and rocks are
     pinned, a rarity-priced material that a GT recipe makes for less, as its first output, is pinned at that recipe's
-    cost instead (recipe_ceilings(), #63's R1: no route lowers a pin). Each pinned unit is pinned on its dust
+    cost instead (recipe_ceilings(), #63's R1: no route lowers a pin; checked again on the finished model). Each pinned unit is pinned on its dust
     or gem and their small and tiny forms; ingots, nuggets, plates and blocks derive from the dust by recipe (#81).
     A raw ore block is worth 9 raw ores (#81).
  3. Rocks are worth their expected yield (rock dust at the rock's own value plus the chanced byproducts: end stone ->
@@ -33,7 +33,7 @@ mapper's first-output conversions offline; the game, read back from a dump, corr
     ores, impure and pure dusts) is worth what its best route yields, so mining and banking equals processing.
  4. What the game leaves at 0 although a recipe makes it from inputs it values (game_roots(): a recipe it can't map,
     or a share split that gives an output nothing) is pinned at this model's value; game_zero.json keeps those, so
-    re-runs are stable. Items whose cheapest recipe costs below 1 EMC (which ProjectE floors to 0) are pinned at 1.
+    re-runs are stable, except the stale ones hand_values.json lists as left_to_recipes (#63). Items whose cheapest recipe costs below 1 EMC (which ProjectE floors to 0) are pinned at 1.
  5. A filled bucket is pinned at the empty bucket plus its fluid (listed, or the value the game derives for it).
 """
 import json, math, os, re, sys
@@ -121,8 +121,11 @@ class Generator:
         self.rock_dust_values = {}
         zf = os.path.join(HERE, 'game_zero.json')
         gz = json.load(open(zf)) if os.path.exists(zf) else {}
-        self.game_zero = set(gz.get('items', []))  # game_roots() adds this dump's
-        self.game_zero_fluids = set(gz.get('fluids', []))
+        # stale game_zero pins the game derives below (#63 groups 1, 4 and 5): never pinned as roots again
+        lr = self.hand.get('left_to_recipes', {})
+        self.unpinned_items, self.unpinned_fluids = set(lr.get('items', [])), set(lr.get('fluids', []))
+        self.game_zero = set(gz.get('items', [])) - self.unpinned_items  # game_roots() adds this dump's
+        self.game_zero_fluids = set(gz.get('fluids', [])) - self.unpinned_fluids
         self.route_units = dict(gz.get('materials', {}))  # game_route_units() adds this dump's
         self.ceilings = dict(gz.get('ceilings', {}))  # recipe_ceilings() adds this dump's
         self.listed = dict(self.hand['fluids'])
@@ -745,6 +748,8 @@ class Generator:
                 roots.add(out)
         self.game_zero |= {n[2:] for n in roots if n.startswith('i:') and n != 'i:minecraft:air'}
         self.game_zero_fluids |= {n[2:] for n in roots if n.startswith('f:')}
+        self.game_zero -= self.unpinned_items
+        self.game_zero_fluids -= self.unpinned_fluids
         self.log.append('items and fluids the game leaves at 0 from valued inputs (roots): %d this dump, %d kept' % (
             len(roots), len(self.game_zero) + len(self.game_zero_fluids)))
 
@@ -1039,6 +1044,13 @@ class Generator:
         self.game_roots()
         self.game_zero = {k for k in self.game_zero if k in self.items and k != 'minecraft:air'}
         self.one_pass()
+        # R1 again on the finished model (#63): a route through another material's product only shows as
+        # independent of the material once everything else is pinned (salt from sodium and chlorine: sodium has
+        # cheaper sources than salt). A new ceiling is kept and the pass re-run, so the ores that yield it follow.
+        before = dict(self.ceilings)
+        self.recipe_ceilings()
+        if self.ceilings != before:
+            self.one_pass()
         self.models()
         self.bucket_pins(self.solve())
         self.log.append('fluids nothing values (allow-listed): %s' % ' '.join(self.unvalued_fluids))
