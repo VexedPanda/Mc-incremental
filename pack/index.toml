@@ -33,12 +33,16 @@ file = "kubejs/data/projecte/pe_custom_conversions/metals.json"
 hash = "08a756e13546b0ce3db3b648a0e45032f4c57db12b6b6998b4cda533cef2206e"
 
 [[files]]
+file = "kubejs/server_scripts/keep_inventory.js"
+hash = "1d90634c9a3b4845a3d3c44605c7808df56255a490801467e420588931c95d82"
+
+[[files]]
 file = "kubejs/server_scripts/no_free_resources.js"
 hash = "61f1333b39b3988241513cad064788da8e4cd5c296263fa0c735a705a858a66f"
 
 [[files]]
 file = "kubejs/server_scripts/smoke_test.js"
-hash = "d505c252478936c201296ee47d251f7fd5fda89edd550d958dcf315d41055b51"
+hash = "852afde58999276e78751cdf2ead7848aaa61da12645f1e134ebfd91be11a1a0"
 
 [[files]]
 file = "kubejs/startup_scripts/free_resource_items.js"

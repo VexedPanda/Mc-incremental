@@ -679,8 +679,19 @@ const SMOKE_TEST_ASSERTIONS = [
       if (!server.recipeManager.byKey('mcincremental_prestige:emc_barrel').isPresent()) throw 'recipe missing'
       return true
     }
-  }
+  },
   // --- end #42 ---
+
+  // --- keep inventory on death (server_scripts/keep_inventory.js) ---
+  {
+    name: 'keepInventory gamerule is on',
+    check: server => {
+      const rule = Java.loadClass('net.minecraft.world.level.GameRules').RULE_KEEPINVENTORY
+      if (!server.getGameRules().getBoolean(rule)) throw 'keepInventory is false'
+      return true
+    }
+  }
+  // --- end keep inventory ---
 ]
 
 if (JsonIO.read('smoke-test.json') != null) {
