@@ -21,6 +21,10 @@ file = "config/mcincremental_prestige-common.toml"
 hash = "d69cc319f7e0d39b3eabff1f268a9e8d07935730e3a01e20e2e31a63b3f3037e"
 
 [[files]]
+file = "kubejs/assets/gtceu/lang/en_us.json"
+hash = "8d9b965c4da98bcbd773d219a82b7b9c4c1f002df0dc4b213aed6c0833be710b"
+
+[[files]]
 file = "kubejs/client_scripts/hide_free_resources.js"
 hash = "30f63c616328836a8ea0b42e715b60a9ab8f7833732195dad091b5298500ec72"
 
@@ -33,12 +37,16 @@ file = "kubejs/data/projecte/pe_custom_conversions/metals.json"
 hash = "08a756e13546b0ce3db3b648a0e45032f4c57db12b6b6998b4cda533cef2206e"
 
 [[files]]
+file = "kubejs/server_scripts/keep_inventory.js"
+hash = "1d90634c9a3b4845a3d3c44605c7808df56255a490801467e420588931c95d82"
+
+[[files]]
 file = "kubejs/server_scripts/no_free_resources.js"
 hash = "61f1333b39b3988241513cad064788da8e4cd5c296263fa0c735a705a858a66f"
 
 [[files]]
 file = "kubejs/server_scripts/smoke_test.js"
-hash = "d505c252478936c201296ee47d251f7fd5fda89edd550d958dcf315d41055b51"
+hash = "852afde58999276e78751cdf2ead7848aaa61da12645f1e134ebfd91be11a1a0"
 
 [[files]]
 file = "kubejs/startup_scripts/free_resource_items.js"
