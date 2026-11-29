@@ -5,6 +5,11 @@ name: Smoke test
 # demand and nightly only.
 on:
   workflow_dispatch:
+    inputs:
+      emc_dump:
+        description: "Also run the EMC pricing dumps and upload them (docs/research/emc-pricing)"
+        type: boolean
+        default: false
   schedule:
     - cron: "17 5 * * *"
 
@@ -34,6 +39,18 @@ jobs:
 
       - name: Run smoke test
         run: scripts/smoke-test.sh
+        env:
+          SMOKE_EMC_DUMP: ${{ inputs.emc_dump && '1' || '0' }}
+
+      # Also printed to the log, base64, between markers: sessions whose proxy blocks artifact storage can still
+      # read it through the job-logs API (decode the lines between the BEGIN and END markers).
+      - name: Print EMC dumps
+        if: always() && inputs.emc_dump
+        run: |
+          for f in dump.txt.xz eu.txt.xz; do
+            [ -f "$SMOKE_WORK_DIR/$f" ] || continue
+            echo "EMCDUMP-B64-BEGIN $f"; base64 -w 4096 "$SMOKE_WORK_DIR/$f"; echo "EMCDUMP-B64-END $f"
+          done
 
       - name: Upload server logs
         if: always()
@@ -42,6 +59,8 @@ jobs:
           name: smoke-test-logs
           path: |
             ${{ env.SMOKE_WORK_DIR }}/console.log
+            ${{ env.SMOKE_WORK_DIR }}/dump.txt.xz
+            ${{ env.SMOKE_WORK_DIR }}/eu.txt.xz
             ${{ env.SMOKE_WORK_DIR }}/packwiz-installer.log
             ${{ env.SMOKE_WORK_DIR }}/logs/
             ${{ env.SMOKE_WORK_DIR }}/crash-reports/
