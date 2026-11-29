@@ -95,7 +95,7 @@
   ]
  },
  "left_to_recipes": {
-  "why": "Items and fluids an older dump showed at 0 (so game_zero.json pinned them at the offline model's value), which the game now derives, or would if unpinned, for less: their pins held them above a cheaper route and made loops (#63 groups 1, 4 and 5). generate.py never pins them as roots of the game's zeros again (game_roots()); like U-238 (#81), they are left to recipes.",
+  "why": "Items and fluids an older dump showed at 0 (so game_zero.json pinned them at the offline model's value), which the game now derives, or would if unpinned, for less: their pins held them above a cheaper route and made loops (#63 groups 1, 4 and 5). generate.py never pins them as roots of the game's zeros again (game_roots()); like U-238 (#81), they are left to recipes. Chloroform, dichlorobenzene and titanium tetrachloride (#63): the game left them at 0 because the GT recipe mapper gave chlorine no seed value, and chloroform pinned at 283 (its 6 chlorine and methane cost far more) set chlorine at 93 through its electrolysis, in a loop through hydrochloric acid that never settled.",
   "items": [
    "gtceu:sodium_nitrite_dust",
    "gtceu:tiny_blaze_dust",
@@ -108,7 +108,10 @@
    "gtceu:polybenzimidazole",
    "gtceu:ethylbenzene",
    "gtceu:depleted_uranium_hexafluoride",
-   "gtceu:reinforced_epoxy_resin"
+   "gtceu:reinforced_epoxy_resin",
+   "gtceu:chloroform",
+   "gtceu:dichlorobenzene",
+   "gtceu:titanium_tetrachloride"
   ]
  },
  "floors": {
