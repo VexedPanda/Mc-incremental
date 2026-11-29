@@ -1,0 +1,40 @@
+{
+  "parent": "mcincremental:gt/steam/boiler",
+  "display": {
+    "icon": {
+      "id": "gtceu:lp_steam_macerator",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.steam.machine.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.steam.machine.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "gtceu:lp_steam_macerator",
+              "gtceu:lp_steam_forge_hammer",
+              "gtceu:lp_steam_compressor",
+              "gtceu:lp_steam_extractor",
+              "gtceu:lp_steam_alloy_smelter",
+              "gtceu:lp_steam_furnace",
+              "gtceu:lp_steam_rock_crusher",
+              "gtceu:lp_steam_miner"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

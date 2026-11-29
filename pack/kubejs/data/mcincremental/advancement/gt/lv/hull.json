@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/lv/circuit",
+  "display": {
+    "icon": {
+      "id": "gtceu:lv_machine_hull",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.lv.hull.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.lv.hull.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:lv_machine_hull"
+          }
+        ]
+      }
+    }
+  }
+}

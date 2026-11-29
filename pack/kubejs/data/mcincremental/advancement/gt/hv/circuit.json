@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/mv/hull",
+  "display": {
+    "icon": {
+      "id": "gtceu:advanced_integrated_circuit",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.hv.circuit.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.hv.circuit.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#gtceu:circuits/hv"
+          }
+        ]
+      }
+    }
+  }
+}

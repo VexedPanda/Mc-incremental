@@ -192,6 +192,10 @@ fi
 if ! grep -qF "$PASS_MARKER" "$WORK_DIR/console.log"; then
   fail "no '$PASS_MARKER' marker in the server log"
 fi
+# The server drops an advancement it can't parse, or whose parent is missing, and logs it.
+if grep -E "(Parsing error loading custom advancement|Couldn't load advancements).*mcincremental:" "$WORK_DIR/console.log" >&2; then
+  fail "advancements failed to load (see above)"
+fi
 # ProjectE logs "EMC Exploit: ingredients (...) cost X but output value is Y" for every
 # recipe whose output is worth more than its inputs. Fail on any gain >= EXPLOIT_THRESHOLD.
 # Except: making a material with a late-tier floor (docs/research/emc-pricing/hand_values.json "floors", #59) gains

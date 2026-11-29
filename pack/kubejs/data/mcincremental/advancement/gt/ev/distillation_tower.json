@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/ev/hull",
+  "display": {
+    "icon": {
+      "id": "gtceu:distillation_tower",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.ev.distillation_tower.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.ev.distillation_tower.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:distillation_tower"
+          }
+        ]
+      }
+    }
+  }
+}

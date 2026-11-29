@@ -682,6 +682,43 @@ const SMOKE_TEST_ASSERTIONS = [
   },
   // --- end #42 ---
 
+  // --- GregTech Progression advancement tab (kubejs/data/mcincremental/advancement/gt/) ---
+  // A file that fails to parse (bad JSON, an unknown item or tag) or whose parent is missing is dropped by the
+  // server, so every expected advancement must be loaded with its display and parent. smoke-test.sh also fails on
+  // advancement parse errors in the log.
+  {
+    name: 'GregTech Progression advancements are loaded, each with a display and its parent, and no others under gt/',
+    check: server => {
+      const tiers = {
+        steam: ['boiler', 'machine', 'coke_oven', 'primitive_blast_furnace'], ulv: ['circuit'],
+        lv: ['circuit', 'hull', 'electric_blast_furnace'], mv: ['circuit', 'hull'], hv: ['circuit', 'hull', 'vacuum_freezer'],
+        ev: ['circuit', 'hull', 'implosion_compressor', 'distillation_tower'], iv: ['circuit', 'hull', 'assembly_line'],
+        luv: ['circuit', 'hull', 'fusion_reactor'], zpm: ['circuit', 'hull', 'fusion_reactor'], uv: ['circuit', 'hull', 'fusion_reactor']
+      }
+      const expected = ['gt/root']
+      Object.keys(tiers).forEach(tier => tiers[tier].forEach(step => expected.push('gt/' + tier + '/' + step)))
+      const manager = server.getAdvancements()
+      expected.forEach(path => {
+        const holder = manager.get(smokeRL.fromNamespaceAndPath('mcincremental', path))
+        if (holder == null) throw 'mcincremental:' + path + ' not loaded'
+        const adv = holder.value()
+        if (!adv.display().isPresent()) throw 'mcincremental:' + path + ' has no display'
+        if (path != 'gt/root') {
+          if (!adv.parent().isPresent()) throw 'mcincremental:' + path + ' has no parent'
+          const parent = adv.parent().get()
+          if (manager.get(parent) == null) throw 'mcincremental:' + path + ' parent ' + parent + ' not loaded'
+        }
+      })
+      let loaded = 0
+      manager.getAllAdvancements().forEach(holder => {
+        if (holder.id().getNamespace() == 'mcincremental' && holder.id().getPath().startsWith('gt/')) loaded++
+      })
+      if (loaded != expected.length) throw loaded + ' advancements under mcincremental:gt/, expected ' + expected.length
+      return true
+    }
+  },
+  // --- end GregTech Progression advancements ---
+
   // --- keep inventory on death (server_scripts/keep_inventory.js) ---
   {
     name: 'keepInventory gamerule is on',

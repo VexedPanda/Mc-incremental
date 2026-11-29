@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/zpm/hull",
+  "display": {
+    "icon": {
+      "id": "gtceu:crystal_processor_mainframe",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.uv.circuit.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.uv.circuit.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#gtceu:circuits/uv"
+          }
+        ]
+      }
+    }
+  }
+}

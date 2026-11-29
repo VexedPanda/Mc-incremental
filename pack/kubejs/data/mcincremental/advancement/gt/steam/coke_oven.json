@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/steam/machine",
+  "display": {
+    "icon": {
+      "id": "gtceu:coke_oven",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.steam.coke_oven.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.steam.coke_oven.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:coke_oven"
+          }
+        ]
+      }
+    }
+  }
+}

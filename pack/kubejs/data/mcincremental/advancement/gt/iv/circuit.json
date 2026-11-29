@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/ev/hull",
+  "display": {
+    "icon": {
+      "id": "gtceu:quantum_processor_assembly",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.iv.circuit.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.iv.circuit.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#gtceu:circuits/iv"
+          }
+        ]
+      }
+    }
+  }
+}

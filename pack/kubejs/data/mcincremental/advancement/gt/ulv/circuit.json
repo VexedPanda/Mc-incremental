@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/steam/primitive_blast_furnace",
+  "display": {
+    "icon": {
+      "id": "gtceu:vacuum_tube",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.ulv.circuit.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.ulv.circuit.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#gtceu:circuits/ulv"
+          }
+        ]
+      }
+    }
+  }
+}
