@@ -35,6 +35,8 @@
 #   SMOKE_MEMORY     server max heap (default 3G)
 #   SMOKE_PORT       server port (default: a free port assigned by the kernel, so parallel runs never clash)
 #   SMOKE_KEEP       1 keeps a mktemp work dir for inspection
+#   SMOKE_EMC_DUMP   1 also runs the EMC pricing dumps (docs/research/emc-pricing/dump.js and dump_eu.js)
+#                    and writes dump.txt.xz and eu.txt.xz to the work dir (README "Update after a Pack change")
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -121,6 +123,14 @@ log "installing the Pack (server side) from $PACK_DIR"
   -s server "file://$PACK_DIR/pack.toml" > packwiz-installer.log 2>&1) \
   || { tail -n 30 "$WORK_DIR/packwiz-installer.log" >&2; log "FAIL: packwiz-installer failed"; exit 1; }
 
+if [ "${SMOKE_EMC_DUMP:-0}" = 1 ]; then
+  log "adding the EMC pricing dumps"
+  script="$WORK_DIR/kubejs/server_scripts/smoke_test.js"
+  cat "$REPO_ROOT/docs/research/emc-pricing/dump.js" "$REPO_ROOT/docs/research/emc-pricing/dump_eu.js" >> "$script"
+  sed -i 's/^    const runAssertions = () => {$/&\n      emcPricingDump(server); emcEuDump(server)/' "$script"
+  grep -q 'emcPricingDump(server); emcEuDump(server)' "$script" || { log "FAIL: could not hook the EMC dumps"; exit 1; }
+fi
+
 echo "eula=true" > "$WORK_DIR/eula.txt"
 # Start from the Pack's shipped server.properties defaults (view/simulation distance, ...)
 # and only override the keys this test needs.
@@ -153,6 +163,11 @@ set +e
 status=$?
 set -e
 log "server exited with status $status after $(( $(date +%s) - start ))s"
+if [ "${SMOKE_EMC_DUMP:-0}" = 1 ]; then
+  grep -oE '(EMCDUMP|FLUIDDUMP|TAGDUMP|RDUMP|EMC Exploit:).*' "$WORK_DIR/console.log" | xz -9 > "$WORK_DIR/dump.txt.xz" || true
+  grep -oE 'EUDUMP.*' "$WORK_DIR/console.log" | xz -9 > "$WORK_DIR/eu.txt.xz" || true
+  log "EMC dumps written to $WORK_DIR/dump.txt.xz and eu.txt.xz"
+fi
 
 fail() {
   tail -n 40 "$WORK_DIR/console.log" >&2 || true
