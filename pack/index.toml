@@ -21,6 +21,10 @@ file = "config/mcincremental_prestige-common.toml"
 hash = "d69cc319f7e0d39b3eabff1f268a9e8d07935730e3a01e20e2e31a63b3f3037e"
 
 [[files]]
+file = "kubejs/assets/gtceu/lang/en_us.json"
+hash = "8d9b965c4da98bcbd773d219a82b7b9c4c1f002df0dc4b213aed6c0833be710b"
+
+[[files]]
 file = "kubejs/client_scripts/hide_free_resources.js"
 hash = "30f63c616328836a8ea0b42e715b60a9ab8f7833732195dad091b5298500ec72"
 
