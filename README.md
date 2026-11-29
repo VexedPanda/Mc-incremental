@@ -69,6 +69,7 @@ The pack ships `server.properties` with view and simulation distance set to 2.
 - **Prestige:** run `/prestige` (with cheats or op), or craft the **Prestige** item (one dirt, sand or cobblestone), use it once, then sneak-use it within 5 s to confirm. Everything you placed, along with machine and chest contents, is refunded as EMC. Chat shows the EMC gained and the new balance, then you choose where the next Run goes.
 - **Choosing the next Run:** every player sees a row of 3 **Candidate area** cards, each showing its biome, GT ore veins and structures (no coordinates). The first click starts the Run there for everyone. Escape brings the screen back, and **Game menu** reaches the pause menu. `/prestige choose <1-3>` also works, and Prestiging again re-rolls the candidates.
 - **New ores:** ore materials the world hasn't discovered yet, and can already mine with a known pickaxe (or a GT miner), are marked **(new)** in green on the cards and in the chat listing. At most one of the 3 candidates offers nothing new; a set that would have more is re-picked, which can take a few extra seconds. Discover an ore's drop (e.g. raw gold) and it's no longer marked. In a brand-new world with no pickaxe known, nothing is marked.
+- **Guide:** the **GregTech Progression** advancement tab walks you through the tiers, steam to UV: each advancement names what to build next. Advancements are per player and kept across Prestiges.
 - **Death:** you keep your inventory when you die (the `keepInventory` gamerule is switched on whenever the server starts).
 - **Commands for poking around:** `/worldborder get`, and F3 for chunk coordinates.
 
@@ -79,7 +80,7 @@ The pack ships `server.properties` with view and simulation distance set to 2.
 | Path | What |
 |---|---|
 | `pack/` | The [packwiz](https://packwiz.infra.link/) pack. Only this ships to players |
-| `pack/kubejs/` | Recipe removals, EMC data and the smoke-test assertions |
+| `pack/kubejs/` | Recipe removals, EMC data, the GregTech Progression advancements and the smoke-test assertions |
 | `pack/config/` | Mod configs (GregTech, ProjectE EMC pins) |
 | `scripts/smoke-test.sh` | Boots the pack on a headless NeoForge server and fails unless the KubeJS assertions pass |
 | `scripts/check-client-defaults.sh` | Checks the client install's default options |

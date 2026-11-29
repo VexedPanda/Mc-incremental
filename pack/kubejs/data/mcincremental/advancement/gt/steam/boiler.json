@@ -1,0 +1,35 @@
+{
+  "parent": "mcincremental:gt/root",
+  "display": {
+    "icon": {
+      "id": "gtceu:lp_steam_solid_boiler",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.steam.boiler.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.steam.boiler.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "gtceu:lp_steam_solid_boiler",
+              "gtceu:lp_steam_liquid_boiler",
+              "gtceu:lp_steam_solar_boiler"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

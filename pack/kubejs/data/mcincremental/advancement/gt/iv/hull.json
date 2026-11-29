@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/iv/circuit",
+  "display": {
+    "icon": {
+      "id": "gtceu:iv_machine_hull",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.iv.hull.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.iv.hull.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:iv_machine_hull"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/uv/hull",
+  "display": {
+    "icon": {
+      "id": "gtceu:uv_fusion_reactor",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.uv.fusion_reactor.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.uv.fusion_reactor.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:uv_fusion_reactor"
+          }
+        ]
+      }
+    }
+  }
+}

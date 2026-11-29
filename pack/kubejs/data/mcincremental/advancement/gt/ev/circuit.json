@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/hv/hull",
+  "display": {
+    "icon": {
+      "id": "gtceu:micro_processor_computer",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.ev.circuit.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.ev.circuit.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#gtceu:circuits/ev"
+          }
+        ]
+      }
+    }
+  }
+}

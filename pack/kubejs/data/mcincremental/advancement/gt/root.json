@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "gtceu:iron_hammer",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.root.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "gtceu:textures/block/casings/solid/machine_casing_solid_steel.png"
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#gtceu:crafting_tools/hammer"
+          }
+        ]
+      }
+    }
+  }
+}
