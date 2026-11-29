@@ -14,6 +14,10 @@ Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root, created lazily. See `docs/agents/domain.md`.
 
+## Working style
+
+Use workflows and subagents for substantive work, to keep the main conversation's token usage low: delegate exploration, implementation, testing and reviews, and keep the main thread to orchestration and reporting.
+
 ## Pull requests
 
 This is a vibe-coded project: merge PRs yourself as soon as they're pushed, without waiting for review. Open them ready for review (not draft) and squash-merge them into `main`.
