@@ -154,6 +154,8 @@ class Generator:
     def models(self):
         self.game = Model(self.dump, self.listed, 'game', self.jar)
         self.cost = Model(self.dump, self.listed, 'cost', self.jar)
+        # R1's test for routes through a material's own products also sees recipes with only chanced outputs (#63)
+        self.chanced = Model(self.dump, self.listed, 'game', self.jar, chanced=True)
         # ProjectE's defaults for GT items (its metal and gem tags) are gone: the Pack's own metals.json replaces
         # ProjectE's (#81), and emcmodel.py reads it, so GT materials are priced by rarity and recipes only.
         leftover = sorted(k for k in self.game.fixed if k.startswith('i:gtceu:') and re.search(r'_(ingot|gem)$', k))
@@ -575,11 +577,12 @@ class Generator:
                 pinned = {k: p for k, p in self.pins.items() if mat_unit(k) and mat_unit(k)[0] == m}
                 for k, (p, why) in pinned.items():
                     self.pins[k] = (p * dep, why)
-                hi, cost_hi = self.solve(), self.cost.solve(self.fixed())
+                hi, cost_hi = self.chanced.solve(self.fixed()), self.cost.solve(self.fixed())
                 self.pins.update(pinned)
-                cost_val = self.cost.solve(self.fixed())
+                cost_val, lo = self.cost.solve(self.fixed()), self.chanced.solve(self.fixed())
+                # (the game model with recipes making only chanced outputs too: ash makes magnesia without magnesite)
                 moves = lambda k: any(k in v0 and abs(v1.get(k, 0) - v0[k]) > 1e-6 * max(1, v0[k])
-                                      for v0, v1 in ((val, hi), (cost_val, cost_hi)))
+                                      for v0, v1 in ((lo, hi), (cost_val, cost_hi)))
                 for c, rid, inp, byp, n, extra in cands:
                     bad = [k for k in inp if k[:2] not in ('e:', 's:') and (moves(k) or k[2:] in ores)]
                     if bad:  # the route runs through m's own products (or can't be tested)
@@ -1094,7 +1097,7 @@ CUSTOM_EMC_COMMENT = (
     "defaults, or a GT recipe's cost when one makes it for less, #63; ingots, plates and blocks derive from it, #81), the late-tier floors, rocks and every ore-processing form "
     "at their expected yield (a raw ore block at 9 raw ores), what the game can't derive (pinned at a recipe's "
     "ingredient cost), filled buckets (empty bucket + fluid), and the ProjectE tag defaults the Pack overrides (nether "
-    "star, blaze rod). ProjectE and the Prestige mod's GT recipe mapper derive everything else. The Transmutation "
+    "star). ProjectE and the Prestige mod's GT recipe mapper derive everything else. The Transmutation "
     "Tablet is 0: the Prestige mod hands it out. See docs/pocs/poc-1.md.")
 FLUIDS_COMMENT = (
     "EMC per 1000 mB of the fluids the Pack lists, for the Prestige mod (ProjectE can't hold fluid values) and its GT "

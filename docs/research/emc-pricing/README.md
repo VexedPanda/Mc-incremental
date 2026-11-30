@@ -10,9 +10,9 @@ method and its decisions are in `docs/pocs/poc-1.md` ("How EMC values are made")
 
 **The rule (owner decision on #72): pin only what no recipe can make from cheaper things, and let recipes set
 everything else.** Pinned: raw materials (ore products, mob drops and other natural items no recipe creates) at their
-rarity price, the late-tier floors, ProjectE's vanilla defaults (and the overrides where a recipe undercuts one: blaze
-rod, nether star), the explicit fluid values (water, lava, steam, milk, the free fluids per tier, nitrogen at its cost
-from air) and the 0-EMC Transmutation Tablet; plus the plumbing ProjectE needs to see anything at all (ore blocks and processing forms at
+rarity price, the late-tier floors, ProjectE's vanilla defaults (and the override where a recipe undercuts one: the
+nether star), the explicit fluid values (water, lava, steam, milk, raw oil at its rarity price, the free fluids per
+tier, nitrogen at its cost from air) and the 0-EMC Transmutation Tablet; plus the plumbing ProjectE needs to see anything at all (ore blocks and processing forms at
 their yield, filled buckets, what the game leaves at 0 from valued inputs, values below 1 EMC). ProjectE takes the
 cheapest route by itself, so nothing else is capped: `game_caps.json` and #41's hand-set GT fuels are gone, and so are
 the hand pins a recipe derives (steel, wrought iron, GT cobblestone forms, dark concrete, magnesite and magnesia). A
@@ -32,6 +32,30 @@ too: unpinned, the game leaves it at 0. A raw material is pinned on its dust or 
 ProjectE's own metal defaults (tin, lead, silver, ... at multiples of iron) are gone, as the Pack replaces ProjectE's
 `metals.json` with its vanilla entries (`pack/kubejs/data/projecte/pe_custom_conversions/metals.json`, which
 `emcmodel.py` reads too).
+
+**ProjectE defaults a recipe undercuts (#63).** The Pack also replaces ProjectE's `defaults.json`
+(`pack/kubejs/data/projecte/pe_custom_conversions/defaults.json`, read by `emcmodel.py` too) without its values for
+gunpowder (GT's mixers make it for about 33), the ender pearl (imploded from ender pearl dust, about 590), the name tag
+(the assembler, 154) and blaze rods (4 blaze powder compressed, about 1,660; the old 576 hand pin was set before machine
+time counted): a ProjectE default is a pin no recipe lowers, so those recipes gained. Since the Prestige mod v0.11.0,
+GT's vanilla dusts (blaze powder, gunpowder, sugar) keep their route instead of being walked down through their small
+and tiny dusts. Redstone and glowstone keep their defaults (their centrifuges still gain; raising them to what they
+decompose into, or lowering their products, is an owner decision on #63), and so does the clay ball (without it,
+clay dust falls to 5 and clay electrolysis makes lithium and aluminium, pinned, for less than their pins).
+
+**Turbine rotors and other outputs with data components (#63).** ProjectE values a GT recipe's exact output stack (a
+turbine rotor of each material) and, since the Prestige mod v0.11.0, the plain item at its cheapest such stack, so a
+worn rotor (the plain value scaled by its durability) is worth no more than a fresh one. `dump.js` logs each such
+stack's own EMC (`e`), which `audit.py` uses; `emcmodel.py` values the plain item from those recipes too.
+
+**Recipes with only chanced outputs (#63).** Since v0.11.0 the GT mapper lets such a recipe set the price of an output it
+makes for far less than other routes value it (ash's magnesia: 20,441 to about 320, then R1 lowers magnesite, made from
+magnesia, 8,192 to 143, and its ores follow). R1's test for a route through the material's own products uses a model that
+maps those recipes too (each chanced output at the whole cost), so it sees magnesia doesn't come from magnesite.
+
+**Unvalued fluids in the audit (#63).** `audit.py` skips a recipe consuming a fluid with no value (natural gas and light
+oil, which only bedrock fluid deposits hold), as it skips one consuming an unvalued item; only a fluid listed at 0 (water)
+is free.
 
 **Small and tiny dusts (#63).** Since the Prestige mod v0.10.0, crafting 4 small or 9 tiny dusts back into a dust
 no longer sets the dust's price (ProjectE rounded each down and walked dusts to a multiple of 36 below their route,

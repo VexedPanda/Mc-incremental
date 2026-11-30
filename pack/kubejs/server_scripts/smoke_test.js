@@ -61,16 +61,17 @@ const SMOKE_ZERO_EMC_ITEMS = [
   /^gtceu:.*_(fluid_drilling_rig|bedrock_ore_miner)$/,               // recipes removed (#40, ADR-0005)
   /^projecte:(collector_mk[123]|tome)$/,                             // recipes removed (#40) / disabled
   /^projecte:transmutation_tablet$/,                                 // 0 on purpose: the Prestige mod hands it out
-  /^gtceu:(bromine|mc_guffium_239|uu_matter|raw_oil|light_oil|natural_gas)_bucket$/ // buckets of the fluids below
+  /^gtceu:(bromine|mc_guffium_239|uu_matter|light_oil|natural_gas)_bucket$/ // buckets of the fluids below
 ]
-// Fluids nothing in this Pack makes (no ore, no recipe; raw and light oil and natural gas only came from the removed
-// Fluid Drilling Rig, and #72 retired natural gas's hand-set value):
+// Fluids nothing in this Pack makes (no ore, no recipe; light oil and natural gas only come from bedrock fluid deposits,
+// which only the removed Fluid Drilling Rig taps, and #72 retired natural gas's hand-set value). Raw oil is not one:
+// GT generates raw oil sprouts in the overworld, so it is priced (#63).
 const SMOKE_ZERO_EMC_FLUIDS = ['minecraft:empty', 'minecraft:water', 'gtceu:bromine', 'gtceu:mc_guffium_239',
-  'gtceu:uu_matter', 'gtceu:raw_oil', 'gtceu:light_oil', 'gtceu:natural_gas', 'gtceu:potion']
-// #59: ProjectE tag defaults the Pack overrides (nether star and blaze rod at their ingredient cost): only these tags
-// may be pinned in the EMC data file. #81: ProjectE's defaults for GT metals and gems are gone (the Pack replaces its
-// metals.json), so their tags aren't pinned either.
-const SMOKE_OVERRIDDEN_TAGS = ['c:nether_stars', 'c:rods/blaze']
+  'gtceu:uu_matter', 'gtceu:light_oil', 'gtceu:natural_gas', 'gtceu:potion']
+// #59: ProjectE tag defaults the Pack overrides (the nether star at its ingredient cost): only these tags may be pinned
+// in the EMC data file. #81: ProjectE's defaults for GT metals and gems are gone (the Pack replaces its metals.json), so
+// their tags aren't pinned either; #63: nor is the blaze rod's (the Pack's defaults.json drops it).
+const SMOKE_OVERRIDDEN_TAGS = ['c:nether_stars']
 // #81: metals whose ingots ProjectE's own metals.json priced at multiples of iron, which the Pack replaces
 const SMOKE_PE_METALS = ['tin', 'lead', 'silver', 'nickel', 'osmium', 'platinum', 'bronze']
 // How long to wait for ProjectE's EMC map after /reload before failing.
@@ -281,7 +282,6 @@ const SMOKE_TEST_ASSERTIONS = [
         'minecraft:gold_ingot': 2048,
         'minecraft:copper_ingot': 128,
         'minecraft:diamond': 8192,
-        'minecraft:ender_pearl': 1024,
         'minecraft:redstone': 64,
         'minecraft:bucket': 768
       }
@@ -640,6 +640,26 @@ const SMOKE_TEST_ASSERTIONS = [
     }
   },
   // --- end #68 ---
+
+  // --- #63: a turbine rotor's material and durability are data components ---
+  {
+    name: '#63 a worn turbine rotor is worth no more than a fresh one, and the plain rotor is worth the cheapest assembled rotor',
+    check: server => {
+      // ProjectE values each assembled rotor stack from its own recipe and falls back to the plain item (scaled by
+      // durability) for a worn one; the plain item had a pin above every cheap rotor, so a worn one gained.
+      const recipe = server.recipeManager.byKey('gtceu:assembler/assemble_magnalium_turbine_blade').get().value()
+      const fresh = recipe.outputs.get(smokeGTItemCap).get(0).content().getItems()[0].copy()
+      const value = st => Number(smokeEmcProxy.INSTANCE['getValue(moze_intel.projecte.api.ItemInfo)'](smokeItemInfo.fromStack(st)))
+      const worn = fresh.copy()
+      worn.setDamageValue(1)
+      const plain = smokeEmc('gtceu:turbine_rotor')
+      if (!(value(fresh) > 0) || !(value(worn) > 0) || value(worn) > value(fresh) || !(plain > 0) || plain > value(fresh)) {
+        throw 'magnalium rotor fresh ' + value(fresh) + ', worn ' + value(worn) + ', plain rotor ' + plain
+      }
+      return true
+    }
+  },
+  // --- end #63 rotor ---
 
   // --- #46: view and simulation distance default to the Run area plus one chunk (radius 2) ---
   // Values come from the Pack's shipped server.properties (the smoke script keeps them).

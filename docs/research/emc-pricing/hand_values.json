@@ -64,20 +64,15 @@
     "minecraft:wither_skeleton_skull": 8192,
     "minecraft:nether_star": 24772
    }
-  },
-  {
-   "why": "A ProjectE default a GT recipe undercuts (#59): GT synthesises blaze powder from carbon and sulfur (about 147 EMC) and its compressor packs 4 powder into a rod, so ProjectE's 1,536 rod gained about 1,000 EMC per rod. A custom value is the only way to replace a ProjectE default, so the rod is pinned at the 4 powder it is pressed from.",
-   "items": {
-    "minecraft:blaze_rod": 576
-   }
   }
  ],
- "fluids_comment": "Water is the one free fluid (ADR-0005). Lava is ProjectE's default lava bucket (832) minus the empty bucket (768). Steam is nominal (boilers make it from water and fuel, which no recipe maps). Milk is ProjectE's milk bucket (784) minus the empty bucket. Every other fluid is generated; GT's fuels (oil, diesel, gasoline, creosote, ethanol, seed oil, ...) derive from their recipes (#72, retiring #41's hand-set fuels), and natural gas, which only the removed Fluid Drilling Rig made, has no value.",
+ "fluids_comment": "Water is the one free fluid (ADR-0005). Lava is ProjectE's default lava bucket (832) minus the empty bucket (768). Steam is nominal (boilers make it from water and fuel, which no recipe maps). Milk is ProjectE's milk bucket (784) minus the empty bucket. Every other fluid is generated; GT's fuels (oil, diesel, gasoline, creosote, ethanol, seed oil, ...) derive from their recipes (#72, retiring #41's hand-set fuels), and natural gas and light oil, which only the removed Fluid Drilling Rig taps, have no value. Raw oil generates in the overworld (GT's raw oil sprouts, about 87 blocks per Run area, ore_counts.json) and no recipe makes it, so it is pinned at its rarity price (#63): 256 x iron's 1,886.6 units per Run / 87.07, about 5,547, at the nearest power of two, 4,096 per 1000 mB (a lower bound: the count includes flowing blocks).",
  "fluids": {
   "minecraft:water": 0,
   "minecraft:lava": 64,
   "gtceu:steam": 1,
-  "minecraft:milk": 16
+  "minecraft:milk": 16,
+  "gtceu:raw_oil": 4096
  },
  "fluids_at_recipe_cost": {
   "why": "Fluids listed at the cost of the named recipes (#81, #63), the gases made from air (a free fluid). Nitrogen's cheapest route in the game is a gaining one that drives it to nothing: glyceryl trinitrate electrolysis gives it off with hydrogen and oxygen worth more than the trinitrate (#63 group 4), so it came out at 0 to 2 EMC per bucket and moved on every re-run. Carbon dioxide, helium and argon come from the same liquid air distillation: while only nitrogen was listed it carried the whole cost, and once the Prestige mod lowered the largest outputs of gaining recipes (v0.8.0, #63 2a) nothing was left for them (helium 1, carbon dioxide 0). Each recipe's cost (its inputs, listed or else the value the game derives, its machine time and EU, less the other listed fluids and the items it also gives) is split by amount across the fluids listed here that it makes, so each pays its share of the time and EU; a fluid takes the cheapest of its recipes.",
@@ -95,13 +90,14 @@
   ]
  },
  "left_to_recipes": {
-  "why": "Items and fluids an older dump showed at 0 (so game_zero.json pinned them at the offline model's value), which the game now derives, or would if unpinned, for less: their pins held them above a cheaper route and made loops (#63 groups 1, 4 and 5). generate.py never pins them as roots of the game's zeros again (game_roots()); like U-238 (#81), they are left to recipes. Chloroform, dichlorobenzene and titanium tetrachloride (#63): the game left them at 0 because the GT recipe mapper gave chlorine no seed value, and chloroform pinned at 283 (its 6 chlorine and methane cost far more) set chlorine at 93 through its electrolysis, in a loop through hydrochloric acid that never settled.",
+  "why": "Items and fluids an older dump showed at 0 (so game_zero.json pinned them at the offline model's value), which the game now derives, or would if unpinned, for less: their pins held them above a cheaper route and made loops (#63 groups 1, 4 and 5). generate.py never pins them as roots of the game's zeros again (game_roots()); like U-238 (#81), they are left to recipes. Chloroform, dichlorobenzene and titanium tetrachloride (#63): the game left them at 0 because the GT recipe mapper gave chlorine no seed value, and chloroform pinned at 283 (its 6 chlorine and methane cost far more) set chlorine at 93 through its electrolysis, in a loop through hydrochloric acid that never settled. The turbine rotor (#63): one item whose material and durability are data components; the game values each assembled rotor stack from its own recipe and (Prestige mod v0.11.0) the plain item at the cheapest of them, so a pin on the plain item (30,751, from the offline model) made a worn rotor of a cheap material worth far more than it cost. Decalcified bauxite sludge (#63): pinned at 599 per 1000 mB, below its only route (the distillery, about 4,450), so the bauxite sludge centrifuge gained.",
   "items": [
    "gtceu:sodium_nitrite_dust",
    "gtceu:tiny_blaze_dust",
    "gtceu:iridium_dust",
    "gtceu:reinforced_epoxy_resin_dust",
-   "gtceu:olivine_rod"
+   "gtceu:olivine_rod",
+   "gtceu:turbine_rotor"
   ],
   "fluids": [
    "gtceu:allyl_chloride",
@@ -111,7 +107,8 @@
    "gtceu:reinforced_epoxy_resin",
    "gtceu:chloroform",
    "gtceu:dichlorobenzene",
-   "gtceu:titanium_tetrachloride"
+   "gtceu:titanium_tetrachloride",
+   "gtceu:decalcified_bauxite_sludge"
   ]
  },
  "floors": {
@@ -135,10 +132,9 @@
   }
  },
  "tags": {
-  "why": "ProjectE's tag defaults that would still value the tag node above the item that now has a new value (#59): c:nether_stars (owner decision 5) and c:rods/blaze, pinned at the item's value. (ProjectE's GT metal and gem tag defaults are gone: the Pack replaces its metals.json, #81.)",
+  "why": "ProjectE's tag defaults that would still value the tag node above the item that now has a new value (#59): c:nether_stars (owner decision 5), pinned at the item's value. (ProjectE's GT metal and gem tag defaults are gone: the Pack replaces its metals.json, #81; its blaze rod default is gone with its defaults.json, #63.)",
   "tags": {
-   "c:nether_stars": 24772,
-   "c:rods/blaze": 576
+   "c:nether_stars": 24772
   }
  },
  "accepted_exploits": {

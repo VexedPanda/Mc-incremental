@@ -44,6 +44,7 @@ def main(argv):
         items = {k: int(g['val'].get('i:' + k, 0)) for k in items}
         fluids = {f: (v[0], g['listed'].get(v[0], 0), v[2]) for f, v in fluids.items()}
     hand = json.load(open(os.path.join(HERE, 'hand_values.json')))
+    listed_free = g['listed'] if model else hand['fluids']  # fluids listed at 0 (water): free, not unvalued
     floored = sorted(hand.get('floors', {}).get('materials', {}))
     floor_rx = re.compile(r'^gtceu:(hot_|tiny_|small_)?(%s)(_dust|_ingot|_nugget|_block|_gem|_plate|_plasma)?$' % '|'.join(floored))
     fval = {f: v[1] for f, v in fluids.items()}
@@ -69,6 +70,12 @@ def main(argv):
         for x in r['fi']:
             if x['ch'] > 0 and x['ids']:
                 v = min(fval.get(i, 0) for i in x['ids'])
+                # #63: a consumed fluid with no value (natural gas, which nothing in the Pack makes) is unvalued like an
+                # unvalued item, so the recipe is skipped (the game can't map it either); only a fluid listed at 0
+                # (water) is free
+                if v == 0 and not any(listed_free.get(fluids.get(i, (i,))[0]) == 0 for i in x['ids']):
+                    ok = False
+                    break
                 consumed |= v > 0
                 cost += v * x['n'] / 1000
         if not ok:
@@ -82,7 +89,9 @@ def main(argv):
         outs = []
         for x in r['o']:
             if len(x['ids']) == 1:
-                gain += items.get(x['ids'][0], 0) * x['n'] * x['ch'] / x['mx']
+                # #63: a stack carrying data components (a turbine rotor's material) at its own value (dump.js 'e')
+                v = x['e'] if x.get('c') and x.get('e') is not None else items.get(x['ids'][0], 0)
+                gain += v * x['n'] * x['ch'] / x['mx']
                 outs.append(x['ids'][0])
         for x in r['fo']:
             if len(x['ids']) == 1:

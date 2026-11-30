@@ -58,8 +58,9 @@ LARGE_BOILERS = [
 # Recipe generators: recipe type -> (machine item, tier it is available from)
 RECIPE_GENERATORS = {'gtceu:combustion_generator': ('gtceu:lv_combustion', 'LV'), 'gtceu:gas_turbine': ('gtceu:lv_gas_turbine', 'LV'),
                      'gtceu:plasma_generator': ('gtceu:plasma_large_turbine', 'LuV')}
-# Fuels a player can't get: raw oil and light oil only come from the removed Fluid Drilling Rig (ADR-0005, poc-1.md).
-UNOBTAINABLE = {'gtceu:raw_oil', 'gtceu:light_oil'}
+# Fuels a player can't get: light oil only comes from bedrock fluid deposits, which only the removed Fluid Drilling Rig
+# taps (ADR-0005, poc-1.md). Raw oil is not one: GT generates raw oil sprouts in the overworld (#63).
+UNOBTAINABLE = {'gtceu:light_oil'}
 SOLAR_PANELS = [('gtceu:ulv_solar_panel', 'LV', 8), ('gtceu:lv_solar_panel', 'LV', 32)]
 
 
