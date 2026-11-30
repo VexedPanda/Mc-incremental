@@ -14,10 +14,11 @@ mapper's first-output conversions offline; the game, read back from a dump, corr
  1. Fixed values: ProjectE's defaults and hand_values.json (natural items no recipe makes, the overrides of ProjectE
     defaults a recipe undercuts, the 0-EMC Transmutation Tablet). ProjectE's defaults for GT items (its metal and gem
     tags) are gone: the Pack replaces its metals.json with the vanilla entries (#81), and emcmodel.py reads that too.
-    Listed fluids: the hand-set ones (water, lava, steam, milk), the free fluids (from nothing or water alone: gas
-    collectors, the air scrubber, water electrolysis), per tier, anchored at lava's 64 (LAVA_ANCHOR), the fluids
-    hand_values.json lists at a recipe's cost (nitrogen from air, #81) and the floored materials' molten fluids.
-    Every other fluid is left to the Prestige mod's GT recipe mapper, which derives it and publishes the value.
+    Listed fluids: the hand-set ones (water, lava, steam, milk), water in another form (distilled water, ice: nominal),
+    the fluids hand_values.json lists at a recipe's cost (none since #63's gas re-pricing) and the floored materials'
+    molten fluids. Every other fluid is left to the Prestige mod's GT recipe mapper, which derives it and publishes the
+    value: since v0.12.0 it maps a recipe consuming no material at its EU and machine time, so the gases GT makes from
+    nothing or water alone (air, nether air, ender air, carbon monoxide, hydrogen, oxygen) cost their real routes (#63).
  2. Material units (#59): every raw material's dust or gem value comes from rarity (rarity.json) or ProjectE's
     defaults: vanilla materials keep ProjectE's value; every other material takes its rarity price, raised to what
     smelting or decomposing it gives and to its late-tier floor (hand_values.json). A material a recipe makes for less
@@ -79,12 +80,10 @@ ROCK_DUSTS = {'stone': 'minecraft:cobblestone', 'deepslate': 'minecraft:cobbled_
               'tuff': 'minecraft:tuff', 'calcite': 'minecraft:calcite'}
 ROCKS = set(ROCK_DUSTS)
 ROCK_BASE = {'minecraft:deepslate': 'minecraft:cobbled_deepslate'}
-# Free fluids (#59): what GT makes from nothing or from water alone (gas collectors, the air scrubber, water
-# electrolysis) is priced like other resources that are easy to get at the tier that unlocks them, anchored at lava:
-# EMC per 1000 mB = LAVA_ANCHOR * 2^(tier - 1) for the cheapest recipe's voltage tier (LV 64, MV 128, HV 256, ...).
-# Fluids made from these (nitrogen, ammonia, nitric acid, ...) derive from them. Water stays free; distilled water,
-# ice and steam are water in another form and stay nominal.
-LAVA_ANCHOR = 64
+# Free fluids (#59, #63): what GT makes from nothing or from water alone (gas collectors, the air scrubber, water
+# electrolysis) is left to the game, which maps those recipes at their EU and machine time (Prestige mod v0.12.0): air
+# about 6 EMC per 1000 mB, nether air 12, ender air 22. The anchor at lava (64 x 2^(tier - 1)) is gone: it was no
+# route's cost. Water stays free; distilled water, ice and steam are water in another form and stay nominal.
 # What a material unit may be pinned at (owner decision on #72: pin only what no recipe can make from cheaper things):
 # its rarity price (or the cap), raised to what smelting or decomposing it gives, its late-tier floor, or ProjectE's
 # default. A unit a recipe makes for less ('recipe cost', 'composition cost', 'alloy': lead from galena, sodium from
@@ -93,6 +92,9 @@ LAVA_ANCHOR = 64
 PINNED_UNITS = ('rarity', 'rarity cap', 'recipe ceiling', 'smelting floor', 'decomposition floor', 'late-tier floor', 'ProjectE default')
 VANILLA_NUGGETS_UNITS = {'minecraft:gold_nugget': ('gold', 1 / 9), 'minecraft:iron_nugget': ('iron', 1 / 9)}
 WATER_FORMS = {'gtceu:distilled_water': 1, 'gtceu:ice': 1}
+# Gases made from the free fluids that the Pack listed at a recipe's cost before #63: left to the game too, and this
+# model takes the game's value for them (free_fluids()).
+GAME_VALUED_FLUIDS = ['gtceu:nitrogen', 'gtceu:carbon_dioxide', 'gtceu:helium', 'gtceu:argon']
 NOMINAL = 1  # EMC per 1000 mB of a fluid made from water and air alone
 
 
@@ -138,6 +140,8 @@ class Generator:
         self.unpinned_items, self.unpinned_fluids = set(lr.get('items', [])), set(lr.get('fluids', []))
         self.game_zero = set(gz.get('items', [])) - self.unpinned_items  # game_roots() adds this dump's
         self.game_zero_fluids = set(gz.get('fluids', [])) - self.unpinned_fluids
+        # sub_unit() pins a dump with its pins removed showed at 0 (#63), kept while later dumps show only the pin
+        self.sub_unit_kept = set(gz.get('sub_unit', []))
         self.route_units = dict(gz.get('materials', {}))  # game_route_units() adds this dump's
         self.ceilings = dict(gz.get('ceilings', {}))  # recipe_ceilings() adds this dump's
         self.listed = dict(self.hand['fluids'])
@@ -171,6 +175,7 @@ class Generator:
         f.update({'i:' + k: v for k, v in self.hand['items'].items()})
         f.update({'i:' + k: v for k, (v, _) in self.pins.items()})
         f.update(self.model_values)
+        f.update({'f:' + k: v for k, v in getattr(self, 'game_fluids', {}).items()})
         f.update({'f:' + k: v for k, v in self.listed.items() if v > 0})
         return f
 
@@ -879,8 +884,9 @@ class Generator:
         self.log.append('floored molten fluids and plasmas listed: %d' % len(n))
 
     def free_fluids(self):
-        """Fluids GT makes from nothing or from water alone (gas collectors, the air scrubber, water electrolysis)
-        are listed per tier, anchored at lava (LAVA_ANCHOR); see the constant."""
+        """Fluids GT makes from nothing or from water alone (gas collectors, the air scrubber, water electrolysis):
+        only water in another form is listed (nominal); the game prices the others from their recipes' EU and machine
+        time (see the comment on WATER_FORMS)."""
         tiers = {}
         src = lambda i: self.fluids.get(i, (i,))[0]
         for r in self.recipes:
@@ -897,13 +903,20 @@ class Generator:
         self.free_tiers = tiers
         n = []
         for f, t in sorted(tiers.items()):
-            if f in self.hand['fluids']:
+            if f in self.hand['fluids'] or f not in WATER_FORMS:
                 continue
-            v = WATER_FORMS.get(f, LAVA_ANCHOR * 2 ** (t - 1))
-            self.listed[f] = v
-            self.fluid_reasons[f] = 'free fluid: tier %d' % t if f not in WATER_FORMS else 'water in another form'
-            n.append('%s %d' % (f, v))
-        self.log.append('free fluids (from nothing or water alone), per tier: %s' % ', '.join(n))
+            self.listed[f] = WATER_FORMS[f]
+            self.fluid_reasons[f] = 'water in another form'
+            n.append('%s %d' % (f, WATER_FORMS[f]))
+        left = sorted(f for f in tiers if f not in WATER_FORMS and f not in self.hand['fluids'])
+        # This model has no share split, so it can't price these gases as the game does (it would give oxygen a plasma
+        # generator's whole cost): it takes the value the game derives for them, and for the gases made from them that
+        # the Pack used to list (GAME_VALUED_FLUIDS), from the dump. Not written: the game derives them.
+        self.game_fluids = {f: self.fluids[f][1] for f in left + GAME_VALUED_FLUIDS
+                            if f in self.fluids and self.fluids[f][1] > 0}
+        self.log.append('water in another form, listed: %s; free fluids left to the game: %s; game values this model '
+                        'uses for gases: %s' % (', '.join(n), ', '.join(left), ', '.join(
+                            '%s %d' % kv for kv in sorted(self.game_fluids.items()))))
 
     def recipe_cost_fluids(self):
         """Fluids hand_values.json lists at a recipe's cost (fluids_at_recipe_cost: the gases from air, #81, #63): each
@@ -972,25 +985,21 @@ class Generator:
 
     def sub_unit(self):
         """ProjectE floors values at the end, so an item whose cheapest recipe costs less than 1 EMC (a slab cut
-        from 1-EMC stone, glass from sand and a whiff of oxygen) ends up at 0. Pin those at 1 (and those below 5,
-        which the game may cost lower, at their floor)."""
+        from 1-EMC stone, glass from sand and a whiff of oxygen) ends up at 0. Pin those at 1: an item this model costs
+        below 5 that the game shows at 0. Never one the game derives at 1 or more by itself (#63: calcium hydroxide,
+        which this model costs at 1 from a byproduct's remainder, was pinned at 1 while the game derives 42 from
+        quicklime and water, and its electrolysis gained 218): a pin below the game's own value is a loop.
+
+        The evidence is a dump taken without these pins (GEN_NO_SUB_UNIT=1 python3 generate.py --write, then a smoke
+        dump): a pinned item's later dumps only show its pin, so the items such a dump showed at 0 are kept in
+        game_zero.json ('sub_unit') and stay pinned until a dump without the pin shows the game deriving them. An item
+        new since then is pinned only when the dump in hand shows it at 0."""
         n = 0
+        if os.environ.get('GEN_NO_SUB_UNIT'):
+            self.log.append('items whose cheapest recipe costs less than 1 EMC: not pinned (GEN_NO_SUB_UNIT)')
+            return
         for _ in range(20):
             val = self.solve()
-            # Below 5, not 1: the game sometimes finds a cheaper route than this model does (a pin below 5 can't
-            # make 100 EMC even nine at a time). When the dump
-            # was taken from a server running these values, an item it shows at 2 or less that this model costs under
-            # 20 EMC is rounding too (its base is cheaper in the game, e.g. tiny silicon dust from 8-EMC silicon); it
-            # stays pinned on the next run, whose dump shows it at its pin. Only while nine of them gain under 100
-            # EMC at that pin, though: with machine time counted (#68) a tiny dust unpacked from a dust costs well
-            # above its old pin (tiny potash: 17), and pinning it at 1 would let nine of them pack into a dust at a
-            # gain.
-            # A game value that is only this rule's own pin from the last run is no evidence of rounding (#63: small and
-            # tiny dusts pinned at 1 or 2 while ProjectE rounded their dust down kept those pins after the Prestige
-            # mod stopped crafting them back into the dust from setting its price).
-            def game(k):
-                g = self.items.get(k[2:])
-                return None if g is not None and PREVIOUS_PINS.get(k[2:]) == g else g
 
             def from_dust(k):
                 # A small or tiny dust is a quarter or a ninth of its dust in the game (#63: crafting them back no longer
@@ -1002,20 +1011,22 @@ class Generator:
                 return dust is not None and dust >= (4 if m.group(2) == 'small' else 9)
 
             def is_low(k, v):
-                if from_dust(k):
+                if from_dust(k) or v >= 5:
                     return False
-                g = game(k)
-                return v < 5 or (g is not None and g <= 2 and v < 20 and 9 * (v - g) < 100)
+                item = k[2:]
+                g = self.items.get(item)
+                if g is not None and PREVIOUS_PINS.get(item) == g:
+                    # The dump shows only last run's pin: kept if a dump without it showed the item at 0.
+                    return item in self.sub_unit_kept
+                return g is None or g < 1
             low = [k for k, v in val.items() if k.startswith('i:') and is_low(k, v)
                    and k[2:] not in self.hand['items'] and k[2:] not in self.pins]
             if not low:
                 break
             for k in low:
-                g = game(k)
-                v = val[k] if not g else min(val[k], g)
-                if self.pin(k[2:], max(1, math.floor(v)), 'cheapest recipe costs %.3g EMC' % v):
+                if self.pin(k[2:], max(1, math.floor(val[k])), 'cheapest recipe costs %.3g EMC' % val[k]):
                     n += 1
-        self.log.append('items whose cheapest recipe costs less than 1 EMC, pinned at 1: %d' % n)
+        self.log.append('items whose cheapest recipe costs less than 1 EMC (the game shows them at 0), pinned at 1: %d' % n)
 
     def cycle_pins(self, val):
         """Items in a recipe cycle whose byproduct fluid is subtracted on every pass (magnesite -> magnesia + CO2 ->
@@ -1102,11 +1113,10 @@ CUSTOM_EMC_COMMENT = (
 FLUIDS_COMMENT = (
     "EMC per 1000 mB of the fluids the Pack lists, for the Prestige mod (ProjectE can't hold fluid values) and its GT "
     "recipe mapper. GENERATED by docs/research/emc-pricing/generate.py: edit hand_values.json there and re-run it. Water "
-    "is the one free fluid. Lava and milk are ProjectE's bucket values minus the empty bucket, steam is nominal; fluids "
-    "GT makes from nothing or water alone are priced per tier, anchored at lava (LV 64, MV 128, HV 256); nitrogen is "
-    "its cost from air (#81); a floored material's molten fluid is its floor per 144 mB. Every other fluid is "
-    "unlisted: the GT recipe mapper derives it from its recipes (#72). A filled bucket is worth the empty bucket plus "
-    "its fluid (custom_emc.json).")
+    "is the one free fluid. Lava and milk are ProjectE's bucket values minus the empty bucket, steam, distilled water "
+    "and ice are nominal; a floored material's molten fluid is its floor per 144 mB. Every other fluid is unlisted: "
+    "the GT recipe mapper derives it from its recipes (#72), the gases GT makes from nothing or water alone from their "
+    "recipes' EU and machine time (#63). A filled bucket is worth the empty bucket plus its fluid (custom_emc.json).")
 
 
 def write(g):
@@ -1133,7 +1143,11 @@ def write(g):
                    'materials': dict(sorted(g.route_units.items())),
                    'ceilings_comment': 'Rarity-priced materials a GT recipe makes for less (#63 R1, recipe_ceilings()), '
                                        'pinned at that recipe\'s cost as first found.',
-                   'ceilings': dict(sorted(g.ceilings.items()))}, f, indent=1)
+                   'ceilings': dict(sorted(g.ceilings.items())),
+                   'sub_unit_comment': 'Items a dump taken without sub_unit() pins showed at 0 (#63), pinned at 1; '
+                                       'kept while later dumps show only the pin.',
+                   'sub_unit': sorted(k for k, (_, why) in g.pins.items() if why.startswith('cheapest recipe costs'))},
+                  f, indent=1)
         f.write('\n')
     print('wrote %d item values to %s and %d fluid values to %s' % (len(lines), CUSTOM_EMC, len(fl), FLUIDS))
 

@@ -11,8 +11,8 @@ method and its decisions are in `docs/pocs/poc-1.md` ("How EMC values are made")
 **The rule (owner decision on #72): pin only what no recipe can make from cheaper things, and let recipes set
 everything else.** Pinned: raw materials (ore products, mob drops and other natural items no recipe creates) at their
 rarity price, the late-tier floors, ProjectE's vanilla defaults (and the override where a recipe undercuts one: the
-nether star), the explicit fluid values (water, lava, steam, milk, raw oil at its rarity price, the free fluids per
-tier, nitrogen at its cost from air) and the 0-EMC Transmutation Tablet; plus the plumbing ProjectE needs to see anything at all (ore blocks and processing forms at
+nether star), the explicit fluid values (water, lava, steam, milk, raw oil at its rarity price; distilled water and ice
+nominal) and the 0-EMC Transmutation Tablet; plus the plumbing ProjectE needs to see anything at all (ore blocks and processing forms at
 their yield, filled buckets, what the game leaves at 0 from valued inputs, values below 1 EMC). ProjectE takes the
 cheapest route by itself, so nothing else is capped: `game_caps.json` and #41's hand-set GT fuels are gone, and so are
 the hand pins a recipe derives (steel, wrought iron, GT cobblestone forms, dark concrete, magnesite and magnesia). A
@@ -27,8 +27,7 @@ the game derives below (#63 groups 1, 4 and 5: sodium nitrite, allyl chloride, P
 iridium, depleted UF6, reinforced epoxy, olivine rod) are listed in `hand_values.json`'s `left_to_recipes`, which
 `generate.py` never pins as the game's zeros again. The PGS secondaries (802) and the impure naquadah and naquadria solutions (4,284/B) keep
 their pins: unpinned, the game's share split gives them 3 EMC and 13 EMC/B, R1 then lowers palladium (1,024 → 203)
-and antimony (8,192 → 1,343) through them, and their separations gain more than before. The tiny dark ash pin stays
-too: unpinned, the game leaves it at 0. A raw material is pinned on its dust or gem only: its ingot, plate and block derive from it (#81), and
+and antimony (8,192 → 1,343) through them, and their separations gain more than before. A raw material is pinned on its dust or gem only: its ingot, plate and block derive from it (#81), and
 ProjectE's own metal defaults (tin, lead, silver, ... at multiples of iron) are gone, as the Pack replaces ProjectE's
 `metals.json` with its vanilla entries (`pack/kubejs/data/projecte/pe_custom_conversions/metals.json`, which
 `emcmodel.py` reads too).
@@ -47,6 +46,27 @@ clay dust falls to 5 and clay electrolysis makes lithium and aluminium, pinned, 
 turbine rotor of each material) and, since the Prestige mod v0.11.0, the plain item at its cheapest such stack, so a
 worn rotor (the plain value scaled by its durability) is worth no more than a fresh one. `dump.js` logs each such
 stack's own EMC (`e`), which `audit.py` uses; `emcmodel.py` values the plain item from those recipes too.
+
+**Gases, main routes and towers (#63, Prestige mod v0.12.0).** The free fluids are no longer anchored at lava (64 ×
+2^(tier − 1), no route's cost): the mod maps a recipe consuming no material at its EU and machine time, so air is worth
+the gas collector's (6 per 1000 mB), nether air 12, ender air 22, and the gases made from them (hydrogen, oxygen,
+nitrogen, carbon monoxide and dioxide, helium, argon) are unlisted and derived on their real routes; `emcmodel.py`, which
+has no share split, takes the game's values for them from the dump (`generate.py`'s `game_fluids`). The main route owns
+a price (design call 1A): an output some recipe makes as its first output is priced only by such routes, elsewhere a
+byproduct credited at its value, never a remainder; a main route's byproduct with no main route of its own (oxygen) takes
+its part of the cost by amount (air separation: oxygen and nitrogen 59 per 1000 mB); and decomposing a compound never
+lowers what has a main route, so hydrochloric acid and chloroform electrolysis no longer gain. Distillation towers split
+their cost by amount (design call 2A): every fraction costs the same per unit unless another route makes it for less
+(the cracked-fuel towers' fractions at about 200-260 per 1000 mB instead of each at the whole feed: octane 12,596 →
+262); sulfuric gas's stale 1,339 pin is left to recipes. Decomposing a raw material (biotite, potassium feldspar,
+basalt, salt, clay) into elements priced on their own main routes still gains: pricing that is open on #63.
+
+**Sub-unit pins (#63).** `sub_unit()` pins only an item a dump taken without those pins showed at 0 (`GEN_NO_SUB_UNIT=1
+python3 generate.py --write`, then a smoke dump), never one the game derives itself: calcium hydroxide, pinned at 1 while
+the game derives it from quicklime and water (now 67), made its electrolysis gain 218. Re-checked against such a dump:
+287 low pins (4 EMC or less) are gone, as the game derives those items (ash 1 → 183, silicon 3 → 127, saltpeter 2 →
+139). Tiny dark ash's 139 pin (a share of the primitive blast furnace's
+steel) is gone too: once that recipe's steel took its cost less its byproducts, the pin priced steel below iron.
 
 **Recipes with only chanced outputs (#63).** Since v0.11.0 the GT mapper lets such a recipe set the price of an output it
 makes for far less than other routes value it (ash's magnesia: 20,441 to about 320, then R1 lowers magnesite, made from

@@ -1,20 +1,20 @@
 # Prestiges per tier (#59), from dump dump.txt.xz
 
 EMC per Run area when fully mined and banked (ores | other blocks | total):
-  overworld    63,571,389 |    1,416,855 |   64,988,244
-  the_end      18,561,483 |      710,936 |   19,272,419
-  the_nether   31,779,799 |    3,575,616 |   35,355,415
+  overworld    63,198,353 |    1,416,793 |   64,615,146
+  the_end      18,561,029 |      711,494 |   19,272,523
+  the_nether   31,203,034 |    3,575,802 |   34,778,836
 
 | Tier | Kit cost | Net EMC/Run (dimension) | Kit Runs | Discovery Runs | Prestiges |
 |---|---:|---|---:|---:|---:|
-| LV | 270,571 | 6,498,824 (overworld) | 0.0 | 6.3 | **6.4** |
-| MV | 393,176 | 9,677,394 (overworld) | 0.0 | 8.2 | **8.2** |
-| HV | 1,370,792 | 31,927,380 (overworld) | 0.0 | 6.7 | **6.8** |
-| EV | 1,671,312 | 63,713,074 (overworld) | 0.0 | 4.5 | **4.5** |
-| IV | 57,437,136 | 63,713,074 (overworld) | 0.9 | 4.4 | **5.3** |
-| LUV | 266,317,306 | 63,713,074 (overworld) | 4.2 | 2.1 | **6.3** |
-| ZPM | 573,569,288 | 63,713,074 (overworld) | 9.0 | 0.0 | **9.0** |
-| UV | 661,228,087 | 63,713,074 (overworld) | 10.4 | 0.0 | **10.4** |
+| LV | 276,764 | 6,461,515 (overworld) | 0.0 | 6.3 | **6.4** |
+| MV | 406,380 | 9,621,432 (overworld) | 0.0 | 8.2 | **8.2** |
+| HV | 1,343,456 | 31,740,856 (overworld) | 0.0 | 6.7 | **6.8** |
+| EV | 1,670,817 | 63,340,033 (overworld) | 0.0 | 4.5 | **4.5** |
+| IV | 57,415,344 | 63,340,033 (overworld) | 0.9 | 4.4 | **5.3** |
+| LUV | 266,752,594 | 63,340,033 (overworld) | 4.2 | 2.1 | **6.3** |
+| ZPM | 572,799,365 | 63,340,033 (overworld) | 9.0 | 0.0 | **9.0** |
+| UV | 660,688,395 | 63,340,033 (overworld) | 10.4 | 0.0 | **10.4** |
 
 Invariants (kit cost rises with tier; 5-10 Prestiges per tier):
 - EV takes 4.5 Prestiges, outside 5-10

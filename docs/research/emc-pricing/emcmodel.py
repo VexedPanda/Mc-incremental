@@ -351,12 +351,17 @@ class Model:
         if isinstance(sides, str):
             return sides
         inp, out = sides
+        # Like the mapper (Prestige mod v0.12.0, #63), a recipe consuming no material (a gas collector, water
+        # electrolysis) still costs its EU and machine time; one with neither stays unvalued.
         energy = recipe_energy(r, self.eu, self.eu_price)
-        if energy and inp:  # like the mapper, recipes with no consumed input stay unvalued
+        if energy:
             inp['e:' + energy[0]] = int(round(energy[1] * 1000))  # thousandths, like the other amounts
         spent = recipe_time(r, self.time_rate)
-        if spent and inp:  # time, like energy, only where something is consumed
+        if spent:
             inp['s:' + spent[0]] = int(round(spent[1] * 1000))
+        if not inp:
+            return 'no consumed input'
+        inp = {k: v for k, v in inp.items() if v}
         prim = next(iter(out), None)
         if self.chanced and prim is None:
             for x in r['o']:
