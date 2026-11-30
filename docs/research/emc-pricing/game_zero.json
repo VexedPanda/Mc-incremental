@@ -558,7 +558,6 @@
   "gtceu:titanium_crowbar",
   "gtceu:tungsten_carbide_crowbar",
   "gtceu:tungsten_steel_crowbar",
-  "gtceu:turbine_rotor",
   "gtceu:ultimet_crowbar",
   "gtceu:vanadium_steel_crowbar",
   "gtceu:white_borderless_lamp",
@@ -571,7 +570,6 @@
  "fluids": [
   "gtceu:acidic_osmium_solution",
   "gtceu:bio_diesel",
-  "gtceu:decalcified_bauxite_sludge",
   "gtceu:enriched_naquadah_waste",
   "gtceu:impure_enriched_naquadah_solution",
   "gtceu:impure_naquadria_solution",
@@ -595,6 +593,7 @@
   "gallium": 2021,
   "gypsum": 58,
   "lithium": 286,
+  "magnesite": 143,
   "olivine": 88,
   "platinum": 3022,
   "rutile": 174,

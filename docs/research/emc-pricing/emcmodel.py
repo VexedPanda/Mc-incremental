@@ -143,9 +143,15 @@ class Model:
     """Conversions (output node, output count, {ingredient node: amount}, recipe id) over nodes 'i:<item>',
     'f:<source fluid>' (1000 mB) and 'g:<n>' (an ingredient that accepts several items: worth its cheapest)."""
 
-    def __init__(self, dump, listed, mode='game', pe_jar=None):
+    def __init__(self, dump, listed, mode='game', pe_jar=None, chanced=False):
         self.items, self.fluids, self.tags, recipes = dump
         self.mode = mode
+        # game mode only: also map a recipe with only chanced outputs (neither recycling nor decomposition), giving
+        # each chanced output the whole cost over its expected amount. The Prestige mod (v0.11.0, #63) lets such a
+        # recipe set the price of an output it makes for less than other routes value it (ash's magnesia), and never
+        # values an output above that, so this is a route at most as cheap as the game's. Only generate.py's R1 uses
+        # it, to see that a route doesn't run through the material's own products (magnesia from ash, not magnesite).
+        self.chanced = chanced and mode == 'game'
         self.listed = listed  # fluid id -> EMC per 1000 mB, from fluid_emc files
         self.conv = []
         self.groups = {}
@@ -307,8 +313,8 @@ class Model:
                 continue
             if len(x['ids']) != 1:
                 return 'ambiguous output'
-            if x.get('c') and self.mode == 'game':
-                return 'makes a stack with data components'
+            # an output carrying data components (a turbine rotor's material): the game values that stack and, since
+            # the Prestige mod v0.11.0 (#63), the plain item at its cheapest such stack, which this models
             out['i:' + x['ids'][0]] += x['n'] * 1000
         for x in r['fo']:
             if x['ch'] < x['mx']:
@@ -326,7 +332,7 @@ class Model:
                     out[node] = net
                 elif net < 0:
                     inp[node] = -net
-        if not out and (self.mode != 'cost' or not any(x['ch'] < x['mx'] for x in r['o'])):
+        if not out and (not (self.mode == 'cost' or self.chanced) or not any(x['ch'] < x['mx'] for x in r['o'])):
             return 'no output'
         if consumed and not inp:
             return 'consumes only what it makes'
@@ -352,6 +358,12 @@ class Model:
         if spent and inp:  # time, like energy, only where something is consumed
             inp['s:' + spent[0]] = int(round(spent[1] * 1000))
         prim = next(iter(out), None)
+        if self.chanced and prim is None:
+            for x in r['o']:
+                if 0 < x['ch'] < x['mx'] and len(x['ids']) == 1:
+                    n = x['n'] * x['ch'] / x['mx']
+                    self.conv.append(('i:' + x['ids'][0], n, {k: v / 1000 for k, v in inp.items()}, r['id'] + ' (chanced)'))
+            return None
         if self.mode == 'cost':
             # Fallback costs for what the mapper doesn't value: the other guaranteed outputs (byproducts), chanced
             # outputs (at their expected amount), and every output of a decomposition. Each output unit (an item, or

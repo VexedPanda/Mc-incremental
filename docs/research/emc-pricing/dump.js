@@ -5,10 +5,11 @@
 //   EMCDUMP <item> <emc>                         every registered item's EMC
 //   FLUIDDUMP <fluid> src=<source> <emc> bucket=<item>   every fluid, its fluid_emc value and its bucket
 //   TAGDUMP <tag> <item>,<item>,...              every item tag
-//   RDUMP {json}                                 every recipe: inputs, outputs (c: carries data components),
+//   RDUMP {json}                                 every recipe: inputs, outputs (c: carries data components; e: that
+//                                                stack's own EMC, for a GT recipe's),
 //                                                chances (GT) or ingredients (vanilla); GT recipes also carry their
 //                                                duration in ticks (d) and voltage tier (t: 0 ULV, 1 LV, ...)
-// It relies on the smoke test's smokeRegistries, smokeEmc, smokeGTRecipe and smokeGTItemCap.
+// It relies on the smoke test's smokeRegistries, smokeEmc, smokeEmcProxy, smokeItemInfo, smokeGTRecipe and smokeGTItemCap.
 const emcpFluidEmc = Java.loadClass('io.github.vexedpanda.mcincremental.prestige.emc.FluidEmc')
 const emcpFluidCap = Java.loadClass('com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability').CAP
 const emcpRecipeHelper = Java.loadClass('com.gregtechceu.gtceu.api.recipe.RecipeHelper')
@@ -29,7 +30,10 @@ const emcpRecipes = server => {
             let ids = []; let st = sz.getItems(); for (let j = 0; j < st.length; j++) if (!st[j].isEmpty()) ids.push(emcpItemKey(st[j]))
             let cust = ing.getCustomIngredient()
             let comp = false; for (let j = 0; j < st.length; j++) if (!st[j].getComponentsPatch().isEmpty()) comp = true
-            items.push({ ids: ids, n: sz.count(), ch: c.chance(), mx: c.maxChance(), cu: cust == null ? null : String(cust).split("@")[0], c: comp })
+            let o = { ids: ids, n: sz.count(), ch: c.chance(), mx: c.maxChance(), cu: cust == null ? null : String(cust).split("@")[0], c: comp }
+            // #63: a stack carrying data components (a turbine rotor's material) has its own EMC, not its item's
+            if (comp && st.length == 1) o.e = Number(smokeEmcProxy.INSTANCE['getValue(moze_intel.projecte.api.ItemInfo)'](smokeItemInfo.fromStack(st[0])))
+            items.push(o)
           }
           let fc = map.get(emcpFluidCap)
           if (fc != null) for (let k = 0; k < fc.size(); k++) {
