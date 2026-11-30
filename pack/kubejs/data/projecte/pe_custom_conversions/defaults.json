@@ -1,6 +1,6 @@
 {
  "replace": true,
- "comment": "Mc-incremental (#63): replaces ProjectE's defaults.json without its values for gunpowder, the ender pearl, the name tag, blaze rods and the clay ball, and its redstone and glowstone dust tags. A recipe makes the first five from cheaper things (GT's gunpowder mixers, ender pearl dust imploded, the name tag assembler, blaze powder compressed into a rod, mud compressed into clay), and a ProjectE default is a pin no recipe lowers, so those recipes gained; redstone and glowstone were pinned below what their own decomposition yields, so their centrifuges gained, and the Pack pins them at that instead (ADR-0010, docs/research/emc-pricing). Everything else is ProjectE's own defaults.json, unchanged.",
+ "comment": "Mc-incremental (#63): replaces ProjectE's defaults.json without its values for gunpowder, the ender pearl, the name tag, blaze rods, the clay ball, string and wool, and its redstone and glowstone dust tags. A recipe makes the first seven from cheaper things (GT's gunpowder mixers, ender pearl dust imploded, the name tag assembler, blaze powder compressed into a rod, mud compressed into clay, GT's wiremill drawing polycaprolactam into string, about 9, and 4 string crafted into wool), and a ProjectE default is a pin no recipe lowers, so those recipes gained; redstone and glowstone were pinned below what their own decomposition yields, so their centrifuges gained, and the Pack pins them at that instead (ADR-0010, docs/research/emc-pricing). Everything else is ProjectE's own defaults.json, unchanged.",
  "groups": {
   "chainmail": {
    "comment": "Propagate iron armor values to chainmail armor as they are close enough that their difficulties balance out.",
@@ -1662,11 +1662,6 @@
    },
    {
     "type": "projecte:item",
-    "emc_value": 12,
-    "id": "minecraft:string"
-   },
-   {
-    "type": "projecte:item",
     "emc_value": 32,
     "id": "minecraft:rotten_flesh"
    },
@@ -2008,11 +2003,6 @@
     "type": "projecte:item",
     "emc_value": 4,
     "id": "minecraft:mangrove_roots"
-   },
-   {
-    "type": "projecte:item",
-    "emc_value": 48,
-    "tag": "minecraft:wool"
    },
    {
     "type": "projecte:item",

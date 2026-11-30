@@ -70,7 +70,9 @@ Pack's `defaults.json` drops their tags and they are ordinary units raised to th
 (its EU and machine time paid, an unlisted output fluid such as mercury at the game's value; redstone 533,
 glowstone 1,013), pinned on the vanilla item too; a default kept in `defaults.json` is raised the same way
 (amethyst shard 32 → 42, as its electrolysis gives iron dust). The clay ball (16) was above its route from mud (12), so
-the Pack drops it too, and macerating a clay block is clay dust's main route (Prestige mod v0.13.0): clay dust 16 → 5.
+the Pack drops it too, and macerating a clay block is clay dust's main route (Prestige mod v0.13.0): clay dust 16 → 5. String (12) was above GT's wiremill drawing a polycaprolactam ingot into 32 string (about 9 each; it gained 88
+a run), so the Pack drops string and, as 4 string craft into wool, the wool tag (48) too: string 12 → 9, wool 48 → 36,
+and what is made from them (bows, carpets, dyed wool) follows.
 
 **Turbine rotors and other outputs with data components (#63).** ProjectE values a GT recipe's exact output stack (a
 turbine rotor of each material) and, since the Prestige mod v0.11.0, the plain item at its cheapest such stack, so a
@@ -92,7 +94,11 @@ their cost by amount (design call 2A): every fraction costs the same per unit un
 262); sulfuric gas's stale 1,339 pin is left to recipes. Decomposing a raw material (biotite, potassium feldspar,
 basalt, salt, clay) into elements priced on their own main routes gained until v0.13.0: the mod now splits such a
 decomposition by amount (sodium 354 → 29, silicon 127 → 16, oxygen 59 → 16), and a tower's chanced output that has
-a main route is credited, not priced by the tower (ender pearl dust from liquid ender air). Distilled water and ice are
+a main route is credited, not priced by the tower (ender pearl dust from liquid ender air). Such a decomposition credits
+an output (never lowers it) only when the recipe pricing its input consumes it (Prestige mod v0.13.1): ammonia is
+priced from fermented biomass (109 per 1000 mB), far below its synthesis from nitrogen and hydrogen, so electrolysing
+it is a real cheaper route to them and splits by amount (it gained 19 a run while that synthesis locked them):
+nitrogen 59 → 46, hydrogen 25 → 23. Distilled water and ice are
 no longer listed (ADR-0010: only water is free): the game derives distilled water from the steam turbine's condensate
 (about 160 per 1000 mB) and ice from the vacuum freezer (about 19).
 
