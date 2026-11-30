@@ -119,7 +119,7 @@ Of those, gaining 100+ EMC per run: 43
 | 4 | 0 | 4 | - | 5.0 | HV | gtceu:rock_breaker/blackstone |
 | 4 | 0 | 4 | - | 5.0 | HV | gtceu:rock_breaker/basalt |
 
-## Rounding: gaining under 10 EMC per run (ProjectE values whole EMC, so a dust worth a few EMC unpacks into tiny dusts worth 1 each): 34
+## Rounding: gaining under 10 EMC per run (ProjectE values whole EMC, so a dust worth a few EMC unpacks into tiny dusts worth 1 each): 33
 
 | Gain/run | Inputs | Outputs | Ratio | EMC/s | Tier | Recipe |
 |---:|---:|---:|---:|---:|---|---|
@@ -144,7 +144,6 @@ Of those, gaining 100+ EMC per run: 43
 | 4 | 12 | 16 | 1.36 | 8.5 | LV | gtceu:packer/package_granite_tiny_dust |
 | 4 | 12 | 16 | 1.36 | 8.5 | LV | gtceu:packer/package_fireclay_tiny_dust |
 | 4 | 12 | 16 | 1.36 | 8.5 | LV | gtceu:packer/package_diorite_tiny_dust |
-| 4 | 12 | 16 | 1.36 | 8.5 | LV | gtceu:packer/package_concrete_tiny_dust |
 | 4 | 12 | 16 | 1.36 | 8.5 | LV | gtceu:packer/package_clay_tiny_dust |
 | 4 | 12 | 16 | 1.36 | 8.5 | LV | gtceu:packer/package_andesite_tiny_dust |
 | 4 | 11 | 15 | 1.39 | 8.5 | LV | gtceu:packer/package_sugar_small_dust |
