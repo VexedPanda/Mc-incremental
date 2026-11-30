@@ -43,7 +43,7 @@ TIER_NAMES = ['ULV', 'LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV', 'UHV', 'U
 # available by the tier (eu_price.py, rounded down to 4 significant figures), ULV to LuV; a tier past the end takes
 # the last price.
 BUILTIN_TIME_RATE = [2.0 * 2 ** t for t in range(len(TIER_NAMES))]
-BUILTIN_EU_PRICE = [0.006338, 0.006338, 0.003213, 0.001235, 0.0002835, 0.0002835, 9.765625e-05]
+BUILTIN_EU_PRICE = [0.006317, 0.006317, 0.003192, 0.001235, 0.0004671, 0.0004584, 9.765625e-05]
 
 
 def _per_tier(env, builtin):

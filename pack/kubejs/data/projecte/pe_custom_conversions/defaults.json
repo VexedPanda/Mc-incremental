@@ -1,6 +1,6 @@
 {
  "replace": true,
- "comment": "Mc-incremental (#63): replaces ProjectE's defaults.json without its values for gunpowder, the ender pearl, the name tag and blaze rods. A recipe makes each from cheaper things (GT's gunpowder mixers, ender pearl dust imploded, the name tag assembler, blaze powder compressed into a rod), and a ProjectE default is a pin no recipe lowers, so those recipes gained (docs/research/emc-pricing). Everything else is ProjectE's own defaults.json, unchanged.",
+ "comment": "Mc-incremental (#63): replaces ProjectE's defaults.json without its values for gunpowder, the ender pearl, the name tag, blaze rods and the clay ball, and its redstone and glowstone dust tags. A recipe makes the first five from cheaper things (GT's gunpowder mixers, ender pearl dust imploded, the name tag assembler, blaze powder compressed into a rod, mud compressed into clay), and a ProjectE default is a pin no recipe lowers, so those recipes gained; redstone and glowstone were pinned below what their own decomposition yields, so their centrifuges gained, and the Pack pins them at that instead (ADR-0010, docs/research/emc-pricing). Everything else is ProjectE's own defaults.json, unchanged.",
  "groups": {
   "chainmail": {
    "comment": "Propagate iron armor values to chainmail armor as they are close enough that their difficulties balance out.",
@@ -1961,11 +1961,6 @@
    },
    {
     "type": "projecte:item",
-    "emc_value": 16,
-    "id": "minecraft:clay_ball"
-   },
-   {
-    "type": "projecte:item",
     "emc_value": 216,
     "tag": "minecraft:decorated_pot_sherds"
    },
@@ -2033,16 +2028,6 @@
     "type": "projecte:item",
     "emc_value": 8192,
     "tag": "c:gems/diamond"
-   },
-   {
-    "type": "projecte:item",
-    "emc_value": 64,
-    "tag": "c:dusts/redstone"
-   },
-   {
-    "type": "projecte:item",
-    "emc_value": 384,
-    "tag": "c:dusts/glowstone"
    },
    {
     "type": "projecte:item",

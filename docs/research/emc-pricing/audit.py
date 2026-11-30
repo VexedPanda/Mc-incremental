@@ -11,11 +11,13 @@ duration in the dump, no overclocking), one machine gains at least MIN_RATE (def
 machine makes under 18,000 EMC an hour, about 0.03% of what one Run yields (prestiges_per_tier.txt): rounding (tiny
 dusts, planks, 1-EMC stone) and leaks too small to matter.
 
-Four kinds are listed apart:
+Five kinds are listed apart:
 - recipes with no consumed input (rock breaker, gas collector, air scrubber): free resources ADR-0005 allows when their
   EMC is low; their EMC per second is what one machine makes;
 - recipes making a material with a late-tier floor (hand_values.json "floors"): their gain is intended (owner
   decision 3), at the floor's tier;
+- recipes hand_values.json accepts by id (accepted_exploits 'recipes', ADR-0010: a gain that exists only when a
+  chanced or rare output is counted at its full value);
 - recipes gaining under 10 EMC per run: rounding (ProjectE's values are whole EMC; a tiny dust can't be worth less
   than 1);
 - every other gaining recipe: the exploits pricing should fix. The count of those gaining 100+ EMC per run (the
@@ -51,7 +53,8 @@ def main(argv):
     prices = eu_prices()  # #64: EMC_EU_PRICE counts each recipe's EU (iv x ia x duration) as an input
     eu = load_eu() if prices else {}
     rates = time_rates()  # #64: EMC_TIME_RATE counts each recipe's machine time (duration x R at its tier) as an input
-    free, floor_rows, rows, rounding = [], [], [], []
+    accepted = hand.get('accepted_exploits', {}).get('recipes', {})
+    free, floor_rows, rows, rounding, accepted_rows = [], [], [], [], []
     for r in recipes:
         if not r.get('gt'):
             continue
@@ -108,6 +111,8 @@ def main(argv):
             continue
         if floored and any(floor_rx.match(o) for o in outs):
             floor_rows.append(row)
+        elif r['id'] in accepted:
+            accepted_rows.append(row)
         elif gain - cost < 10:
             rounding.append(row)
         else:
@@ -137,8 +142,11 @@ def main(argv):
                                                              ('ULV', 'LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV')})
     print()
     table('Exploits (gaining recipes pricing should fix)', rows)
-    print('Of those, gaining 100+ EMC per run: %d' % sum(1 for r in rows if r[0] >= 100))
+    print('Of those, gaining 100+ EMC per run: %d; their total gain per run: %s' % (
+        sum(1 for r in rows if r[0] >= 100), '{:,.0f}'.format(sum(r[0] for r in rows))))
     print()
+    table('Accepted loops (hand_values.json accepted_exploits recipes, ADR-0010: a chanced or rare output counted at '
+          'full value)', accepted_rows)
     table('Recipes making a floored late-tier material (intended, owner decision 3)', floor_rows)
     table('Recipes with no consumed input (free resources, ADR-0005)', free)
     table('Rounding: gaining under 10 EMC per run (ProjectE values whole EMC, so a dust worth a few EMC unpacks into '

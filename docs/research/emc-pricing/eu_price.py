@@ -59,7 +59,9 @@ LARGE_BOILERS = [
 RECIPE_GENERATORS = {'gtceu:combustion_generator': ('gtceu:lv_combustion', 'LV'), 'gtceu:gas_turbine': ('gtceu:lv_gas_turbine', 'LV'),
                      'gtceu:plasma_generator': ('gtceu:plasma_large_turbine', 'LuV')}
 # Fuels a player can't get: light oil only comes from bedrock fluid deposits, which only the removed Fluid Drilling Rig
-# taps (ADR-0005, poc-1.md). Raw oil is not one: GT generates raw oil sprouts in the overworld (#63).
+# taps (ADR-0005, poc-1.md). Raw oil is not one: GT generates raw oil sprouts in the overworld (#63). A fuel with no
+# value is skipped too (#63: natural gas, which only bedrock fluid deposits hold, has had none since the Prestige mod
+# v0.12.0, and counted as free fuel).
 UNOBTAINABLE = {'gtceu:light_oil'}
 SOLAR_PANELS = [('gtceu:ulv_solar_panel', 'LV', 8), ('gtceu:lv_solar_panel', 'LV', 32)]
 
@@ -114,7 +116,7 @@ def generators(items, fval, recipes, eu):
     for rtype, (machine, tier) in RECIPE_GENERATORS.items():
         for r in by_type.get(rtype, []):
             made = eu.get(r['id'], (0, 0, None))[1]
-            if not made or not r['fi'] or r['fi'][0]['ids'][0] in UNOBTAINABLE:
+            if not made or not r['fi'] or r['fi'][0]['ids'][0] in UNOBTAINABLE or not fval.get(r['fi'][0]['ids'][0]):
                 continue
             x = r['fi'][0]
             back = sum(fval.get(o['ids'][0], 0) * o['n'] / 1000 for o in r['fo'])  # plasma comes back as gas
@@ -179,7 +181,7 @@ def timed_generators(items, fval, recipes, eu):
     for rtype in RECIPE_GENERATORS:
         for r in by_type.get(rtype, []):
             made = eu.get(r['id'], (0, 0, None))[1]
-            if not made or not r['fi'] or r['fi'][0]['ids'][0] in UNOBTAINABLE:
+            if not made or not r['fi'] or r['fi'][0]['ids'][0] in UNOBTAINABLE or not fval.get(r['fi'][0]['ids'][0]):
                 continue
             x = r['fi'][0]
             back = sum(fval.get(o['ids'][0], 0) * o['n'] / 1000 for o in r['fo'])
