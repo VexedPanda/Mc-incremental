@@ -85,15 +85,22 @@
   ]
  },
  "left_to_recipes": {
-  "why": "Items and fluids an older dump showed at 0 (so game_zero.json pinned them at the offline model's value), which the game now derives, or would if unpinned, for less: their pins held them above a cheaper route and made loops (#63 groups 1, 4 and 5). generate.py never pins them as roots of the game's zeros again (game_roots()); like U-238 (#81), they are left to recipes. Chloroform, dichlorobenzene and titanium tetrachloride (#63): the game left them at 0 because the GT recipe mapper gave chlorine no seed value, and chloroform pinned at 283 (its 6 chlorine and methane cost far more) set chlorine at 93 through its electrolysis, in a loop through hydrochloric acid that never settled. The turbine rotor (#63): one item whose material and durability are data components; the game values each assembled rotor stack from its own recipe and (Prestige mod v0.11.0) the plain item at the cheapest of them, so a pin on the plain item (30,751, from the offline model) made a worn rotor of a cheap material worth far more than it cost. Decalcified bauxite sludge (#63): pinned at 599 per 1000 mB, below its only route (the distillery, about 4,450), so the bauxite sludge centrifuge gained. Sulfuric gas (#63 design call 2A): pinned at 1,339 per 1000 mB, the whole-feed value an old dump froze from a distillery, above what the heavy oil tower makes it for, so that tower could not be split; towers now split their cost by amount. Tiny dark ash (#63 design call 1A): pinned at 139, a share of the primitive blast furnace's steel recipe, far above its own route (unpacking dark ash, under 1 EMC a tiny dust, so sub_unit() pins it at 1); once the main route owns the price, that recipe's steel takes its cost less its byproducts, and the pin priced steel below iron.",
+  "why": "Items and fluids an older dump showed at 0 (so game_zero.json pinned them at the offline model's value), which the game now derives, or would if unpinned, for less: their pins held them above a cheaper route and made loops (#63 groups 1, 4 and 5). generate.py never pins them as roots of the game's zeros again (game_roots()); like U-238 (#81), they are left to recipes. Chloroform, dichlorobenzene and titanium tetrachloride (#63): the game left them at 0 because the GT recipe mapper gave chlorine no seed value, and chloroform pinned at 283 (its 6 chlorine and methane cost far more) set chlorine at 93 through its electrolysis, in a loop through hydrochloric acid that never settled. The turbine rotor (#63): one item whose material and durability are data components; the game values each assembled rotor stack from its own recipe and (Prestige mod v0.11.0) the plain item at the cheapest of them, so a pin on the plain item (30,751, from the offline model) made a worn rotor of a cheap material worth far more than it cost. Decalcified bauxite sludge (#63): pinned at 599 per 1000 mB, below its only route (the distillery, about 4,450), so the bauxite sludge centrifuge gained. Sulfuric gas (#63 design call 2A): pinned at 1,339 per 1000 mB, the whole-feed value an old dump froze from a distillery, above what the heavy oil tower makes it for, so that tower could not be split; towers now split their cost by amount. Tiny dark ash (#63 design call 1A): pinned at 139, a share of the primitive blast furnace's steel recipe, far above its own route (unpacking dark ash, under 1 EMC a tiny dust, so sub_unit() pins it at 1); once the main route owns the price, that recipe's steel takes its cost less its byproducts, and the pin priced steel below iron. The PGS separation's secondaries (palladium raw, inert metal mixture, rarest metal mixture; #102, ADR-0010): pinned at 790 as a share of PGS separation, their only route, they alone were worth more than the recipe, which gained 6,320 a run; the GT mapper now splits that recipe by amount. Tiny aluminium, tiny sodium and small and tiny silicon dust (#101): pinned from an old dump at a share of their dust's old price, they lagged behind the dust once it fell; the game values a small or tiny dust at its share of the dust.",
   "items": [
-   "gtceu:sodium_nitrite_dust",
-   "gtceu:tiny_blaze_dust",
+   "gtceu:inert_metal_mixture_dust",
    "gtceu:iridium_dust",
-   "gtceu:reinforced_epoxy_resin_dust",
    "gtceu:olivine_rod",
-   "gtceu:turbine_rotor",
-   "gtceu:tiny_dark_ash_dust"
+   "gtceu:palladium_raw_dust",
+   "gtceu:rarest_metal_mixture_dust",
+   "gtceu:reinforced_epoxy_resin_dust",
+   "gtceu:small_silicon_dust",
+   "gtceu:sodium_nitrite_dust",
+   "gtceu:tiny_aluminium_dust",
+   "gtceu:tiny_blaze_dust",
+   "gtceu:tiny_dark_ash_dust",
+   "gtceu:tiny_silicon_dust",
+   "gtceu:tiny_sodium_dust",
+   "gtceu:turbine_rotor"
   ],
   "fluids": [
    "gtceu:allyl_chloride",
@@ -107,6 +114,20 @@
    "gtceu:decalcified_bauxite_sludge",
    "gtceu:sulfuric_gas"
   ]
+ },
+ "joint_main_routes": {
+  "why": "GT recipes that are the Main route of several outputs at once, chanced or not first (#102, ADR-0010: a Main route is where the item is the intended product, so this is a declared list, not a heuristic). generate.py's R1 (recipe_ceilings()) pins each named raw material at no more than its share, by expected amount, of the recipe's cost (inputs, EU and machine time) less its other outputs at their own prices; recomputed from each dump. The light rare earth sludge sift makes cerium, neodymium and lanthanum (0.75 dust a run; the sludge has no other use), so neodymium's rarity pin (2,048, worth 655 a run at its 32%) no longer exceeds the whole cost. The bauxite sludge centrifuge makes rutile and gallium (0.9 a run; gallium has no ore of its own): their kept ceilings (2,021 and 174) were found from a circular route and an older sludge price.",
+  "recipes": {
+   "gtceu:electromagnetic_separator/sift_light_rare_earth_sludge": [
+    "gtceu:cerium_dust",
+    "gtceu:neodymium_dust",
+    "gtceu:lanthanum_dust"
+   ],
+   "gtceu:centrifuge/bauxite_sludge_centrifuge": [
+    "gtceu:rutile_dust",
+    "gtceu:gallium_dust"
+   ]
+  }
  },
  "floors": {
   "why": "Late-tier floors (owner decision 3, #59): minimum EMC for the dust and ingot of each tier's new materials, tuned with prestiges_per_tier.py so every tier takes 5-10 Prestiges and each tier's kit costs more than the last: EV titanium (2,048, the rarity price of its rutile; the bauxite chain otherwise makes rutile so cheap that the titanium EV hull undercuts the stainless HV hull); IV tungsten; LuV ruthenium, rhodium, indium and HSS-E; ZPM europium, trinium and naquadah alloy; UV the fusion products (americium, darmstadtium, duranium, naquadria, tritanium, neutronium). Only materials no ore yields directly, so the floors raise kit costs without raising what a Run's ores are worth. Products derive upward; the gain from making a floored material (a fusion output worth more than its inputs) is intended, at its own tier.",
@@ -135,7 +156,12 @@
   }
  },
  "accepted_exploits": {
-  "why": "Recipes ProjectE reports gaining 100+ EMC that pricing doesn't fix, accepted with a reason; scripts/smoke-test.sh exempts recipes whose output is listed here (and those making a floored material). Only two kinds of loop are accepted (#63, 2026-11-30): rounding under 9 EMC per craft, as EMC values are whole numbers, and gains from counting a chanced or rare output at full value. Tiny dark ash left this list with its pin (#63 design call 1A, left_to_recipes).",
-  "outputs": {}
+  "why": "Recipes ProjectE reports gaining 100+ EMC that pricing doesn't fix, accepted with a reason; scripts/smoke-test.sh exempts recipes whose output is listed under 'outputs' (and those making a floored material); 'recipes' lists accepted recipes by id, which audit.py lists apart from the loops (a recipe id, so that listing an output does not exempt every recipe that makes it). Only two kinds of loop are accepted (#63, 2026-11-30): rounding under 9 EMC per craft, as EMC values are whole numbers, and gains from counting a chanced or rare output at full value. Tiny dark ash left this list with its pin (#63 design call 1A, left_to_recipes).",
+  "outputs": {},
+  "recipes": {
+   "gtceu:centrifuge/lava_separation": "ADR-0010 (b), a gain only from counting rare chanced outputs at full value (#102): 100 mB of lava, EU and time cost 59 a run, and its sapphire (3.15%) and tantalite (1.25%) dusts, priced on their own ores' rarity Pins (4,096 and 16,384), are worth 334 of its 351 expected; everything else totals 17.6, below the cost. The recipe is nobody's Main route, and a Byproduct share never sets a price when the item has a Main route.",
+   "gtceu:centrifuge/quartz_sand_separation": "ADR-0010 (b), a gain only from counting a chanced output at full value (#63): 2 quartz sand (1 EMC each), EU and time cost 25 a run, and its 25% certus quartz dust, priced on certus quartz's own ore at its rarity Pin (1,024), is worth 256 of its 271 expected; the guaranteed quartzite dust (15) is below the cost. The recipe is nobody's Main route.",
+   "gtceu:centrifuge/red_sand_separation": "ADR-0010 (b), a gain only from counting chanced outputs at full value (#63): red sand (1 EMC), EU and time cost 20 a run, and its 50% iron dust and 0.35% diamond dust, priced on their own Main routes (iron at ProjectE's default, 256; diamond 8,192), are worth 157 of its 158 expected; its sand (85%) is worth 1. The recipe is nobody's Main route."
+  }
  }
 }

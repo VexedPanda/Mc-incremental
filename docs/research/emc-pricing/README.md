@@ -11,8 +11,8 @@ method and its decisions are in `docs/pocs/poc-1.md` ("How EMC values are made")
 **The rule (owner decision on #72): pin only what no recipe can make from cheaper things, and let recipes set
 everything else.** Pinned: raw materials (ore products, mob drops and other natural items no recipe creates) at their
 rarity price, the late-tier floors, ProjectE's vanilla defaults (and the override where a recipe undercuts one: the
-nether star), the explicit fluid values (water, lava, steam, milk, raw oil at its rarity price; distilled water and ice
-nominal) and the 0-EMC Transmutation Tablet; plus the plumbing ProjectE needs to see anything at all (ore blocks and processing forms at
+nether star), the explicit fluid values (water, lava, steam, milk, raw oil at its rarity price) and the 0-EMC
+Transmutation Tablet; plus the plumbing ProjectE needs to see anything at all (ore blocks and processing forms at
 their yield, filled buckets, what the game leaves at 0 from valued inputs, values below 1 EMC). ProjectE takes the
 cheapest route by itself, so nothing else is capped: `game_caps.json` and #41's hand-set GT fuels are gone, and so are
 the hand pins a recipe derives (steel, wrought iron, GT cobblestone forms, dark concrete, magnesite and magnesia). A
@@ -22,12 +22,38 @@ instead (`generate.py`'s `recipe_ceilings()`): its inputs at the game's values p
 minus its byproducts, per unit, worked out once the units are pinned (gypsum from apatite, itself rarity-priced:
 8,192 → 58; rutile from bauxite sludge 2,048 → 174) and before the ores that yield it, so they follow. Routes through the material's own products don't count, nor do late-tier floors or ProjectE's defaults. R1 runs again on the finished model, where a route
 that only looked circular shows as independent (salt from sodium and chlorine: sodium has cheaper sources than salt,
-4,096 → 105); a ceiling found there is kept and the pass re-run, so the ores follow. Stale `game_zero.json` pins that
+4,096 → 105); a ceiling found there is kept and the pass re-run, so the ores follow. A kept ceiling is lowered again
+once a route is at least 10% cheaper than it (its inputs fell since), never by the few percent it would creep. Re-runs settle through three more such holds: a decomposition or
+joint-route ceiling within 3% of the last run's keeps it (`game_zero.json` `fresh_ceilings`), a decomposition floor within
+10% (`decomposition_floors`: the game prices redstone's mercury from redstone itself, by amount), and any pin but a filled
+bucket within 2% of the pin the last run wrote.
+
+**Decompositions and joint main routes in R1 (#63, #101, #102, ADR-0010).** Breaking a compound down is a real route to
+its elements, held as a whole: since the Prestige mod v0.13.0 a decomposition that would gain splits its cost by amount
+(1 item = 1000 mB), and R1 caps a rarity-priced element at its decompositions' plain share, (inputs + EU + time) / units
+out, recomputed from each dump (never kept: it doesn't depend on the other outputs' prices, so it can't creep). It never
+caps an element below what its own decomposition gives (olivine 4,096 → 59, not basalt's 14: olivine electrolysis gives
+iron dust, pinned at ProjectE's 256). So potassium (393 → 55), lithium (286 → 24), aluminium, olivine and
+asbestos follow their minerals, and the stale ceilings found from first outputs only are gone. `hand_values.json`'s
+`joint_main_routes` names recipes that are the Main route of several (chanced) outputs at once: each named raw material
+is capped at its share, by expected amount, of the cost less the other outputs (the light rare earth sludge sift:
+neodymium 2,048 → 629, so the mod can price cerium from it, 5,871 → 618; the bauxite sludge centrifuge:
+gallium 2,021 and rutile 174 → 277).
+
+**Byproducts pinned at what they decompose into (#102).** An item no Main route makes that the game leaves at 0 (so it is
+pinned) is pinned at no less than its decomposition gives when every output of that decomposition is pinned:
+platinum sludge residue 790 → 1,160 (5 residue break down into 3 gold dust, at the gold ingot's default, and 2 silicon
+dioxide), so breaking it down no longer gains 1,846 a run.
+
+**Rock dusts (#99).** A rock dust is worth its rock, or what its separation gives at full cost when that is more (a
+centrifuge recipe consuming it alone that is not a decomposition): netherrack dust 1 → 21, once redstone (7%)
+was raised, and netherrack, its rock, follows. Stale `game_zero.json` pins that
 the game derives below (#63 groups 1, 4 and 5: sodium nitrite, allyl chloride, PBI, ethylbenzene, tiny blaze dust,
 iridium, depleted UF6, reinforced epoxy, olivine rod) are listed in `hand_values.json`'s `left_to_recipes`, which
-`generate.py` never pins as the game's zeros again. The PGS secondaries (802) and the impure naquadah and naquadria solutions (4,284/B) keep
-their pins: unpinned, the game's share split gives them 3 EMC and 13 EMC/B, R1 then lowers palladium (1,024 → 203)
-and antimony (8,192 → 1,343) through them, and their separations gain more than before. A raw material is pinned on its dust or gem only: its ingot, plate and block derive from it (#81), and
+`generate.py` never pins as the game's zeros again. The PGS separation's secondaries (palladium raw, inert metal
+mixture and rarest metal mixture dust) are left to recipes too (#102): pinned at 790 as a share of their only route,
+they alone were worth more than it (it gained 6,320 a run); the mod splits it by amount once the residue is paid. The
+impure naquadah and naquadria solutions (4,284/B) keep their pins. A raw material is pinned on its dust or gem only: its ingot, plate and block derive from it (#81), and
 ProjectE's own metal defaults (tin, lead, silver, ... at multiples of iron) are gone, as the Pack replaces ProjectE's
 `metals.json` with its vanilla entries (`pack/kubejs/data/projecte/pe_custom_conversions/metals.json`, which
 `emcmodel.py` reads too).
@@ -38,9 +64,13 @@ gunpowder (GT's mixers make it for about 33), the ender pearl (imploded from end
 (the assembler, 154) and blaze rods (4 blaze powder compressed, about 1,660; the old 576 hand pin was set before machine
 time counted): a ProjectE default is a pin no recipe lowers, so those recipes gained. Since the Prestige mod v0.11.0,
 GT's vanilla dusts (blaze powder, gunpowder, sugar) keep their route instead of being walked down through their small
-and tiny dusts. Redstone and glowstone keep their defaults (their centrifuges still gain; raising them to what they
-decompose into, or lowering their products, is an owner decision on #63), and so does the clay ball (without it,
-clay dust falls to 5 and clay electrolysis makes lithium and aluminium, pinned, for less than their pins).
+and tiny dusts. ADR-0010 treats ProjectE's defaults as Pins like any other (#99, #101): redstone and glowstone dust
+(64 and 384) were below what their own decomposition yields (their centrifuges gained 5,155 and 703 a run), so the
+Pack's `defaults.json` drops their tags and they are ordinary units raised to their decomposition floor at full cost
+(its EU and machine time paid, an unlisted output fluid such as mercury at the game's value; redstone 533,
+glowstone 1,013), pinned on the vanilla item too; a default kept in `defaults.json` is raised the same way
+(amethyst shard 32 → 42, as its electrolysis gives iron dust). The clay ball (16) was above its route from mud (12), so
+the Pack drops it too, and macerating a clay block is clay dust's main route (Prestige mod v0.13.0): clay dust 16 → 5.
 
 **Turbine rotors and other outputs with data components (#63).** ProjectE values a GT recipe's exact output stack (a
 turbine rotor of each material) and, since the Prestige mod v0.11.0, the plain item at its cheapest such stack, so a
@@ -55,11 +85,16 @@ has no share split, takes the game's values for them from the dump (`generate.py
 a price (design call 1A): an output some recipe makes as its first output is priced only by such routes, elsewhere a
 byproduct credited at its value, never a remainder; a main route's byproduct with no main route of its own (oxygen) takes
 its part of the cost by amount (air separation: oxygen and nitrogen 59 per 1000 mB); and decomposing a compound never
-lowers what has a main route, so hydrochloric acid and chloroform electrolysis no longer gain. Distillation towers split
+lowers what has a main route, so hydrochloric acid and chloroform electrolysis no longer gain (since v0.13.0 a
+decomposition that would gain splits by amount instead, below). Distillation towers split
 their cost by amount (design call 2A): every fraction costs the same per unit unless another route makes it for less
 (the cracked-fuel towers' fractions at about 200-260 per 1000 mB instead of each at the whole feed: octane 12,596 →
 262); sulfuric gas's stale 1,339 pin is left to recipes. Decomposing a raw material (biotite, potassium feldspar,
-basalt, salt, clay) into elements priced on their own main routes still gains: pricing that is open on #63.
+basalt, salt, clay) into elements priced on their own main routes gained until v0.13.0: the mod now splits such a
+decomposition by amount (sodium 354 → 29, silicon 127 → 16, oxygen 59 → 16), and a tower's chanced output that has
+a main route is credited, not priced by the tower (ender pearl dust from liquid ender air). Distilled water and ice are
+no longer listed (ADR-0010: only water is free): the game derives distilled water from the steam turbine's condensate
+(about 160 per 1000 mB) and ice from the vacuum freezer (about 19).
 
 **Sub-unit pins (#63).** `sub_unit()` pins only an item a dump taken without those pins showed at 0 (`GEN_NO_SUB_UNIT=1
 python3 generate.py --write`, then a smoke dump), never one the game derives itself: calcium hydroxide, pinned at 1 while
@@ -93,20 +128,20 @@ discovering the tier's materials. `prestiges_per_tier.py` reports it from a dump
 |---|---|
 | `generate.py` | Writes both files (`--write`); without it, prints the report only. |
 | `emcmodel.py` | Offline replay of ProjectE's mapping and the GT recipe mapper's first-output conversions (#52), from a dump. It steers the pins; the game (a dump) is what the reports read. |
-| `hand_values.json` | Hand-set values (with reasons): natural items no recipe makes, ProjectE defaults and the overrides they need, the explicit fluids, the late-tier `floors`, tag pins, `left_to_recipes` (stale zero pins the game derives below, never re-pinned) and `accepted_exploits` (outputs the smoke test exempts, each with its reason). Edit this, then re-run. |
+| `hand_values.json` | Hand-set values (with reasons): natural items no recipe makes, ProjectE defaults and the overrides they need, the explicit fluids, the late-tier `floors`, tag pins, `left_to_recipes` (stale zero pins the game derives below, never re-pinned), `joint_main_routes` (recipes that are the Main route of several outputs, for R1) and `accepted_exploits` (outputs the smoke test exempts, and recipes `audit.py` lists apart as accepted loops, each with its reason). Edit this, then re-run. |
 | `rarity.py` → `rarity.json` | Rarity prices: material units per Run in the dimension that yields the most, and their EMC value. `EXPONENT` and `MAX_VALUE` are the dials. |
 | `extract_ores.py` → `ore_counts.json` | Mean blocks per Run area per dimension (ores and every other block), from the research dumps (`../emc-economy.md`, `../dimensions.md`). End areas with too little land are left out. |
 | `extract_yields.py` → `ore_yields.json` | What crushing and processing each ore yields (ore washer and chemical bath routes), and what crushing each rock yields, from a recipe dump. |
 | `prestiges_per_tier.py` → `prestiges_per_tier.txt` | Prestiges per tier: kit cost, net EMC per Run by dimension, discovery Runs (a Monte Carlo over Candidate areas). |
-| `audit.py` → `audit.txt` | GT recipes whose outputs are worth more than 1.1x their inputs at machine speed, including those ProjectE's scan can't see. |
+| `audit.py` → `audit.txt` | GT recipes whose outputs are worth more than 1.1x their inputs at machine speed, including those ProjectE's scan can't see; the loops' total gain per run, and the accepted loops (`hand_values.json` `accepted_exploits` recipes) apart. |
 | `dump.js` | KubeJS dump (items, fluids, tags, recipes with their duration and voltage tier) for a smoke-test server. |
 | `dump.txt.xz` | The dump the committed values were generated from (Pack with the values it generated running). |
 | `dump_eu.js` | KubeJS dump of every GT recipe's EU (input and output EU/t, amperage, duration, fusion start energy) for the energy-in-EMC research (#64, `../energy-in-emc.md`). |
 | `eu.txt.xz` | Its output, from a smoke-test server running the v0.6.0 Pack (#85; take it with the dump, below). |
-| `eu_price.py` → `eu_price.txt` | EU price from generation cost (fuel plus generator EMC amortised over H hours), cheapest per tier, and the pump check (#64). |
+| `eu_price.py` → `eu_price.txt` | EU price from generation cost (fuel plus generator EMC amortised over H hours), cheapest per tier, and the pump check (#64). With `--rate` and the mod's time schedule, the EU price the mod builds in (re-taken for v0.13.0, #63; a fuel with no value, such as natural gas, is skipped). |
 | `energy_sweep.py` → `energy_sweep.txt` | Audit and Prestiges per tier at several EU prices, with and without floors (#64). `EMC_EU_PRICE` (EMC per EU, or JSON per tier) overrides the mod's EU price in `emcmodel.py` and `audit.py` (`0`: off). Research output, not re-run since #68. |
 | `time_sweep.py` → `time_sweep.txt` | Time in EMC (#64, `../time-in-emc.md`): per schedule of R (EMC per machine-second), the EU price per tier from the cheapest generator (`eu_price.py --rate`), the in-game loops left, the model's audit and Prestiges per tier with full, half and no floors, base earnings per hour, and pump checks. `EMC_TIME_RATE` (a number, or JSON per tier) overrides the mod's time rate in `emcmodel.py` and `audit.py` (`0`: off). Research output, not re-run since #68. |
-| `game_zero.json` | Generated: items and fluids a dump showed at 0 although a recipe makes them from inputs the game valued (a recipe ProjectE can't map, such as a smithing upgrade or an output with data components; a share split that gives a byproduct nothing; a tiny dust floored to 0), pinned at the model's value; and (`materials`, #81) rarity-priced materials a dump showed the game making for less through another form (U-238), left to recipes; and (`ceilings`, #63) the R1 ceilings `recipe_ceilings()` found, kept at their first value (the game prices some of those recipes' byproducts at what is left once the ceiling is paid, so recomputing them from each new dump creeps); kept so re-runs are stable. |
+| `game_zero.json` | Generated: items and fluids a dump showed at 0 although a recipe makes them from inputs the game valued (a recipe ProjectE can't map, such as a smithing upgrade or an output with data components; a share split that gives a byproduct nothing; a tiny dust floored to 0), pinned at the model's value; and (`materials`, #81) rarity-priced materials a dump showed the game making for less through another form (U-238), left to recipes; and (`ceilings`, #63) the R1 ceilings `recipe_ceilings()` found, kept at their first value (the game prices some of those recipes' byproducts at what is left once the ceiling is paid, so recomputing them from each new dump creeps) until a route is at least 10% cheaper; R1's decomposition and joint-route ceilings are recomputed from each dump, not kept; kept so re-runs are stable. |
 | `projecte_defaults/` | ProjectE PE1.1.0's own default values (`data/projecte/pe_custom_conversions`, MIT). |
 
 ## Reproduce

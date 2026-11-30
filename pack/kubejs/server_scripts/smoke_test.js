@@ -282,7 +282,6 @@ const SMOKE_TEST_ASSERTIONS = [
         'minecraft:gold_ingot': 2048,
         'minecraft:copper_ingot': 128,
         'minecraft:diamond': 8192,
-        'minecraft:redstone': 64,
         'minecraft:bucket': 768
       }
       Object.keys(expected).forEach(id => {
@@ -329,11 +328,12 @@ const SMOKE_TEST_ASSERTIONS = [
   {
     name: '#47 Fluid EMC: lava equals ProjectE default lava bucket (832) minus empty bucket (768)',
     check: server => {
-      // ProjectE defaults: bucket = 3 iron ingots; lava bucket = bucket + redstone (conversions/redstone_to_lava).
+      // ProjectE defaults: bucket = 3 iron ingots. Redstone no longer keeps its default (#99: it is pinned at what its
+      // decomposition yields), so the lava bucket is the bucket plus lava, not plus redstone (redstone_to_lava loses).
       const lava = JsonIO.read(SMOKE_FLUID_EMC_FILE).emc_per_1000_mb['minecraft:lava']
       const bucket = smokeEmc('minecraft:bucket')
       const lavaBucket = smokeEmc('minecraft:lava_bucket')
-      if (bucket != 3 * smokeEmc('minecraft:iron_ingot') || lavaBucket != bucket + smokeEmc('minecraft:redstone')) {
+      if (bucket != 3 * smokeEmc('minecraft:iron_ingot')) {
         throw 'bucket ' + bucket + ', lava bucket ' + lavaBucket
       }
       if (lava != 64 || lava != lavaBucket - bucket) throw 'lava is ' + lava + ', expected ' + lavaBucket + ' - ' + bucket

@@ -14,7 +14,7 @@ mapper's first-output conversions offline; the game, read back from a dump, corr
  1. Fixed values: ProjectE's defaults and hand_values.json (natural items no recipe makes, the overrides of ProjectE
     defaults a recipe undercuts, the 0-EMC Transmutation Tablet). ProjectE's defaults for GT items (its metal and gem
     tags) are gone: the Pack replaces its metals.json with the vanilla entries (#81), and emcmodel.py reads that too.
-    Listed fluids: the hand-set ones (water, lava, steam, milk), water in another form (distilled water, ice: nominal),
+    Listed fluids: the hand-set ones (water, lava, steam, milk),
     the fluids hand_values.json lists at a recipe's cost (none since #63's gas re-pricing) and the floored materials'
     molten fluids. Every other fluid is left to the Prestige mod's GT recipe mapper, which derives it and publishes the
     value: since v0.12.0 it maps a recipe consuming no material at its EU and machine time, so the gases GT makes from
@@ -67,11 +67,12 @@ VANILLA_UNITS = {'redstone': 'minecraft:redstone', 'diamond': 'minecraft:diamond
 BUCKET = 'minecraft:bucket'
 # Materials that keep ProjectE's default value (vanilla items; trades and the Philosopher's Stone rely on them): the
 # item that carries it.
+# Redstone, glowstone and the clay ball no longer do (ADR-0010, #99, #101): the Pack's defaults.json drops them, as
+# redstone and glowstone were pinned below what their own decomposition yields and clay above its route from mud.
 PE_KEPT = {'iron': 'minecraft:iron_ingot', 'gold': 'minecraft:gold_ingot', 'copper': 'minecraft:copper_ingot',
-           'redstone': 'minecraft:redstone', 'diamond': 'minecraft:diamond', 'emerald': 'minecraft:emerald',
+           'diamond': 'minecraft:diamond', 'emerald': 'minecraft:emerald',
            'coal': 'minecraft:coal', 'lapis': 'minecraft:lapis_lazuli', 'nether_quartz': 'minecraft:quartz',
-           'amethyst': 'minecraft:amethyst_shard', 'flint': 'minecraft:flint', 'glowstone': 'minecraft:glowstone_dust',
-           'clay': 'minecraft:clay_ball', 'nether_star': 'minecraft:nether_star'}
+           'amethyst': 'minecraft:amethyst_shard', 'flint': 'minecraft:flint', 'nether_star': 'minecraft:nether_star'}
 # Rock dusts (never priced by rarity: worth their rock) and the block whose ProjectE value they take.
 ROCK_DUSTS = {'stone': 'minecraft:cobblestone', 'deepslate': 'minecraft:cobbled_deepslate',
               'netherrack': 'minecraft:netherrack', 'endstone': 'minecraft:end_stone', 'andesite': 'minecraft:andesite',
@@ -83,7 +84,8 @@ ROCK_BASE = {'minecraft:deepslate': 'minecraft:cobbled_deepslate'}
 # Free fluids (#59, #63): what GT makes from nothing or from water alone (gas collectors, the air scrubber, water
 # electrolysis) is left to the game, which maps those recipes at their EU and machine time (Prestige mod v0.12.0): air
 # about 6 EMC per 1000 mB, nether air 12, ender air 22. The anchor at lava (64 x 2^(tier - 1)) is gone: it was no
-# route's cost. Water stays free; distilled water, ice and steam are water in another form and stay nominal.
+# route's cost. Water stays free and steam nominal (boilers, which no recipe maps, make it for under 1 EMC per 1000 mB);
+# distilled water and ice are left to their routes (WATER_FORMS).
 # What a material unit may be pinned at (owner decision on #72: pin only what no recipe can make from cheaper things):
 # its rarity price (or the cap), raised to what smelting or decomposing it gives, its late-tier floor, or ProjectE's
 # default. A unit a recipe makes for less ('recipe cost', 'composition cost', 'alloy': lead from galena, sodium from
@@ -91,7 +93,10 @@ ROCK_BASE = {'minecraft:deepslate': 'minecraft:cobbled_deepslate'}
 # this model's estimate of that route, for the ores and rocks that yield it.
 PINNED_UNITS = ('rarity', 'rarity cap', 'recipe ceiling', 'smelting floor', 'decomposition floor', 'late-tier floor', 'ProjectE default')
 VANILLA_NUGGETS_UNITS = {'minecraft:gold_nugget': ('gold', 1 / 9), 'minecraft:iron_nugget': ('iron', 1 / 9)}
-WATER_FORMS = {'gtceu:distilled_water': 1, 'gtceu:ice': 1}
+# Water in another form (distilled water, ice) is no longer listed (ADR-0010: only water is free, and a Pin is never
+# below the item's own Route cost): the game derives distilled water from the steam turbine's condensate and ice from
+# the vacuum freezer.
+WATER_FORMS = {}
 # Gases made from the free fluids that the Pack listed at a recipe's cost before #63: left to the game too, and this
 # model takes the game's value for them (free_fluids()).
 GAME_VALUED_FLUIDS = ['gtceu:nitrogen', 'gtceu:carbon_dioxide', 'gtceu:helium', 'gtceu:argon']
@@ -144,6 +149,10 @@ class Generator:
         self.sub_unit_kept = set(gz.get('sub_unit', []))
         self.route_units = dict(gz.get('materials', {}))  # game_route_units() adds this dump's
         self.ceilings = dict(gz.get('ceilings', {}))  # recipe_ceilings() adds this dump's
+        self.kept_ceilings = set(self.ceilings)  # found by earlier runs: never recomputed (recipe_ceilings())
+        # the last run's decomposition and joint-route ceilings: a new one within 3% of it keeps it, so re-runs settle
+        self.fresh_ceilings, self.last_fresh = {}, dict(gz.get('fresh_ceilings', {}))
+        self.last_floors = dict(gz.get('decomposition_floors', {}))
         self.listed = dict(self.hand['fluids'])
         # items and fluids ('i:'/'f:' nodes) the model can't derive but the game can (the Prestige mod's GT mapper
         # splits a recipe's cost by shares and maps crafting with GT tools; the model gives a recipe's cost to its
@@ -189,6 +198,9 @@ class Generator:
     def pin(self, item, value, reason):
         if item in self.hand['items']:
             return False
+        prev = PREVIOUS_PINS.get(item)
+        if prev and not reason.startswith('empty bucket') and abs(value - prev) <= 0.02 * prev:
+            value = prev  # within 2% of the last run's pin: kept, so re-runs from each new dump settle (#63)
         self.pins[item] = (int(value), reason)
         return True
 
@@ -367,9 +379,10 @@ class Generator:
                 f = self.fluids.get(x['ids'][0], (x['ids'][0],))[0] if x['ids'] else None
                 if f == 'minecraft:water':
                     continue
-                # an input fluid nothing lists is costed at what recipes make it for; an output one counts 0 (both
-                # err towards lower units)
-                fv = self.listed.get(f) if out else self.listed.get(f, self.base_val.get('f:%s' % f))
+                # an input fluid nothing lists is costed at what recipes make it for; an output one at what the game
+                # derives for it (the dump), else 0 (#99: mercury from redstone)
+                fv = self.listed.get(f, self.fluids.get(f, (None, None))[1] or None) if out else self.listed.get(
+                    f, self.base_val.get('f:%s' % f))
                 if fv is None:
                     if out:
                         continue
@@ -401,14 +414,24 @@ class Generator:
             if len(ins) != 1 or len(ins[0]['ids']) != 1 or not r['o'] + r['fo']:
                 return False
             u = mat_unit(ins[0]['ids'][0])
-            if not u or not movable(u[0], ('rarity', 'rarity cap', 'recipe cost', 'decomposition floor')):
+            # a ProjectE default is a Pin like any other (ADR-0010): never below what its own decomposition gives
+            # (amethyst shard 32, while its electrolysis gives silicon dioxide and iron dust worth 48 a shard)
+            if not u or not movable(u[0], ('rarity', 'rarity cap', 'recipe cost', 'decomposition floor', 'ProjectE default')):
                 return False
             if any(mat_unit(i) and mat_unit(i)[0] == u[0] for x in r['o'] for i in x['ids']):
                 return False  # a form change (gem -> dust, gem -> lens + dust): not a decomposition
             out_v, in_other = side_value(r['o'], r['fo'], True), side_value([], r['fi'], False)
             if out_v is None or in_other is None:
                 return False
+            # at full cost (ADR-0010): the recipe's EU and machine time are paid too
+            in_other += sum(c[2] for c in (recipe_energy(r, self.game.eu, self.game.eu_price),
+                                           recipe_time(r, self.game.time_rate)) if c)
             floor = (out_v - in_other) / (ins[0]['n'] * u[1])
+            # kept at the last run's value within 10%: the game prices some outputs from the floored material itself
+            # (redstone's mercury, by amount), so a floor recomputed from each dump would creep
+            last = self.last_floors.get(u[0])
+            if last and abs(floor - last) <= 0.1 * last:
+                floor = last
             if floor > self.units[u[0]][0] * 1.0001 + 1:
                 if apply:
                     self.units[u[0]] = (math.ceil(floor), 'decomposition floor')
@@ -497,7 +520,7 @@ class Generator:
             if 'gtceu:%s_dust' % m in self.items and self.pin('gtceu:%s_dust' % m, v, 'form of %s (ProjectE default)' % PE_KEPT[m]):
                 n += 1
             return n
-        for form in ('gtceu:%s_dust' % m, 'gtceu:%s_gem' % m):
+        for form in ('gtceu:%s_dust' % m, 'gtceu:%s_gem' % m, VANILLA_UNITS.get(m)):
             if form in self.items and self.pin(form, v, '%s: %s' % (w, m)):
                 n += 1
         # the small and tiny dusts follow (one made from a cheap fluid would otherwise pack into a full-price dust)
@@ -530,21 +553,68 @@ class Generator:
         dumped = {'i:' + k: v for k, v in self.items.items() if v}
         dumped.update({'f:' + src: v for src, v, _ in self.fluids.values() if v})
         by_out = defaultdict(list)
+        # Routes priced afresh from each dump (never kept in game_zero.json 'ceilings'): a decomposition's plain share by
+        # amount, and a declared joint main route's share (hand_values.json joint_main_routes). Neither depends on what
+        # the game makes of the recipe's other outputs, so neither creeps.
+        fresh = set()
+        own_decomp = defaultdict(list)  # material -> its own decompositions (outputs, units in, EU and time)
+        joint = self.hand.get('joint_main_routes', {}).get('recipes', {})
+        unit_of_item = lambda k: (mat_unit(k[2:]) if k.startswith('i:') else None)
         for r in self.recipes:
             if not r.get('gt') or (r.get('cat') or '').endswith('_recycling'):
                 continue
-            sides = self.game.gt_sides(r)
-            if isinstance(sides, str) or not sides[1] or not sides[0]:
+            sides = self.chanced.gt_sides(r)  # (the game model's, but a recipe making only chanced outputs too)
+            if isinstance(sides, str) or not sides[0]:
                 continue
             inp, out = sides
+            chanced = [('i:' + x['ids'][0], x['n'] * 1000 * x['ch'] / x['mx']) for x in r['o']
+                       if 0 < x['ch'] < x['mx'] and len(x['ids']) == 1]
+            extra = sum(c[2] for c in (recipe_energy(r, eu, eu_price), recipe_time(r, rates)) if c)
+            every = list(out.items()) + chanced
+            if r['id'] in joint:
+                # a declared main route of several (chanced) outputs: they share, by expected amount, the cost less
+                # the recipe's other outputs at their own prices (#102)
+                named = {'i:' + i for i in joint[r['id']]}
+                n = sum(a for k, a in every if k in named)
+                for k in named:
+                    u = unit_of_item(k)
+                    if u and u[1] == 1 and k[2:] in unit_items(u[0]) and n > 0:
+                        by_out[u[0]].append((r['id'], inp, [(k2, a) for k2, a in every if k2 not in named], n, extra))
+                        fresh.add(r['id'])
+                continue
+            if 'decomposition_' in r['id'] and len(inp) == 1:
+                k = next(iter(inp))
+                u = unit_of_item(k)
+                if u and u[1] == 1 and k[2:] in unit_items(u[0]):
+                    own_decomp[u[0]].append((every, inp[k], extra))
+            if 'decomposition_' in r['id'] and every:
+                # breaking a compound down is a real route to each of its elements, held as a whole (ADR-0010): a
+                # pinned element is never above the decomposition's cost per unit of output (1 item = 1000 mB), the
+                # share the Prestige mod's GT mapper gives a gaining decomposition's outputs (v0.13.0)
+                n = sum(a for _, a in every)
+                for k, _ in every:
+                    u = unit_of_item(k)
+                    if u and u[1] == 1 and k[2:] in unit_items(u[0]):
+                        by_out[u[0]].append((r['id'], inp, [], n, extra))
+                        fresh.add(r['id'])
+                continue
+            if not out:
+                continue
             prim = next(iter(out))
             u = mat_unit(prim[2:]) if prim.startswith('i:') else None
             if not u or u[1] != 1 or prim[2:] not in unit_items(u[0]):
                 continue
-            chanced = [('i:' + x['ids'][0], x['n'] * 1000 * x['ch'] / x['mx']) for x in r['o']
-                       if 0 < x['ch'] < x['mx'] and len(x['ids']) == 1]
-            extra = sum(c[2] for c in (recipe_energy(r, eu, eu_price), recipe_time(r, rates)) if c)
             by_out[u[0]].append((r['id'], inp, [(k, a) for k, a in out.items() if k != prim] + chanced, out[prim], extra))
+
+        def own_floor(game, m):
+            """What breaking material m down gives, per unit, at full cost: a decomposition's share by amount never
+            lowers m below it (the decomposition it is broken down by would gain; olivine at 14 from basalt, while its
+            electrolysis gives pinned iron worth 256; ADR-0010's Byproducts rule: the parent is still held as a whole)."""
+            best = 0
+            for every, n_in, extra in own_decomp.get(m, ()):
+                tot = sum(game.get(k, 0) * a / 1000 for k, a in every) - extra
+                best = max(best, tot / (n_in / 1000))
+            return best
 
         def route(game, inp, byp, n, extra, moves=lambda k: False):
             try:
@@ -556,11 +626,13 @@ class Generator:
 
         # ore blocks and processing forms: pinned at their yield later (ore_pins(), processing_pins()), from the units
         ores = {i for i in self.items if i in self.ores or self.PROCESSING.match(i) or re.match(r'^gtceu:raw_.+$', i)}
-        moved, was, skipped = {}, {}, {}
-        kept = set(self.ceilings)
+        moved, was, skipped, fresh_moved = {}, {}, {}, set()
+        kept = self.kept_ceilings & set(self.ceilings)
         for m, c in sorted(self.ceilings.items()):
             v, w = self.units.get(m, (None, None))
-            if w in ('rarity', 'rarity cap') and not self.floors.get(m) and c < v:
+            # (also over a unit this model now prices from other materials for more: gypsum, made from calcium, stays
+            # at its ceiling from apatite, so the phosphoric acid it is made beside keeps a price, #63)
+            if w in ('rarity', 'rarity cap', 'composition cost', 'recipe cost') and not self.floors.get(m) and c < v:
                 for k in [k for k in self.pins if mat_unit(k) and mat_unit(k)[0] == m]:
                     del self.pins[k]
                 self.units[m] = (c, 'recipe ceiling')
@@ -573,10 +645,17 @@ class Generator:
             game.update({'i:' + k: v for k, (v, _) in self.pins.items()})
             changed = False
             for m, (v, w) in sorted(self.units.items()):
-                if w not in ('rarity', 'rarity cap', 'recipe ceiling') or self.floors.get(m) or m not in by_out or m in kept:
+                # (a unit this model prices from other materials stays a target when the last run capped it from a
+                # decomposition: which of the two this model finds first varies between dumps, #63)
+                if (w not in ('rarity', 'rarity cap', 'recipe ceiling') and not (
+                        m in self.last_fresh and w in ('composition cost', 'recipe cost'))) \
+                        or self.floors.get(m) or m not in by_out:
                     continue
+                # a kept ceiling is lowered further by a route priced afresh, or by any route once it is at least 10%
+                # cheaper (its inputs fell since: salt once sodium fell, #63), never by the few percent it creeps
                 cands = sorted((c, rid, inp, byp, n, extra) for rid, inp, byp, n, extra in by_out[m]
-                               for c in [route(game, inp, byp, n, extra)] if c is not None and c < v * 0.99 - 1)
+                               for c in [route(game, inp, byp, n, extra)] if c is not None
+                               and c < v * (0.99 if m not in kept or rid in fresh else 0.9) - 1)
                 if not cands:
                     continue
                 pinned = {k: p for k, p in self.pins.items() if mat_unit(k) and mat_unit(k)[0] == m}
@@ -589,12 +668,21 @@ class Generator:
                 moves = lambda k: any(k in v0 and abs(v1.get(k, 0) - v0[k]) > 1e-6 * max(1, v0[k])
                                       for v0, v1 in ((lo, hi), (cost_val, cost_hi)))
                 for c, rid, inp, byp, n, extra in cands:
-                    bad = [k for k in inp if k[:2] not in ('e:', 's:') and (moves(k) or k[2:] in ores)]
+                    # (a kept ceiling was found independent of its route's inputs once already: a cycle through it
+                    # adds EU and time each way round, so it can't walk the material down)
+                    bad = [k for k in inp if k[:2] not in ('e:', 's:') and (moves(k) or k[2:] in ores)] \
+                        if m not in kept or rid in fresh else []
                     if bad:  # the route runs through m's own products (or can't be tested)
                         skipped.setdefault(m, '%s (%s: %s)' % (m, rid, ' '.join(bad)))
                         continue
                     c = route(game, inp, byp, n, extra, moves)
+                    if c is not None and rid in fresh:
+                        c = max(c, own_floor(game, m))
                     if c is None or c >= v * 0.99 - 1:
+                        continue
+                    if rid in fresh and m in self.last_fresh and abs(c - self.last_fresh[m]) <= 0.03 * self.last_fresh[m]:
+                        c = self.last_fresh[m]
+                    if c >= v * 0.99 - 1:
                         continue
                     for k in pinned:
                         del self.pins[k]
@@ -602,11 +690,20 @@ class Generator:
                     self.pin_unit(m, *self.units[m])
                     was.setdefault(m, v)
                     moved[m] = '%s %d -> %d (%s)' % (m, was[m], self.units[m][0], rid)
+                    self.ceilings_moved = True
+                    if rid in fresh:
+                        fresh_moved.add(m)
+                        self.fresh_ceilings[m] = self.units[m][0]
+                        self.ceilings.pop(m, None)
+                        kept.discard(m)
+                    else:
+                        fresh_moved.discard(m)
+                        self.fresh_ceilings.pop(m, None)
                     changed = True
                     break
             if not changed:
                 break
-        self.ceilings.update({m: self.units[m][0] for m in moved})
+        self.ceilings.update({m: self.units[m][0] for m in moved if m not in fresh_moved})
         self.log.append('rarity-priced materials a GT recipe makes for less, lowered to its cost (R1): %s' % (
             '; '.join(moved[m] for m in sorted(moved)) or 'none'))
         self.log.append('cheaper routes through the material\'s own products, skipped: %s' % (
@@ -618,19 +715,51 @@ class Generator:
         like an ore, when that is more."""
         self.rock_dust_values = {}
         n = 0
+        separation = self.rock_separations()
         for m, b in ROCK_DUSTS.items():
             v = self.base_val.get('i:' + b, 0)
+            why = 'rock dust: worth its rock %s' % b
+            if separation.get(m, (0,))[0] > v + 1:
+                # its separation's expected outputs at full cost (#99: netherrack dust 1 -> 44), so it makes no EMC
+                v, why = separation[m][0], 'rock dust: what %s gives' % separation[m][1]
             if v:
                 self.rock_dust_values[m] = v
-                if 'gtceu:%s_dust' % m in self.items and self.pin('gtceu:%s_dust' % m, max(1, math.floor(v)),
-                                                                 'rock dust: worth its rock %s' % b):
+                if 'gtceu:%s_dust' % m in self.items and self.pin('gtceu:%s_dust' % m, max(1, math.ceil(v - 1e-9)), why):
                     n += 1
         for rock, (dust, byp) in sorted(self.rocks.items()):
             base = self.base_val.get('i:' + rock) or self.base_val.get('i:' + ROCK_BASE.get(rock, rock), 0)
+            dm = dust[len('gtceu:'):-len('_dust')]
+            base = max(base, self.rock_dust_values.get(dm, 0) if dm in separation else 0)
             value = base + sum(k * self.unit_of(m) for m, k in byp.items())
             if value >= base + 1 and self.pin(rock, math.floor(value), 'rock yield: %s dust + byproducts' % rock):
                 n += 1
         self.log.append('rock blocks and rock dusts pinned: %d' % n)
+
+    def rock_separations(self):
+        """{rock: (value per dust, recipe)}: what separating a rock's dust gives (a centrifuge recipe consuming that dust
+        alone that is not a decomposition: netherrack, end stone), its expected outputs at the game's values (pins made
+        so far, else the dump) less its EU and machine time, per dust."""
+        eu_price, eu, rates = self.game.eu_price, self.game.eu, self.game.time_rate
+        out = {}
+        for r in self.recipes:
+            if not r.get('gt') or 'decomposition_' in r['id'] or r['type'] != 'gtceu:centrifuge' or r['fi'] or r['fo']:
+                continue
+            ins = [x for x in r['i'] if x['ch'] > 0]
+            if len(ins) != 1 or len(ins[0]['ids']) != 1:
+                continue
+            m = re.match(r'^gtceu:(.+)_dust$', ins[0]['ids'][0])
+            if not m or m.group(1) not in ROCK_DUSTS:
+                continue
+            tot = 0.0
+            for x in r['o']:
+                i = x['ids'][0] if len(x['ids']) == 1 else None
+                v = (self.pins[i][0] if i in self.pins else self.hand['items'].get(i) or self.items.get(i)) if i else 0
+                tot += (v or 0) * x['n'] * x['ch'] / x['mx']
+            tot -= sum(c[2] for c in (recipe_energy(r, eu, eu_price), recipe_time(r, rates)) if c)
+            v = tot / ins[0]['n']
+            if v > out.get(m.group(1), (0,))[0]:
+                out[m.group(1)] = (v, r['id'])
+        return out
 
     def ore_pins(self, val):
         n = 0
@@ -661,6 +790,11 @@ class Generator:
             if i in V:
                 return V[i]
             u = item_unit(i)
+            if u and u[0] in self.units and self.units[u[0]][1] in ('composition cost', 'alloy') and self.items.get(i) \
+                    and i.endswith('_gem'):
+                # a gem of a material made from other materials, not from its own ores: what the game makes it for
+                # (#63: pyrope gems cost more than its dust; a dust, or a material made from its ores, would feed back)
+                return self.items[i]
             if u and self.unit_of(u[0]):
                 return self.unit_of(u[0]) * u[1]
             if i in VANILLA_NUGGETS_UNITS:
@@ -787,6 +921,12 @@ class Generator:
             if item in self.pins or item in self.hand['items']:
                 continue
             v = val.get('i:' + item)
+            sub = re.match(r'^([^:]+):(small|tiny)_(.+_dust)$', item)
+            if sub and (self.items.get(sub.group(1) + ':' + sub.group(3)) or 0) >= (4 if sub.group(2) == 'small' else 9) \
+                    and sub.group(1) + ':' + sub.group(3) not in self.pins:
+                # the game values a small or tiny dust at its share of its dust (Prestige mod v0.10.0), so it is not at
+                # 0 and a kept pin would only lag behind its dust (#63: tiny sodium dust at 39 once sodium fell to 65)
+                continue
             if item in packs:
                 big, k = packs[item]
                 # the big form's pin, else what the game makes it for (the dump), else the model's value
@@ -802,6 +942,50 @@ class Generator:
                 self.fluid_reasons[f] = 'the game leaves it at 0: its model value'
                 n += 1
         self.log.append('items and fluids the game leaves at 0, pinned: %d' % n)
+
+    def decomposition_floor_pins(self):
+        """An item no Main route makes (only ever a Byproduct, such as platinum sludge residue) and that the game leaves
+        at 0, so it is pinned, is pinned at no less than what its decomposition gives when every output of that
+        decomposition is pinned: (outputs - EU - machine time) per item, rounded up (#102). Below that, breaking it
+        down gains, and nothing may lower the pinned outputs."""
+        eu_price, eu, rates = self.game.eu_price, self.game.eu, self.game.time_rate
+        main = set()
+        for r in self.recipes:
+            if not r.get('gt') or 'decomposition_' in r['id'] or (r.get('cat') or '').endswith('_recycling'):
+                continue
+            g = [x for x in r['o'] if x['ch'] >= x['mx']]
+            if g and len(g[0]['ids']) == 1:
+                u = mat_unit(g[0]['ids'][0])
+                if u and any(mat_unit(i) and mat_unit(i)[0] == u[0] for x in r['i'] for i in x['ids']):
+                    continue  # packing or another form of the same material: not a Main route
+                main.add(g[0]['ids'][0])
+        fixed = self.fixed()
+        n = []
+        for r in self.recipes:
+            if not r.get('gt') or 'decomposition_' not in r['id'] or [x for x in r['fi'] if x['ch'] > 0] or r['fo']:
+                continue
+            ins = [x for x in r['i'] if x['ch'] > 0]
+            if len(ins) != 1 or len(ins[0]['ids']) != 1:
+                continue
+            item = ins[0]['ids'][0]
+            u = mat_unit(item)
+            if item in main or not self.pins.get(item, (0, ''))[1].startswith('the game leaves it at 0') or not r['o']:
+                continue
+            tot = 0.0
+            for x in r['o']:
+                v = None
+                if len(x['ids']) == 1:
+                    i = x['ids'][0]
+                    v = self.pins[i][0] if i in self.pins else self.hand['items'].get(i, fixed.get('i:' + i))
+                if v is None:
+                    break
+                tot += v * x['n'] * x['ch'] / x['mx']
+            else:
+                tot -= sum(c[2] for c in (recipe_energy(r, eu, eu_price), recipe_time(r, rates)) if c)
+                floor = math.ceil(tot / ins[0]['n'] - 1e-9)
+                if floor > self.pins[item][0] and self.pin(item, floor, 'the game leaves it at 0, and %s gives this' % r['id']):
+                    n.append('%s %d' % (item, floor))
+        self.log.append('byproducts pinned at what their decomposition gives: %s' % (', '.join(n) or 'none'))
 
     def frontier(self, max_rounds=3000):
         """Value items and fluids still at 0 in the model at the ingredient cost of a recipe its game mode can't map,
@@ -885,7 +1069,7 @@ class Generator:
 
     def free_fluids(self):
         """Fluids GT makes from nothing or from water alone (gas collectors, the air scrubber, water electrolysis):
-        only water in another form is listed (nominal); the game prices the others from their recipes' EU and machine
+        none is listed (WATER_FORMS is empty since ADR-0010); the game prices them from their recipes' EU and machine
         time (see the comment on WATER_FORMS)."""
         tiers = {}
         src = lambda i: self.fluids.get(i, (i,))[0]
@@ -1076,6 +1260,7 @@ class Generator:
         self.raw_block_pins()
         self.cycle_pins(self.solve())
         self.game_zero_pins(self.solve())
+        self.decomposition_floor_pins()
         self.sub_unit()
 
     def run(self):
@@ -1092,8 +1277,9 @@ class Generator:
         # independent of the material once everything else is pinned (salt from sodium and chlorine: sodium has
         # cheaper sources than salt). A new ceiling is kept and the pass re-run, so the ores that yield it follow.
         before = dict(self.ceilings)
+        self.ceilings_moved = False
         self.recipe_ceilings()
-        if self.ceilings != before:
+        if self.ceilings != before or self.ceilings_moved:
             self.one_pass()
         self.models()
         self.bucket_pins(self.solve())
@@ -1113,8 +1299,8 @@ CUSTOM_EMC_COMMENT = (
 FLUIDS_COMMENT = (
     "EMC per 1000 mB of the fluids the Pack lists, for the Prestige mod (ProjectE can't hold fluid values) and its GT "
     "recipe mapper. GENERATED by docs/research/emc-pricing/generate.py: edit hand_values.json there and re-run it. Water "
-    "is the one free fluid. Lava and milk are ProjectE's bucket values minus the empty bucket, steam, distilled water "
-    "and ice are nominal; a floored material's molten fluid is its floor per 144 mB. Every other fluid is unlisted: "
+    "is the one free fluid. Lava and milk are ProjectE's bucket values minus the empty bucket, steam is nominal "
+    "(distilled water and ice derive from their routes); a floored material's molten fluid is its floor per 144 mB. Every other fluid is unlisted: "
     "the GT recipe mapper derives it from its recipes (#72), the gases GT makes from nothing or water alone from their "
     "recipes' EU and machine time (#63). A filled bucket is worth the empty bucket plus its fluid (custom_emc.json).")
 
@@ -1144,6 +1330,12 @@ def write(g):
                    'ceilings_comment': 'Rarity-priced materials a GT recipe makes for less (#63 R1, recipe_ceilings()), '
                                        'pinned at that recipe\'s cost as first found.',
                    'ceilings': dict(sorted(g.ceilings.items())),
+                   'fresh_ceilings_comment': 'R1 ceilings from decompositions and joint main routes (#63), recomputed '
+                                             'from each dump; a new value within 3% of the last keeps it.',
+                   'fresh_ceilings': dict(sorted(g.fresh_ceilings.items())),
+                   'decomposition_floors_comment': 'Units raised to what decomposing them gives (#99, recipe_consistency()); '
+                                                   'a new floor within 10% of the last keeps it.',
+                   'decomposition_floors': {m: v for m, (v, w) in sorted(g.units.items()) if w == 'decomposition floor'},
                    'sub_unit_comment': 'Items a dump taken without sub_unit() pins showed at 0 (#63), pinned at 1; '
                                        'kept while later dumps show only the pin.',
                    'sub_unit': sorted(k for k, (_, why) in g.pins.items() if why.startswith('cheapest recipe costs'))},

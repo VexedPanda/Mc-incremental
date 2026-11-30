@@ -1,23 +1,22 @@
 # Prestiges per tier (#59), from dump dump.txt.xz
 
 EMC per Run area when fully mined and banked (ores | other blocks | total):
-  overworld    63,198,353 |    1,416,793 |   64,615,146
-  the_end      18,561,029 |      711,494 |   19,272,523
-  the_nether   31,203,034 |    3,575,802 |   34,778,836
+  overworld    63,498,853 |    1,452,773 |   64,951,625
+  the_end      16,853,460 |      707,641 |   17,561,101
+  the_nether   30,808,684 |    6,750,653 |   37,559,337
 
 | Tier | Kit cost | Net EMC/Run (dimension) | Kit Runs | Discovery Runs | Prestiges |
 |---|---:|---|---:|---:|---:|
-| LV | 276,764 | 6,461,515 (overworld) | 0.0 | 6.3 | **6.4** |
-| MV | 406,380 | 9,621,432 (overworld) | 0.0 | 8.2 | **8.2** |
-| HV | 1,343,456 | 31,740,856 (overworld) | 0.0 | 6.7 | **6.8** |
-| EV | 1,670,817 | 63,340,033 (overworld) | 0.0 | 4.5 | **4.5** |
-| IV | 57,415,344 | 63,340,033 (overworld) | 0.9 | 4.4 | **5.3** |
-| LUV | 266,752,594 | 63,340,033 (overworld) | 4.2 | 2.1 | **6.3** |
-| ZPM | 572,799,365 | 63,340,033 (overworld) | 9.0 | 0.0 | **9.0** |
-| UV | 660,688,395 | 63,340,033 (overworld) | 10.4 | 0.0 | **10.4** |
+| LV | 287,218 | 6,495,163 (overworld) | 0.0 | 6.3 | **6.4** |
+| MV | 381,780 | 9,670,105 (overworld) | 0.0 | 8.2 | **8.2** |
+| HV | 1,158,916 | 31,894,704 (overworld) | 0.0 | 6.7 | **6.8** |
+| EV | 1,257,790 | 63,644,130 (overworld) | 0.0 | 4.5 | **4.5** |
+| IV | 56,879,900 | 63,644,130 (overworld) | 0.9 | 4.4 | **5.3** |
+| LUV | 261,229,721 | 63,644,130 (overworld) | 4.1 | 2.1 | **6.2** |
+| ZPM | 550,393,989 | 63,644,130 (overworld) | 8.6 | 0.0 | **8.6** |
+| UV | 624,042,400 | 63,644,130 (overworld) | 9.8 | 0.0 | **9.8** |
 
 Invariants (kit cost rises with tier; 5-10 Prestiges per tier):
 - EV takes 4.5 Prestiges, outside 5-10
-- UV takes 10.4 Prestiges, outside 5-10
 
 Assumptions: ore fraction mined per tier {'lv': 0.1, 'mv': 0.15, 'hv': 0.5, 'ev': 1.0, 'iv': 1.0, 'luv': 1.0, 'zpm': 1.0, 'uv': 1.0}; rock fraction 0.1; dimensions from {'overworld': 'lv', 'the_nether': 'mv', 'the_end': 'ev'}; 2000 games, 3 candidates.
