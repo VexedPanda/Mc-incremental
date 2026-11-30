@@ -33,6 +33,12 @@ ProjectE's own metal defaults (tin, lead, silver, ... at multiples of iron) are 
 `metals.json` with its vanilla entries (`pack/kubejs/data/projecte/pe_custom_conversions/metals.json`, which
 `emcmodel.py` reads too).
 
+**Small and tiny dusts (#63).** Since the Prestige mod v0.10.0, crafting 4 small or 9 tiny dusts back into a dust
+no longer sets the dust's price (ProjectE rounded each down and walked dusts to a multiple of 36 below their route,
+soda ash from 34 to 8): a dust keeps its route and its small and tiny dusts are a quarter and a ninth of it, rounded
+down. Crafting them back gains under 9 EMC per dust, accepted as rounding. `generate.py` no longer pins a small or
+tiny dust the game values through its dust, nor keeps a sub-unit pin only because the last dump showed it at that pin.
+
 The balancing metric (owner decision, #59) is **Prestiges per tier: about 5-10 per tier**, counting the Runs spent
 discovering the tier's materials. `prestiges_per_tier.py` reports it from a dump; its output is committed as
 `prestiges_per_tier.txt`, and the audit's as `audit.txt`.

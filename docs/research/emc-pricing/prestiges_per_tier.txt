@@ -1,23 +1,23 @@
 # Prestiges per tier (#59), from dump dump.txt.xz
 
 EMC per Run area when fully mined and banked (ores | other blocks | total):
-  overworld    63,859,751 |    1,416,984 |   65,276,736
-  the_end      18,744,420 |      710,904 |   19,455,324
-  the_nether   31,180,627 |    3,575,477 |   34,756,104
+  overworld    63,800,153 |    1,416,672 |   65,216,825
+  the_end      18,561,483 |      709,410 |   19,270,893
+  the_nether   31,178,820 |    3,575,477 |   34,754,298
 
 | Tier | Kit cost | Net EMC/Run (dimension) | Kit Runs | Discovery Runs | Prestiges |
 |---|---:|---|---:|---:|---:|
-| LV | 265,982 | 6,527,674 (overworld) | 0.0 | 6.3 | **6.3** |
-| MV | 389,935 | 9,720,661 (overworld) | 0.0 | 8.2 | **8.2** |
-| HV | 1,367,942 | 32,071,574 (overworld) | 0.0 | 6.7 | **6.8** |
-| EV | 1,695,645 | 64,001,450 (overworld) | 0.0 | 4.5 | **4.5** |
-| IV | 57,546,638 | 64,001,450 (overworld) | 0.9 | 4.4 | **5.3** |
-| LUV | 267,630,073 | 64,001,450 (overworld) | 4.2 | 2.1 | **6.3** |
-| ZPM | 576,384,660 | 64,001,450 (overworld) | 9.0 | 0.0 | **9.0** |
-| UV | 663,262,352 | 64,001,450 (overworld) | 10.4 | 0.0 | **10.4** |
+| LV | 270,545 | 6,521,682 (overworld) | 0.0 | 6.3 | **6.3** |
+| MV | 392,295 | 9,711,690 (overworld) | 0.0 | 8.2 | **8.2** |
+| HV | 1,370,766 | 32,041,744 (overworld) | 0.0 | 6.7 | **6.8** |
+| EV | 1,671,086 | 63,941,820 (overworld) | 0.0 | 4.5 | **4.5** |
+| IV | 57,437,083 | 63,941,820 (overworld) | 0.9 | 4.4 | **5.3** |
+| LUV | 266,314,993 | 63,941,820 (overworld) | 4.2 | 2.1 | **6.3** |
+| ZPM | 573,555,722 | 63,941,820 (overworld) | 9.0 | 0.0 | **9.0** |
+| UV | 661,156,644 | 63,941,820 (overworld) | 10.3 | 0.0 | **10.3** |
 
 Invariants (kit cost rises with tier; 5-10 Prestiges per tier):
 - EV takes 4.5 Prestiges, outside 5-10
-- UV takes 10.4 Prestiges, outside 5-10
+- UV takes 10.3 Prestiges, outside 5-10
 
 Assumptions: ore fraction mined per tier {'lv': 0.1, 'mv': 0.15, 'hv': 0.5, 'ev': 1.0, 'iv': 1.0, 'luv': 1.0, 'zpm': 1.0, 'uv': 1.0}; rock fraction 0.1; dimensions from {'overworld': 'lv', 'the_nether': 'mv', 'the_end': 'ev'}; 2000 games, 3 candidates.
