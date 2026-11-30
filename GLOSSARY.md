@@ -79,3 +79,33 @@ _Avoid_: Grind
 **Meta progression**:
 Progress that survives Prestige and makes each later Run faster or deeper.
 _Avoid_: Permanent upgrades, account progress
+
+### Pricing
+
+**EMC price**:
+What an item or fluid is worth in EMC.
+_Avoid_: Value, cost (cost is what a recipe consumes)
+
+**Route**:
+One recipe, or chain of recipes, that makes an item, costed at its inputs plus machine time plus EU.
+_Avoid_: Path, source
+
+**Main route**:
+A Route where the item is the intended product, not a leftover or the result of breaking something down.
+_Avoid_: Primary recipe, first output
+
+**Byproduct**:
+Any output of a Route other than the item it is a Main route for.
+_Avoid_: Secondary, remainder, side output
+
+**Pin**:
+An EMC price set by hand instead of derived from Routes.
+_Avoid_: Override, hand value, ceiling, floor
+
+**EMC loop**:
+A recipe whose outputs are priced above its full cost, so running it creates EMC.
+_Avoid_: Exploit, dupe
+
+**Packing recipe**:
+A 1-to-1 conversion whose exact reverse also exists, such as a dust into 9 tiny dusts.
+_Avoid_: Compression, unpacking (one direction of it)
