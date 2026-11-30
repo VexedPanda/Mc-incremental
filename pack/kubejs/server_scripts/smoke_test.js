@@ -558,18 +558,20 @@ const SMOKE_TEST_ASSERTIONS = [
     }
   },
   {
-    name: '#59 free fluids are priced per tier, anchored at lava (64): air and oxygen 64 (LV), nether air 128 (MV); #81 nitrogen listed above lava',
+    name: '#63 free fluids are left to the game at their recipe cost: air about 6 (the gas collector\'s EU and time), nether air and ender air above it; hydrogen, oxygen and nitrogen are unlisted and derived from their routes',
     check: server => {
       const v = JsonIO.read(SMOKE_FLUID_EMC_FILE).emc_per_1000_mb
-      const lava = v['minecraft:lava']
-      const expected = { 'gtceu:air': lava, 'gtceu:oxygen': lava, 'gtceu:nether_air': 2 * lava }
-      Object.keys(expected).forEach(f => {
-        if (v[f] != expected[f]) throw f + ' is ' + v[f] + ', expected ' + expected[f]
+      const derived = id => Number(smokeFluidEmc.valuePerBucket(smokeRegistries.FLUID.get(smokeRL.parse(id))))
+      ;['gtceu:air', 'gtceu:nether_air', 'gtceu:ender_air', 'gtceu:hydrogen', 'gtceu:oxygen', 'gtceu:nitrogen',
+        'gtceu:carbon_monoxide', 'gtceu:carbon_dioxide'].forEach(f => {
+        if (v[f] !== undefined) throw f + ' is listed at ' + v[f] + '; the game derives it from its recipes'
+        if (!(derived(f) >= 1)) throw f + ' is derived at ' + derived(f)
       })
-      // #81: nitrogen is listed at what separating air costs (its cheapest route, a gaining glyceryl trinitrate
-      // electrolysis, drove it to 0-2 and moved it on every re-run), and the runtime value follows the list
-      const nitrogen = Number(smokeFluidEmc.valuePerBucket(smokeRegistries.FLUID.get(smokeRL.parse('gtceu:nitrogen'))))
-      if (!(v['gtceu:nitrogen'] > lava) || nitrogen != v['gtceu:nitrogen']) throw 'nitrogen is ' + nitrogen + ', listed ' + v['gtceu:nitrogen']
+      const air = derived('gtceu:air')
+      if (air < 5 || air > 7) throw 'air is ' + air + ', expected the gas collector\'s EU and time, about 6'
+      if (!(derived('gtceu:nether_air') > air && derived('gtceu:ender_air') > derived('gtceu:nether_air'))) {
+        throw 'nether air ' + derived('gtceu:nether_air') + ' and ender air ' + derived('gtceu:ender_air') + ' should cost more than air ' + air
+      }
       return true
     }
   },

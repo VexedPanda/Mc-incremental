@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/ProjectE/custom_emc.json"
-hash = "1431e46680450d32c5b688bc2d462135083bae9dd278e2cd974ca94d2523229d"
+hash = "1fa6641640c48323a33c351c4d7962ca090651fabf91a7cdd682df12210805d6"
 
 [[files]]
 file = "config/ProjectE/mapping.toml"
@@ -154,7 +154,7 @@ hash = "49ef0ba57e0147b831fc69b2b2b54aa2c883c4b7aeaa507a6926377c0776064b"
 
 [[files]]
 file = "kubejs/data/mcincremental_prestige/fluid_emc/fluids.json"
-hash = "1bd4efafbb282072a416079483e511aef1bfe1706282da931f1357eb5f1fa271"
+hash = "3894c8b63ecd6ee428cf49d93cb57416c1f934d43db5ae2208233f46727c479a"
 
 [[files]]
 file = "kubejs/data/projecte/pe_custom_conversions/defaults.json"
@@ -174,7 +174,7 @@ hash = "61f1333b39b3988241513cad064788da8e4cd5c296263fa0c735a705a858a66f"
 
 [[files]]
 file = "kubejs/server_scripts/smoke_test.js"
-hash = "f77f07867e122fbbc051f94554bcd403da0560a3a9c7c1dd818cbc20a60494cf"
+hash = "936a8e49d6f4208f98f3ad9e74bb0f54bd848b381f39babfc5c7293b35698ef5"
 
 [[files]]
 file = "kubejs/startup_scripts/free_resource_items.js"

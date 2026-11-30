@@ -75,13 +75,8 @@
   "gtceu:raw_oil": 4096
  },
  "fluids_at_recipe_cost": {
-  "why": "Fluids listed at the cost of the named recipes (#81, #63), the gases made from air (a free fluid). Nitrogen's cheapest route in the game is a gaining one that drives it to nothing: glyceryl trinitrate electrolysis gives it off with hydrogen and oxygen worth more than the trinitrate (#63 group 4), so it came out at 0 to 2 EMC per bucket and moved on every re-run. Carbon dioxide, helium and argon come from the same liquid air distillation: while only nitrogen was listed it carried the whole cost, and once the Prestige mod lowered the largest outputs of gaining recipes (v0.8.0, #63 2a) nothing was left for them (helium 1, carbon dioxide 0). Each recipe's cost (its inputs, listed or else the value the game derives, its machine time and EU, less the other listed fluids and the items it also gives) is split by amount across the fluids listed here that it makes, so each pays its share of the time and EU; a fluid takes the cheapest of its recipes.",
-  "fluids": {
-   "gtceu:argon": ["gtceu:distillation_tower/distill_liquid_air"],
-   "gtceu:carbon_dioxide": ["gtceu:distillation_tower/distill_liquid_air"],
-   "gtceu:helium": ["gtceu:distillation_tower/distill_liquid_air"],
-   "gtceu:nitrogen": ["gtceu:centrifuge/air_separation", "gtceu:distillation_tower/distill_liquid_air"]
-  }
+  "why": "Fluids listed at the cost of the named recipes (#81, #63), split by amount across the listed fluids each makes. Empty since #63's gas re-pricing (Prestige mod v0.12.0): nitrogen, carbon dioxide, helium and argon were listed here at the liquid air recipes' cost from air at the old lava anchor (170 each), because the game drove them to nothing through gaining electrolyses and the tower's share split. The mod now maps the air collector at its EU and time (air about 6 per 1000 mB), the main route owns a price (no electrolysis or byproduct remainder lowers nitrogen or carbon dioxide, which have recipes of their own: air separation, carbon with oxygen) and towers split by amount, so the game derives them on real routes. A fluid listed here again must name every route that makes it for less as a candidate (carbon dioxide: carbon_dioxide_from_carbon too).",
+  "fluids": {}
  },
  "pin_at_derived_value": {
   "why": "Items the game can't derive although this model can, pinned at the value the model derives: the facade cover, which GT crafts with a special recipe class that ProjectE skips.",
@@ -90,14 +85,15 @@
   ]
  },
  "left_to_recipes": {
-  "why": "Items and fluids an older dump showed at 0 (so game_zero.json pinned them at the offline model's value), which the game now derives, or would if unpinned, for less: their pins held them above a cheaper route and made loops (#63 groups 1, 4 and 5). generate.py never pins them as roots of the game's zeros again (game_roots()); like U-238 (#81), they are left to recipes. Chloroform, dichlorobenzene and titanium tetrachloride (#63): the game left them at 0 because the GT recipe mapper gave chlorine no seed value, and chloroform pinned at 283 (its 6 chlorine and methane cost far more) set chlorine at 93 through its electrolysis, in a loop through hydrochloric acid that never settled. The turbine rotor (#63): one item whose material and durability are data components; the game values each assembled rotor stack from its own recipe and (Prestige mod v0.11.0) the plain item at the cheapest of them, so a pin on the plain item (30,751, from the offline model) made a worn rotor of a cheap material worth far more than it cost. Decalcified bauxite sludge (#63): pinned at 599 per 1000 mB, below its only route (the distillery, about 4,450), so the bauxite sludge centrifuge gained.",
+  "why": "Items and fluids an older dump showed at 0 (so game_zero.json pinned them at the offline model's value), which the game now derives, or would if unpinned, for less: their pins held them above a cheaper route and made loops (#63 groups 1, 4 and 5). generate.py never pins them as roots of the game's zeros again (game_roots()); like U-238 (#81), they are left to recipes. Chloroform, dichlorobenzene and titanium tetrachloride (#63): the game left them at 0 because the GT recipe mapper gave chlorine no seed value, and chloroform pinned at 283 (its 6 chlorine and methane cost far more) set chlorine at 93 through its electrolysis, in a loop through hydrochloric acid that never settled. The turbine rotor (#63): one item whose material and durability are data components; the game values each assembled rotor stack from its own recipe and (Prestige mod v0.11.0) the plain item at the cheapest of them, so a pin on the plain item (30,751, from the offline model) made a worn rotor of a cheap material worth far more than it cost. Decalcified bauxite sludge (#63): pinned at 599 per 1000 mB, below its only route (the distillery, about 4,450), so the bauxite sludge centrifuge gained. Sulfuric gas (#63 design call 2A): pinned at 1,339 per 1000 mB, the whole-feed value an old dump froze from a distillery, above what the heavy oil tower makes it for, so that tower could not be split; towers now split their cost by amount. Tiny dark ash (#63 design call 1A): pinned at 139, a share of the primitive blast furnace's steel recipe, far above its own route (unpacking dark ash, under 1 EMC a tiny dust, so sub_unit() pins it at 1); once the main route owns the price, that recipe's steel takes its cost less its byproducts, and the pin priced steel below iron.",
   "items": [
    "gtceu:sodium_nitrite_dust",
    "gtceu:tiny_blaze_dust",
    "gtceu:iridium_dust",
    "gtceu:reinforced_epoxy_resin_dust",
    "gtceu:olivine_rod",
-   "gtceu:turbine_rotor"
+   "gtceu:turbine_rotor",
+   "gtceu:tiny_dark_ash_dust"
   ],
   "fluids": [
    "gtceu:allyl_chloride",
@@ -108,7 +104,8 @@
    "gtceu:chloroform",
    "gtceu:dichlorobenzene",
    "gtceu:titanium_tetrachloride",
-   "gtceu:decalcified_bauxite_sludge"
+   "gtceu:decalcified_bauxite_sludge",
+   "gtceu:sulfuric_gas"
   ]
  },
  "floors": {
@@ -138,9 +135,7 @@
   }
  },
  "accepted_exploits": {
-  "why": "Recipes ProjectE reports gaining 100+ EMC that pricing doesn't fix, accepted with a reason; scripts/smoke-test.sh exempts recipes whose output is listed here (and those making a floored material).",
-  "outputs": {
-   "gtceu:tiny_dark_ash_dust": "#63 group 5, pending the owner's decision: unpacking 1 dark ash dust (a share of centrifuging basalt) into 9 tiny dark ash dusts, which are priced as a share of the primitive blast furnace's steel recipe (charcoal dust plus its long ULV machine time, #68), gains about 1,000 EMC per dust (about 2,000 EMC/s in a packer); it was already open at about 850 per dust, below the 100 EMC exploit warning only because ProjectE compares one tiny dust (95) with the dust (4). The advice on #63 is a hand pin (tiny = dark ash / 9)."
-  }
+  "why": "Recipes ProjectE reports gaining 100+ EMC that pricing doesn't fix, accepted with a reason; scripts/smoke-test.sh exempts recipes whose output is listed here (and those making a floored material). Only two kinds of loop are accepted (#63, 2026-11-30): rounding under 9 EMC per craft, as EMC values are whole numbers, and gains from counting a chanced or rare output at full value. Tiny dark ash left this list with its pin (#63 design call 1A, left_to_recipes).",
+  "outputs": {}
  }
 }
