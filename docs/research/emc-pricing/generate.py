@@ -46,6 +46,18 @@ from extract_yields import unit as item_unit  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 CUSTOM_EMC = os.path.join(REPO, 'pack', 'config', 'ProjectE', 'custom_emc.json')
+
+
+def _previous_pins():
+    """The item values the last run wrote (custom_emc.json), before this run overwrites them."""
+    try:
+        with open(CUSTOM_EMC) as f:
+            return {e['id']: e['emc'] for e in json.load(f).get('entries', [])}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+PREVIOUS_PINS = _previous_pins()
 FLUIDS = os.path.join(REPO, 'pack', 'kubejs', 'data', 'mcincremental_prestige', 'fluid_emc', 'fluids.json')
 VANILLA_UNITS = {'redstone': 'minecraft:redstone', 'diamond': 'minecraft:diamond', 'emerald': 'minecraft:emerald',
                  'coal': 'minecraft:coal', 'lapis': 'minecraft:lapis_lazuli', 'nether_quartz': 'minecraft:quartz',
@@ -970,15 +982,33 @@ class Generator:
             # EMC at that pin, though: with machine time counted (#68) a tiny dust unpacked from a dust costs well
             # above its old pin (tiny potash: 17), and pinning it at 1 would let nine of them pack into a dust at a
             # gain.
-            def is_low(k, v):
+            # A game value that is only this rule's own pin from the last run is no evidence of rounding (#63: small and
+            # tiny dusts pinned at 1 or 2 while ProjectE rounded their dust down kept those pins after the Prestige
+            # mod stopped crafting them back into the dust from setting its price).
+            def game(k):
                 g = self.items.get(k[2:])
+                return None if g is not None and PREVIOUS_PINS.get(k[2:]) == g else g
+
+            def from_dust(k):
+                # A small or tiny dust is a quarter or a ninth of its dust in the game (#63: crafting them back no longer
+                # sets the dust's price), so it needs no pin while the game values its dust at 4 or 9 or more.
+                m = re.match(r'i:([^:]+):(small|tiny)_(.+_dust)$', k)
+                if not m:
+                    return False
+                dust = self.items.get(m.group(1) + ':' + m.group(3))
+                return dust is not None and dust >= (4 if m.group(2) == 'small' else 9)
+
+            def is_low(k, v):
+                if from_dust(k):
+                    return False
+                g = game(k)
                 return v < 5 or (g is not None and g <= 2 and v < 20 and 9 * (v - g) < 100)
             low = [k for k, v in val.items() if k.startswith('i:') and is_low(k, v)
                    and k[2:] not in self.hand['items'] and k[2:] not in self.pins]
             if not low:
                 break
             for k in low:
-                g = self.items.get(k[2:])
+                g = game(k)
                 v = val[k] if not g else min(val[k], g)
                 if self.pin(k[2:], max(1, math.floor(v)), 'cheapest recipe costs %.3g EMC' % v):
                     n += 1

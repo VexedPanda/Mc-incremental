@@ -4,152 +4,117 @@ Energy counted (#64): EMC per EU by tier {'ULV': 0.006338, 'LV': 0.006338, 'MV':
 
 Time counted (#64): EMC per machine-second by tier {'ULV': 2.0, 'LV': 4.0, 'MV': 8.0, 'HV': 16.0, 'EV': 32.0, 'IV': 64.0, 'LuV': 128.0, 'ZPM': 256.0, 'UV': 512.0}; a recipe gaining no more than its time is paying for it, so the rows below gain more than that
 
-## Exploits (gaining recipes pricing should fix): 112
+## Exploits (gaining recipes pricing should fix): 77
 
 | Gain/run | Inputs | Outputs | Ratio | EMC/s | Tier | Recipe |
 |---:|---:|---:|---:|---:|---|---|
-| 49,120 | 60,584 | 109,704 | 1.81 | 1,964.8 | HV | gtceu:large_chemical_reactor/prussian_blue |
-| 49,120 | 60,584 | 109,704 | 1.81 | 1,964.8 | HV | gtceu:chemical_reactor/prussian_blue |
-| 26,762 | 3,989 | 30,751 | 7.71 | 2,676.2 | HV | gtceu:assembler/assemble_magnalium_turbine_blade |
+| 25,336 | 5,415 | 30,751 | 5.68 | 2,533.6 | HV | gtceu:assembler/assemble_magnalium_turbine_blade |
 | 21,418 | 190 | 21,608 | 113.47 | 2,677.2 | LV | gtceu:large_chemical_reactor/desulfurize_natural_gas |
 | 21,418 | 190 | 21,608 | 113.47 | 2,677.2 | LV | gtceu:chemical_reactor/desulfurize_natural_gas |
-| 17,063 | 27,865 | 44,928 | 1.61 | 568.8 | LuV | gtceu:large_chemical_reactor/naquadah_separation |
-| 16,266 | 14,485 | 30,751 | 2.12 | 1,626.6 | HV | gtceu:assembler/assemble_bronze_turbine_blade |
-| 8,058 | 22,693 | 30,751 | 1.36 | 805.8 | HV | gtceu:assembler/assemble_wrought_iron_turbine_blade |
-| 7,722 | 23,029 | 30,751 | 1.34 | 772.2 | HV | gtceu:assembler/assemble_iron_turbine_blade |
-| 6,343 | 5,865 | 12,208 | 2.08 | 253.7 | HV | gtceu:centrifuge/pgs_separation |
-| 5,032 | 1,137 | 6,169 | 5.42 | 78.9 | LV | gtceu:centrifuge/decomposition_centrifuging__redstone |
-| 4,255 | 9,426 | 13,681 | 1.45 | 212.8 | EV | gtceu:centrifuge/impure_naquadria_solution_separation |
-| 4,255 | 9,426 | 13,681 | 1.45 | 212.8 | EV | gtceu:centrifuge/impure_enriched_naquadah_solution_separation |
-| 3,098 | 27,653 | 30,751 | 1.11 | 309.8 | HV | gtceu:assembler/assemble_steel_turbine_blade |
-| 3,065 | 95 | 3,160 | 33.39 | 255.4 | LV | gtceu:centrifuge/ash_separation |
-| 2,175 | 229 | 2,404 | 10.48 | 435.0 | MV | gtceu:centrifuge/bauxite_sludge_centrifuge |
-| 1,912 | 1,260 | 3,172 | 2.52 | 318.7 | MV | gtceu:distillation_tower/distill_lightly_hydro_cracked_light_fuel |
+| 14,744 | 16,007 | 30,751 | 1.92 | 1,474.4 | HV | gtceu:assembler/assemble_bronze_turbine_blade |
+| 7,720 | 23,031 | 30,751 | 1.34 | 772.0 | HV | gtceu:assembler/assemble_wrought_iron_turbine_blade |
+| 7,720 | 23,031 | 30,751 | 1.34 | 772.0 | HV | gtceu:assembler/assemble_iron_turbine_blade |
+| 6,374 | 2,966 | 9,340 | 3.15 | 255.0 | HV | gtceu:centrifuge/pgs_separation |
+| 5,031 | 1,137 | 6,168 | 5.42 | 78.9 | LV | gtceu:centrifuge/decomposition_centrifuging__redstone |
+| 3,044 | 95 | 3,138 | 33.16 | 253.6 | LV | gtceu:centrifuge/ash_separation |
+| 2,151 | 228 | 2,380 | 10.42 | 430.3 | MV | gtceu:centrifuge/bauxite_sludge_centrifuge |
+| 1,931 | 1,260 | 3,191 | 2.53 | 321.8 | MV | gtceu:distillation_tower/distill_lightly_hydro_cracked_light_fuel |
+| 1,841 | 564 | 2,405 | 4.26 | 525.9 | EV | gtceu:electromagnetic_separator/sift_light_rare_earth_sludge |
 | 1,811 | 4,351 | 6,162 | 1.42 | 38.6 | LV | gtceu:centrifuge/decomposition_centrifuging__platinum_sludge_residue |
-| 1,684 | 7,854 | 9,538 | 1.21 | 84.2 | IV | gtceu:large_chemical_reactor/rarest_metal_mixture_separation |
-| 1,581 | 2,667 | 4,248 | 1.59 | 87.8 | HV | gtceu:centrifuge/rare_earth_sludge_dust_washing_from_sludge_mixture |
-| 1,443 | 1,630 | 3,073 | 1.89 | 1,443.2 | LV | gtceu:implosion_compressor/implode_dust_ender_pearl_itnt |
-| 1,343 | 1,585 | 2,928 | 1.85 | 223.8 | MV | gtceu:electric_blast_furnace/tetrahedrite_metallurgy |
-| 1,266 | 2,766 | 4,032 | 1.46 | 158.3 | MV | gtceu:electrolyzer/enriched_uranium_hexafluoride_separation |
-| 1,266 | 2,766 | 4,032 | 1.46 | 158.3 | MV | gtceu:electrolyzer/depleted_uranium_hexafluoride_separation |
+| 1,313 | 1,760 | 3,073 | 1.75 | 1,313.2 | LV | gtceu:implosion_compressor/implode_dust_ender_pearl_itnt |
 | 1,262 | 7 | 1,269 | 187.71 | 2,524.5 | LV | gtceu:packer/unpackage_dark_ash_tiny_dust |
-| 1,151 | 1,922 | 3,073 | 1.60 | 1,151.2 | LV | gtceu:implosion_compressor/implode_dust_ender_pearl_dynamite |
-| 1,051 | 564 | 1,615 | 2.86 | 300.2 | EV | gtceu:electromagnetic_separator/sift_light_rare_earth_sludge |
-| 972 | 547 | 1,519 | 2.78 | 44.2 | MV | gtceu:electrolyzer/decomposition_electrolyzing_biotite |
+| 1,134 | 547 | 1,681 | 3.07 | 51.6 | MV | gtceu:electrolyzer/decomposition_electrolyzing_biotite |
 | 950 | 202 | 1,152 | 5.71 | 47.5 | ULV | gtceu:mixer/gunpowder_from_carbon |
 | 924 | 228 | 1,152 | 5.06 | 30.8 | ULV | gtceu:mixer/gunpowder_from_charcoal |
-| 890 | 880 | 1,770 | 2.01 | 177.9 | HV | gtceu:centrifuge/acidic_naquadria_solution_separation |
-| 890 | 880 | 1,770 | 2.01 | 177.9 | HV | gtceu:centrifuge/acidic_enriched_naquadah_separation |
-| 879 | 1,319 | 2,198 | 1.67 | 146.5 | MV | gtceu:electric_blast_furnace/chalcopyrite_metallurgy |
-| 795 | 59 | 854 | 14.49 | 198.8 | MV | gtceu:centrifuge/lava_separation |
-| 789 | 955 | 1,745 | 1.83 | 131.6 | MV | gtceu:distillation_tower/distill_severely_hydro_cracked_heavy_fuel |
-| 776 | 642 | 1,418 | 2.21 | 77.6 | MV | gtceu:electrolyzer/decomposition_electrolyzing_glyceryl_trinitrate |
+| 816 | 955 | 1,771 | 1.85 | 136.0 | MV | gtceu:distillation_tower/distill_severely_hydro_cracked_heavy_fuel |
+| 794 | 59 | 853 | 14.46 | 198.4 | MV | gtceu:centrifuge/lava_separation |
 | 703 | 1,409 | 2,112 | 1.50 | 14.4 | MV | gtceu:centrifuge/glowstone_separation |
-| 617 | 2,247 | 2,864 | 1.27 | 58.7 | EV | gtceu:chemical_bath/tungstic_acid_from_tungstate |
-| 590 | 4,018 | 4,608 | 1.15 | 98.3 | MV | gtceu:electric_blast_furnace/galena_metallurgy |
-| 576 | 610 | 1,186 | 1.94 | 130.8 | LV | gtceu:extractor/extract_blaze_rod |
-| 566 | 586 | 1,152 | 1.97 | 128.7 | ULV | gtceu:macerator/macerate_blaze_rod |
+| 563 | 707 | 1,270 | 1.80 | 44.7 | MV | gtceu:electrolyzer/decomposition_electrolyzing_asbestos |
+| 558 | 586 | 1,144 | 1.95 | 93.0 | MV | gtceu:distillation_tower/distill_lightly_hydro_cracked_heavy_fuel |
 | 549 | 603 | 1,152 | 1.91 | 18.3 | ULV | gtceu:mixer/gunpowder_from_coal |
-| 547 | 586 | 1,133 | 1.93 | 91.1 | MV | gtceu:distillation_tower/distill_lightly_hydro_cracked_heavy_fuel |
-| 480 | 1,851 | 2,332 | 1.26 | 80.1 | MV | gtceu:distillation_tower/distill_lightly_hydro_cracked_naphtha |
-| 457 | 707 | 1,164 | 1.65 | 36.2 | MV | gtceu:electrolyzer/decomposition_electrolyzing_asbestos |
-| 453 | 2,620 | 3,073 | 1.17 | 453.2 | LV | gtceu:implosion_compressor/implode_dust_ender_pearl_tnt |
-| 450 | 798 | 1,248 | 1.56 | 75.0 | MV | gtceu:electric_blast_furnace/pyrite_metallurgy |
-| 439 | 243 | 682 | 2.81 | 58.5 | HV | gtceu:large_chemical_reactor/carbon_dioxide_from_methane |
-| 439 | 243 | 682 | 2.81 | 58.5 | HV | gtceu:chemical_reactor/carbon_dioxide_from_methane |
-| 427 | 206 | 633 | 3.07 | 32.8 | MV | gtceu:electrolyzer/decomposition_electrolyzing_potassium_feldspar |
-| 409 | 900 | 1,309 | 1.46 | 12.8 | MV | gtceu:pyrolyse_oven/log_to_wood_tar |
-| 402 | 619 | 1,021 | 1.65 | 67.0 | MV | gtceu:distillation_tower/distill_severely_steam_cracked_heavy_fuel |
-| 401 | 69 | 470 | 6.78 | 80.1 | MV | gtceu:electrolyzer/decomposition_electrolyzing_saltpeter |
-| 400 | 909 | 1,309 | 1.44 | 25.0 | MV | gtceu:pyrolyse_oven/log_to_wood_tar_nitrogen |
-| 366 | 109 | 475 | 4.37 | 87.2 | MV | gtceu:electrolyzer/decomposition_electrolyzing_sulfuric_copper_solution |
-| 319 | 303 | 622 | 2.05 | 118.1 | MV | gtceu:electrolyzer/decomposition_electrolyzing_ammonium_formate |
-| 308 | 54 | 362 | 6.67 | 384.7 | LV | gtceu:electrolyzer/decomposition_electrolyzing_ammonia |
-| 301 | 1,463 | 1,764 | 1.21 | 15.1 | HV | gtceu:large_chemical_reactor/ethylene_from_glycerol |
-| 301 | 1,463 | 1,764 | 1.21 | 15.1 | HV | gtceu:chemical_reactor/ethylene_from_glycerol |
-| 276 | 48 | 324 | 6.70 | 153.1 | MV | gtceu:electrolyzer/decomposition_electrolyzing_methanol |
-| 256 | 338 | 594 | 1.76 | 6.4 | ULV | gtceu:primitive_blast_furnace/steel_from_charcoal_dust_wrought |
-| 248 | 54 | 302 | 5.60 | 77.5 | MV | gtceu:electrolyzer/decomposition_electrolyzing_sodium_nitrite |
+| 518 | 1,851 | 2,370 | 1.28 | 86.4 | MV | gtceu:distillation_tower/distill_lightly_hydro_cracked_naphtha |
+| 493 | 2,580 | 3,073 | 1.19 | 493.2 | LV | gtceu:implosion_compressor/implode_dust_ender_pearl_tnt |
+| 464 | 1,585 | 2,049 | 1.29 | 77.3 | MV | gtceu:electric_blast_furnace/tetrahedrite_metallurgy |
+| 458 | 69 | 527 | 7.61 | 91.5 | MV | gtceu:electrolyzer/decomposition_electrolyzing_saltpeter |
+| 440 | 242 | 682 | 2.82 | 58.7 | HV | gtceu:large_chemical_reactor/carbon_dioxide_from_methane |
+| 440 | 242 | 682 | 2.82 | 58.7 | HV | gtceu:chemical_reactor/carbon_dioxide_from_methane |
+| 375 | 2,698 | 3,073 | 1.14 | 375.2 | LV | gtceu:implosion_compressor/implode_dust_ender_pearl_dynamite |
+| 329 | 619 | 949 | 1.53 | 54.9 | MV | gtceu:distillation_tower/distill_severely_steam_cracked_heavy_fuel |
+| 320 | 302 | 622 | 2.06 | 118.5 | MV | gtceu:electrolyzer/decomposition_electrolyzing_ammonium_formate |
+| 318 | 1,426 | 1,744 | 1.22 | 15.9 | HV | gtceu:large_chemical_reactor/ethylene_from_glycerol |
+| 318 | 1,426 | 1,744 | 1.22 | 15.9 | HV | gtceu:chemical_reactor/ethylene_from_glycerol |
+| 309 | 53 | 362 | 6.80 | 385.9 | LV | gtceu:electrolyzer/decomposition_electrolyzing_ammonia |
+| 277 | 47 | 324 | 6.84 | 153.7 | MV | gtceu:electrolyzer/decomposition_electrolyzing_methanol |
+| 256 | 342 | 598 | 1.75 | 6.4 | ULV | gtceu:primitive_blast_furnace/steel_from_charcoal_dust_wrought |
+| 254 | 54 | 308 | 5.71 | 79.4 | MV | gtceu:electrolyzer/decomposition_electrolyzing_sodium_nitrite |
+| 248 | 1,170 | 1,418 | 1.21 | 24.8 | MV | gtceu:electrolyzer/decomposition_electrolyzing_glyceryl_trinitrate |
 | 241 | 78 | 319 | 4.08 | 240.7 | HV | gtceu:distillation_tower/distill_heavy_oil |
-| 234 | 2,334 | 2,568 | 1.10 | 39.0 | MV | gtceu:electric_blast_furnace/sphalerite_metallurgy |
 | 233 | 25 | 258 | 10.15 | 77.5 | LV | gtceu:centrifuge/quartz_sand_separation |
-| 224 | 1,158 | 1,382 | 1.19 | 37.3 | MV | gtceu:distillation_tower/distill_lightly_steam_cracked_light_fuel |
-| 218 | 42 | 260 | 6.22 | 218.2 | LV | gtceu:electrolyzer/decomposition_electrolyzing_methane |
+| 219 | 41 | 260 | 6.37 | 219.2 | LV | gtceu:electrolyzer/decomposition_electrolyzing_methane |
 | 218 | 46 | 264 | 5.68 | 62.1 | MV | gtceu:electrolyzer/decomposition_electrolyzing_calcium_hydroxide |
-| 206 | 1,118 | 1,324 | 1.18 | 41.2 | LV | gtceu:large_chemical_reactor/paracetamol |
-| 206 | 1,118 | 1,324 | 1.18 | 41.2 | LV | gtceu:chemical_reactor/paracetamol |
-| 192 | 343 | 535 | 1.56 | 25.2 | LV | gtceu:electrolyzer/decomposition_electrolyzing_iron_iii_chloride |
-| 167 | 363 | 530 | 1.46 | 41.3 | LV | gtceu:extractor/extract_polyphenylene_sulfide_block |
-| 163 | 1,459 | 1,622 | 1.11 | 16.3 | HV | gtceu:large_chemical_reactor/polychlorinated_biphenyl |
-| 163 | 1,459 | 1,622 | 1.11 | 16.3 | HV | gtceu:chemical_reactor/polychlorinated_biphenyl |
+| 195 | 492 | 687 | 1.40 | 15.0 | MV | gtceu:electrolyzer/decomposition_electrolyzing_potassium_feldspar |
+| 188 | 1,158 | 1,346 | 1.16 | 31.3 | MV | gtceu:distillation_tower/distill_lightly_steam_cracked_light_fuel |
+| 171 | 624 | 795 | 1.27 | 42.8 | MV | gtceu:distillation_tower/distill_dissolved_calcium_acetate |
 | 157 | 124 | 281 | 2.26 | 157.0 | MV | gtceu:distillation_tower/distill_oil |
-| 155 | 237 | 392 | 1.66 | 18.3 | MV | gtceu:electrolyzer/decomposition_electrolyzing_mirabilite |
+| 156 | 718 | 874 | 1.22 | 6.1 | MV | gtceu:electrolyzer/acetic_acid_electrolysis |
 | 151 | 9 | 160 | 18.81 | 151.5 | ULV | gtceu:assembler/studs_black |
-| 150 | 626 | 776 | 1.24 | 37.5 | MV | gtceu:distillation_tower/distill_dissolved_calcium_acetate |
+| 146 | 222 | 368 | 1.66 | 12.2 | LV | gtceu:centrifuge/decomposition_centrifuging__marble |
+| 146 | 64 | 210 | 3.29 | 14.6 | ULV | gtceu:large_chemical_reactor/salt |
+| 146 | 64 | 210 | 3.29 | 14.6 | ULV | gtceu:chemical_reactor/salt |
+| 144 | 610 | 754 | 1.24 | 32.6 | LV | gtceu:extractor/extract_blaze_rod |
 | 137 | 21 | 158 | 7.68 | 54.8 | LV | gtceu:centrifuge/red_sand_separation |
-| 130 | 460 | 590 | 1.28 | 5.4 | MV | gtceu:large_chemical_reactor/polydimethylsiloxane_from_silicon |
-| 130 | 460 | 590 | 1.28 | 5.4 | MV | gtceu:chemical_reactor/polydimethylsiloxane_from_silicon |
-| 129 | 263 | 392 | 1.49 | 80.3 | LV | gtceu:electrolyzer/decomposition_electrolyzing_ethane |
-| 113 | 484 | 597 | 1.23 | 18.8 | MV | gtceu:distillation_tower/distill_lightly_steam_cracked_heavy_fuel |
-| 112 | 45 | 157 | 3.49 | 62.2 | LV | gtceu:electrolyzer/decomposition_electrolyzing_hydrochloric_acid |
-| 110 | 222 | 332 | 1.50 | 9.2 | LV | gtceu:centrifuge/decomposition_centrifuging__marble |
-| 103 | 112 | 214 | 1.92 | 51.4 | HV | gtceu:distillation_tower/distill_charcoal_byproducts |
-| 100 | 291 | 391 | 1.34 | 41.5 | MV | gtceu:electrolyzer/decomposition_electrolyzing_monochloramine |
+| 134 | 586 | 720 | 1.23 | 30.5 | ULV | gtceu:macerator/macerate_blaze_rod |
+| 117 | 337 | 454 | 1.35 | 29.2 | MV | gtceu:distillation_tower/distill_coal_tar |
+| 101 | 222 | 323 | 1.45 | 41.9 | MV | gtceu:electrolyzer/decomposition_electrolyzing_monochloramine |
 | 91 | 169 | 260 | 1.54 | 45.6 | MV | gtceu:electrolyzer/decomposition_electrolyzing_formic_acid |
-| 84 | 126 | 210 | 1.67 | 8.4 | ULV | gtceu:large_chemical_reactor/salt |
-| 84 | 126 | 210 | 1.67 | 8.4 | ULV | gtceu:chemical_reactor/salt |
-| 82 | 50 | 132 | 2.62 | 27.2 | LV | gtceu:electrolyzer/decomposition_electrolyzing_silicon_dioxide |
+| 90 | 484 | 574 | 1.19 | 15.0 | MV | gtceu:distillation_tower/distill_lightly_steam_cracked_heavy_fuel |
+| 83 | 309 | 392 | 1.27 | 11.5 | MV | gtceu:electrolyzer/decomposition_electrolyzing_gypsum |
 | 81 | 211 | 292 | 1.39 | 12.5 | LV | gtceu:electrolyzer/decomposition_electrolyzing_amethyst |
-| 72 | 420 | 492 | 1.17 | 6.0 | LV | gtceu:large_chemical_reactor/chlorobenzene |
-| 72 | 420 | 492 | 1.17 | 6.0 | LV | gtceu:chemical_reactor/chlorobenzene |
-| 69 | 361 | 430 | 1.19 | 28.6 | MV | gtceu:electrolyzer/decomposition_electrolyzing_formamide |
-| 53 | 338 | 391 | 1.16 | 53.2 | LV | gtceu:implosion_compressor/implode_dust_glass_itnt |
-| 52 | 366 | 418 | 1.14 | 52.2 | LV | gtceu:implosion_compressor/implode_dust_sugar_itnt |
+| 81 | 50 | 131 | 2.60 | 26.9 | LV | gtceu:electrolyzer/decomposition_electrolyzing_silicon_dioxide |
+| 70 | 360 | 430 | 1.19 | 29.0 | MV | gtceu:electrolyzer/decomposition_electrolyzing_formamide |
+| 69 | 568 | 637 | 1.12 | 8.6 | LV | gtceu:large_chemical_reactor/vinyl_chloride_from_ethane |
+| 69 | 568 | 637 | 1.12 | 8.6 | LV | gtceu:chemical_reactor/vinyl_chloride_from_ethane |
+| 53 | 167 | 220 | 1.32 | 8.8 | MV | gtceu:electrolyzer/decomposition_electrolyzing_red_granite |
+| 52 | 37 | 89 | 2.40 | 28.9 | LV | gtceu:electrolyzer/decomposition_electrolyzing_hydrochloric_acid |
 | 43 | 2 | 45 | 26.13 | 173.1 | ULV | gtceu:alloy_smelter/alloy_smelt_rubber_to_nugget |
 | 41 | 23 | 64 | 2.81 | 13.7 | ULV | gtceu:macerator/macerate_clay |
-| 40 | 181 | 221 | 1.22 | 16.5 | MV | gtceu:electrolyzer/decomposition_electrolyzing_hypochlorous_acid |
+| 40 | 113 | 153 | 1.35 | 16.5 | MV | gtceu:electrolyzer/decomposition_electrolyzing_hypochlorous_acid |
 | 39 | 6 | 45 | 7.80 | 39.2 | ULV | gtceu:fluid_solidifier/solidify_rubber_to_nugget |
-| 38 | 154 | 192 | 1.24 | 7.5 | ULV | gtceu:assembler/name_tag |
+| 38 | 154 | 192 | 1.24 | 7.6 | ULV | gtceu:assembler/name_tag |
 | 32 | 138 | 170 | 1.23 | 16.1 | ULV | gtceu:large_chemical_reactor/carbon_dioxide_from_carbon |
 | 32 | 138 | 170 | 1.23 | 16.1 | ULV | gtceu:chemical_reactor/carbon_dioxide_from_carbon |
-| 31 | 167 | 198 | 1.18 | 5.1 | MV | gtceu:electrolyzer/decomposition_electrolyzing_red_granite |
 | 28 | 143 | 170 | 1.19 | 6.9 | ULV | gtceu:large_chemical_reactor/carbon_dioxide_from_charcoal_dust |
 | 28 | 143 | 170 | 1.19 | 6.9 | ULV | gtceu:chemical_reactor/carbon_dioxide_from_charcoal_dust |
-| 25 | 7 | 32 | 4.73 | 50.5 | LV | gtceu:packer/package_calcite_small_dust |
-| 20 | 12 | 32 | 2.72 | 40.5 | LV | gtceu:packer/package_calcite_tiny_dust |
-| 19 | 40 | 59 | 1.49 | 43.1 | LV | gtceu:extractor/extract_polyphenylene_sulfide_dust |
-| 18 | 41 | 59 | 1.45 | 40.9 | LV | gtceu:extractor/extract_polyphenylene_sulfide_ingot |
-| 16 | 43 | 59 | 1.39 | 36.4 | LV | gtceu:extractor/extract_polyphenylene_sulfide_plate |
 
-Of those, gaining 100+ EMC per run: 86
+Of those, gaining 100+ EMC per run: 58
 
 ## Recipes making a floored late-tier material (intended, owner decision 3): 24
 
 | Gain/run | Inputs | Outputs | Ratio | EMC/s | Tier | Recipe |
 |---:|---:|---:|---:|---:|---|---|
-| 1,528,464 | 241,008 | 1,769,472 | 7.34 | 67,931.7 | IV | gtceu:mixer/hsse |
-| 1,516,769 | 252,704 | 1,769,473 | 7.00 | 4,791.6 | EV | gtceu:alloy_blast_smelter/hsse_gas |
-| 1,510,157 | 259,316 | 1,769,473 | 6.82 | 3,196.1 | EV | gtceu:alloy_blast_smelter/hsse |
+| 1,528,351 | 241,121 | 1,769,472 | 7.34 | 67,926.7 | IV | gtceu:mixer/hsse |
+| 1,516,656 | 252,817 | 1,769,473 | 7.00 | 4,791.2 | EV | gtceu:alloy_blast_smelter/hsse_gas |
+| 1,510,044 | 259,429 | 1,769,473 | 6.82 | 3,195.9 | EV | gtceu:alloy_blast_smelter/hsse |
 | 393,744 | 822 | 394,566 | 480.27 | 78,748.9 | MV | gtceu:electrolyzer/rhodium_sulfate_separation |
-| 221,618 | 33,106 | 254,724 | 7.69 | 22,161.8 | EV | gtceu:large_chemical_reactor/indium_concentrate_separation_4x |
-| 221,618 | 33,106 | 254,724 | 7.69 | 22,161.8 | EV | gtceu:chemical_reactor/indium_concentrate_separation_4x |
+| 220,078 | 34,606 | 254,684 | 7.36 | 22,007.8 | EV | gtceu:large_chemical_reactor/indium_concentrate_separation_4x |
+| 220,078 | 34,606 | 254,684 | 7.36 | 22,007.8 | EV | gtceu:chemical_reactor/indium_concentrate_separation_4x |
+| 201,282 | 8,006 | 209,288 | 26.14 | 134,187.8 | ULV | gtceu:large_chemical_reactor/indium_phosphide_separation |
+| 201,282 | 8,006 | 209,288 | 26.14 | 134,187.8 | ULV | gtceu:chemical_reactor/indium_phosphide_separation |
 | 195,625 | 983 | 196,608 | 199.97 | 244,531.1 | LuV | gtceu:fusion_reactor/silver_and_lithium_to_indium_plasma |
-| 190,707 | 6,285 | 196,992 | 31.34 | 19,070.7 | MV | gtceu:large_chemical_reactor/ruthenium_tetroxide_separation |
-| 190,707 | 6,285 | 196,992 | 31.34 | 19,070.7 | MV | gtceu:chemical_reactor/ruthenium_tetroxide_separation |
-| 190,484 | 18,804 | 209,288 | 11.13 | 126,989.1 | ULV | gtceu:large_chemical_reactor/indium_phosphide_separation |
-| 190,484 | 18,804 | 209,288 | 11.13 | 126,989.1 | ULV | gtceu:chemical_reactor/indium_phosphide_separation |
-| 129,124 | 2,409 | 131,533 | 54.60 | 12,297.5 | EV | gtceu:electrolyzer/tungstic_acid_electrolysis |
-| 86,727 | 46,241 | 132,968 | 2.88 | 4,336.4 | IV | gtceu:mixer/naquadah_alloy |
-| 68,054 | 63,018 | 131,072 | 2.08 | 677.2 | LuV | gtceu:alloy_blast_smelter/naquadah_alloy_gas |
-| 58,782 | 72,290 | 131,072 | 1.81 | 391.9 | LuV | gtceu:alloy_blast_smelter/naquadah_alloy |
-| 55,404 | 8,277 | 63,681 | 7.69 | 22,161.8 | EV | gtceu:large_chemical_reactor/indium_concentrate_separation |
-| 55,404 | 8,277 | 63,681 | 7.69 | 22,161.8 | EV | gtceu:chemical_reactor/indium_concentrate_separation |
-| 37,340 | 15,872 | 53,212 | 3.35 | 1,244.7 | ZPM | gtceu:electric_blast_furnace/naquadria_sulfate_separation |
-| 35,370 | 1,753 | 37,123 | 21.17 | 884.2 | HV | gtceu:electric_blast_furnace/titanium_from_tetrachloride |
-| 33,099 | 27,890 | 60,989 | 2.19 | 882.6 | LuV | gtceu:electric_blast_furnace/trinium_sulfide_separation |
-| 7,496 | 25,272 | 32,768 | 1.30 | 2,342.4 | ZPM | gtceu:fusion_reactor/plutonium_241_and_hydrogen_gas_to_americium_plasma |
-| 3,081 | 560 | 3,641 | 6.50 | 1,925.4 | LuV | gtceu:fusion_reactor/gallium_and_radon_to_duranium_plasma |
+| 191,077 | 5,915 | 196,992 | 33.30 | 19,107.7 | MV | gtceu:large_chemical_reactor/ruthenium_tetroxide_separation |
+| 191,077 | 5,915 | 196,992 | 33.30 | 19,107.7 | MV | gtceu:chemical_reactor/ruthenium_tetroxide_separation |
+| 129,768 | 1,765 | 131,533 | 74.52 | 12,358.8 | EV | gtceu:electrolyzer/tungstic_acid_electrolysis |
+| 88,351 | 44,617 | 132,968 | 2.98 | 4,417.6 | IV | gtceu:mixer/naquadah_alloy |
+| 69,678 | 61,394 | 131,072 | 2.13 | 693.3 | LuV | gtceu:alloy_blast_smelter/naquadah_alloy_gas |
+| 60,406 | 70,666 | 131,072 | 1.85 | 402.7 | LuV | gtceu:alloy_blast_smelter/naquadah_alloy |
+| 55,019 | 8,652 | 63,671 | 7.36 | 22,007.8 | EV | gtceu:large_chemical_reactor/indium_concentrate_separation |
+| 55,019 | 8,652 | 63,671 | 7.36 | 22,007.8 | EV | gtceu:chemical_reactor/indium_concentrate_separation |
+| 43,897 | 17,092 | 60,989 | 3.57 | 1,170.6 | LuV | gtceu:electric_blast_furnace/trinium_sulfide_separation |
+| 37,328 | 15,980 | 53,308 | 3.34 | 1,244.3 | ZPM | gtceu:electric_blast_furnace/naquadria_sulfate_separation |
+| 35,014 | 2,109 | 37,123 | 17.60 | 875.3 | HV | gtceu:electric_blast_furnace/titanium_from_tetrachloride |
+| 7,509 | 25,259 | 32,768 | 1.30 | 2,346.5 | ZPM | gtceu:fusion_reactor/plutonium_241_and_hydrogen_gas_to_americium_plasma |
 | 2,593 | 1,048 | 3,641 | 3.48 | 810.4 | LuV | gtceu:fusion_reactor/neodymium_and_hydrogen_to_europium_plasma |
+| 2,311 | 1,329 | 3,641 | 2.74 | 1,444.6 | LuV | gtceu:fusion_reactor/gallium_and_radon_to_duranium_plasma |
 | 1,735 | 1,906 | 3,641 | 1.91 | 542.2 | ZPM | gtceu:fusion_reactor/lutenium_and_chromium_to_americium_plasma |
 
 ## Recipes with no consumed input (free resources, ADR-0005): 21
@@ -178,17 +143,13 @@ Of those, gaining 100+ EMC per run: 86
 | 4 | 0 | 4 | - | 5.0 | HV | gtceu:rock_breaker/blackstone |
 | 4 | 0 | 4 | - | 5.0 | HV | gtceu:rock_breaker/basalt |
 
-## Rounding: gaining under 10 EMC per run (ProjectE values whole EMC, so a dust worth a few EMC unpacks into tiny dusts worth 1 each): 34
+## Rounding: gaining under 10 EMC per run (ProjectE values whole EMC, so a dust worth a few EMC unpacks into tiny dusts worth 1 each): 33
 
 | Gain/run | Inputs | Outputs | Ratio | EMC/s | Tier | Recipe |
 |---:|---:|---:|---:|---:|---|---|
 | 7 | 2 | 9 | 5.23 | 29.1 | ULV | gtceu:alloy_smelter/alloy_smelt_raw_rubber_to_nugget |
-| 6 | 7 | 13 | 1.92 | 12.5 | LV | gtceu:packer/package_biotite_small_dust |
-| 5 | 11 | 16 | 1.49 | 10.5 | LV | gtceu:packer/package_red_granite_small_dust |
-| 5 | 11 | 16 | 1.49 | 10.5 | LV | gtceu:packer/package_marble_small_dust |
-| 5 | 11 | 16 | 1.49 | 10.5 | LV | gtceu:packer/package_granite_small_dust |
-| 5 | 11 | 16 | 1.49 | 10.5 | LV | gtceu:packer/package_diorite_small_dust |
-| 5 | 11 | 16 | 1.49 | 10.5 | LV | gtceu:packer/package_andesite_small_dust |
+| 5 | 48 | 53 | 1.11 | 10.5 | LV | gtceu:packer/package_magnalium_tiny_dust |
+| 5 | 12 | 17 | 1.45 | 10.5 | LV | gtceu:packer/package_brick_tiny_dust |
 | 5 | 4 | 9 | 2.39 | 10.5 | LV | gtceu:packer/unpackage_stone_tiny_dust |
 | 5 | 4 | 9 | 2.39 | 10.5 | LV | gtceu:packer/unpackage_rubber_tiny_dust |
 | 5 | 4 | 9 | 2.39 | 10.5 | LV | gtceu:packer/unpackage_raw_rubber_tiny_dust |
@@ -201,11 +162,13 @@ Of those, gaining 100+ EMC per run: 86
 | 5 | 4 | 9 | 2.39 | 10.5 | LV | gtceu:packer/unpackage_calcium_hydroxide_tiny_dust |
 | 5 | 4 | 9 | 2.39 | 10.5 | LV | gtceu:packer/unpackage_ash_tiny_dust |
 | 5 | 4 | 9 | 2.39 | 10.5 | LV | gtceu:packer/unpackage_aluminium_tiny_dust |
-| 5 | 10 | 15 | 1.51 | 49.4 | LV | gtceu:extractor/extract_polyphenylene_sulfide_foil |
-| 4 | 12 | 16 | 1.36 | 8.5 | LV | gtceu:packer/unpackage_treated_wood_small_dust |
+| 5 | 21 | 26 | 1.25 | 10.5 | LV | gtceu:packer/package_potassium_feldspar_tiny_dust |
+| 4 | 39 | 43 | 1.11 | 8.5 | LV | gtceu:packer/package_paper_tiny_dust |
+| 4 | 39 | 43 | 1.11 | 8.5 | LV | gtceu:packer/package_meat_tiny_dust |
 | 4 | 12 | 16 | 1.36 | 8.5 | LV | gtceu:packer/package_red_granite_tiny_dust |
 | 4 | 12 | 16 | 1.36 | 8.5 | LV | gtceu:packer/package_marble_tiny_dust |
 | 4 | 12 | 16 | 1.36 | 8.5 | LV | gtceu:packer/package_granite_tiny_dust |
+| 4 | 12 | 16 | 1.36 | 8.5 | LV | gtceu:packer/package_fireclay_tiny_dust |
 | 4 | 12 | 16 | 1.36 | 8.5 | LV | gtceu:packer/package_diorite_tiny_dust |
 | 4 | 12 | 16 | 1.36 | 8.5 | LV | gtceu:packer/package_clay_tiny_dust |
 | 4 | 12 | 16 | 1.36 | 8.5 | LV | gtceu:packer/package_andesite_tiny_dust |
@@ -213,11 +176,12 @@ Of those, gaining 100+ EMC per run: 86
 | 4 | 5 | 9 | 1.89 | 8.5 | LV | gtceu:packer/unpackage_quartzite_tiny_dust |
 | 4 | 5 | 9 | 1.89 | 8.5 | LV | gtceu:packer/unpackage_deepslate_tiny_dust |
 | 4 | 4 | 8 | 2.13 | 8.5 | LV | gtceu:packer/unpackage_aluminium_small_dust |
-| 4 | 26 | 29 | 1.15 | 19.4 | LV | gtceu:extractor/extract_polyphenylene_sulfide_rod |
+| 4 | 30 | 34 | 1.14 | 8.5 | LV | gtceu:packer/package_quicklime_tiny_dust |
+| 3 | 6 | 9 | 1.56 | 6.5 | LV | gtceu:packer/unpackage_silicon_tiny_dust |
 | 3 | 6 | 9 | 1.56 | 6.5 | LV | gtceu:packer/unpackage_charcoal_tiny_dust |
-| 2 | 4 | 7 | 1.49 | 43.1 | LV | gtceu:extractor/extract_polyphenylene_sulfide_nugget |
+| 3 | 21 | 24 | 1.16 | 6.5 | LV | gtceu:packer/package_wheat_tiny_dust |
 
 ## Invariants
 
-- dust = ingot (within 1 EMC or 1%): 57 differ: gtceu:aluminium_ingot 636 vs dust 1, gtceu:bismuth_bronze_ingot 1873 vs dust 1296, gtceu:black_bronze_ingot 1169 vs dust 576, gtceu:black_steel_ingot 1019 vs dust 396, gtceu:blue_steel_ingot 1380 vs dust 504, gtceu:chromium_ingot 5196 vs dust 4096, gtceu:damascus_steel_ingot 17437 vs dust 16384, gtceu:enriched_naquadah_ingot 4008 vs dust 4212, gtceu:enriched_naquadah_trinium_europium_duranide_ingot 27393 vs dust 22680, gtceu:gallium_arsenide_ingot 6764 vs dust 6120, gtceu:hsla_steel_ingot 3871 vs dust 3024, gtceu:hssg_ingot 40328 vs dust 38988, gtceu:hsss_ingot 29891 vs dust 28224, gtceu:indium_tin_barium_titanium_cuprate_ingot 52575 vs dust 49896, gtceu:iridium_ingot 12499 vs dust 7992, gtceu:kanthal_ingot 2265 vs dust 1512, gtceu:magnesium_diboride_ingot 11844 vs dust 11088, gtceu:magnetic_iron_ingot 272 vs dust 252, gtceu:magnetic_neodymium_ingot 4190 vs dust 2196, gtceu:magnetic_samarium_ingot 3827 vs dust 1044, gtceu:magnetic_steel_ingot 328 vs dust 288, gtceu:manganese_phosphide_ingot 2904 vs dust 2664, gtceu:maraging_steel_300_ingot 1528 vs dust 1548, gtceu:mercury_barium_calcium_cuprate_ingot 1446 vs dust 216, gtceu:molybdenum_disilicide_ingot 2262 vs dust 1476, gtceu:naquadah_ingot 4839 vs dust 2048, gtceu:neodymium_ingot 4030 vs dust 2048, gtceu:nichrome_ingot 2815 vs dust 1296, gtceu:niobium_ingot 17461 vs dust 16384, gtceu:niobium_nitride_ingot 8915 vs dust 8388, gtceu:niobium_titanium_ingot 10295 vs dust 9756, gtceu:osmiridium_ingot 10683 vs dust 7092, gtceu:osmium_ingot 5777 vs dust 1656, gtceu:palladium_ingot 2241 vs dust 1024, gtceu:polytetrafluoroethylene_ingot 182 vs dust 180, gtceu:red_steel_ingot 1448 vs dust 576, gtceu:rhodium_plated_palladium_ingot 53197 vs dust 50436, gtceu:rose_gold_ingot 2231 vs dust 1728, gtceu:ruthenium_trinium_americium_neutronate_ingot 38606 vs dust 27900, gtceu:samarium_ingot 3173 vs dust 432, gtceu:samarium_iron_arsenic_oxide_ingot 4683 vs dust 2844, gtceu:silicon_ingot 160 vs dust 4, gtceu:stainless_steel_ingot 2080 vs dust 1152, gtceu:steel_ingot 312 vs dust 288, gtceu:sterling_silver_ingot 1002 vs dust 504, gtceu:tantalum_carbide_ingot 9519 vs dust 8352, gtceu:titanium_carbide_ingot 2137 vs dust 1188, gtceu:tungsten_carbide_ingot 67224 vs dust 65772, gtceu:tungsten_steel_ingot 66828 vs dust 65916, gtceu:ultimet_ingot 2933 vs dust 2124, gtceu:uranium_rhodium_dinaquadide_ingot 55248 vs dust 51768, gtceu:uranium_triplatinum_ingot 4866 vs dust 3852, gtceu:vanadium_gallium_ingot 7972 vs dust 6840, gtceu:vanadium_ingot 9500 vs dust 8192, gtceu:vanadium_steel_ingot 2062 vs dust 1620, gtceu:yttrium_barium_cuprate_ingot 2972 vs dust 324, gtceu:yttrium_ingot 3156 vs dust 432
+- dust = ingot (within 1 EMC or 1%): 55 differ: gtceu:aluminium_ingot 636 vs dust 1, gtceu:bismuth_bronze_ingot 1873 vs dust 1331, gtceu:black_bronze_ingot 1169 vs dust 608, gtceu:black_steel_ingot 1043 vs dust 428, gtceu:blue_steel_ingot 1409 vs dust 537, gtceu:chromium_ingot 5196 vs dust 4096, gtceu:cupronickel_ingot 335 vs dust 341, gtceu:damascus_steel_ingot 17437 vs dust 16384, gtceu:enriched_naquadah_ingot 4030 vs dust 4242, gtceu:enriched_naquadah_trinium_europium_duranide_ingot 27406 vs dust 22702, gtceu:gallium_arsenide_ingot 6774 vs dust 6141, gtceu:hsla_steel_ingot 3883 vs dust 3050, gtceu:hssg_ingot 40345 vs dust 39007, gtceu:hsss_ingot 29447 vs dust 27806, gtceu:indium_tin_barium_titanium_cuprate_ingot 52709 vs dust 50036, gtceu:iridium_ingot 10030 vs dust 5523, gtceu:kanthal_ingot 2265 vs dust 1529, gtceu:magnesium_diboride_ingot 11855 vs dust 11127, gtceu:magnetic_neodymium_ingot 4190 vs dust 2208, gtceu:magnetic_samarium_ingot 3829 vs dust 1088, gtceu:manganese_phosphide_ingot 3111 vs dust 2882, gtceu:maraging_steel_300_ingot 1528 vs dust 1550, gtceu:mercury_barium_calcium_cuprate_ingot 1447 vs dust 364, gtceu:molybdenum_disilicide_ingot 2261 vs dust 1495, gtceu:naquadah_ingot 4839 vs dust 2048, gtceu:neodymium_ingot 4030 vs dust 2048, gtceu:nichrome_ingot 2815 vs dust 1307, gtceu:niobium_ingot 17461 vs dust 16384, gtceu:niobium_nitride_ingot 8915 vs dust 8416, gtceu:niobium_titanium_ingot 10295 vs dust 9759, gtceu:osmiridium_ingot 9038 vs dust 5468, gtceu:osmium_ingot 5777 vs dust 2485, gtceu:palladium_ingot 2241 vs dust 1024, gtceu:red_steel_ingot 1473 vs dust 602, gtceu:rhodium_plated_palladium_ingot 53197 vs dust 50468, gtceu:rose_gold_ingot 2231 vs dust 1742, gtceu:ruthenium_trinium_americium_neutronate_ingot 38606 vs dust 27926, gtceu:samarium_ingot 3175 vs dust 434, gtceu:samarium_iron_arsenic_oxide_ingot 4695 vs dust 2881, gtceu:silicon_ingot 160 vs dust 3, gtceu:stainless_steel_ingot 2080 vs dust 1190, gtceu:sterling_silver_ingot 1002 vs dust 513, gtceu:tantalum_carbide_ingot 9519 vs dust 8354, gtceu:titanium_carbide_ingot 2137 vs dust 1203, gtceu:tungsten_carbide_ingot 67224 vs dust 65790, gtceu:tungsten_steel_ingot 66842 vs dust 65946, gtceu:ultimet_ingot 2933 vs dust 2130, gtceu:uranium_rhodium_dinaquadide_ingot 54629 vs dust 51182, gtceu:uranium_triplatinum_ingot 3441 vs dust 2438, gtceu:vanadium_gallium_ingot 7966 vs dust 6863, gtceu:vanadium_ingot 9500 vs dust 8192, gtceu:vanadium_steel_ingot 2084 vs dust 1646, gtceu:watertight_steel_ingot 1364 vs dust 1382, gtceu:yttrium_barium_cuprate_ingot 3137 vs dust 510, gtceu:yttrium_ingot 3158 vs dust 434
 - free fluids above 1 EMC per 1000 mB: holds
