@@ -181,6 +181,16 @@ file = "kubejs/startup_scripts/free_resource_items.js"
 hash = "025167cb4161f2b679f5fc24dcb36fd36098c12ad164c3b1f4fed82867a7d637"
 
 [[files]]
+file = "mods/assorted-lib.pw.toml"
+hash = "84ac273838e13845180d8ffb82c5597bd319254e8b3eb8972933ed1a1dd5ab9f"
+metafile = true
+
+[[files]]
+file = "mods/assorted-light-overlay.pw.toml"
+hash = "3090fd8812af834d40946198745a508a43cff8a783a4ab875ba9ea69e6801dc7"
+metafile = true
+
+[[files]]
 file = "mods/better-advanced-tooltips.pw.toml"
 hash = "03084ff4f74cedc1b8ac6c85a98842f75956fb4fa811d285d8ca7caa8d54da5d"
 metafile = true
