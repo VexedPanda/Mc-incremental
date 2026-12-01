@@ -169,12 +169,16 @@ file = "kubejs/server_scripts/keep_inventory.js"
 hash = "1d90634c9a3b4845a3d3c44605c7808df56255a490801467e420588931c95d82"
 
 [[files]]
+file = "kubejs/server_scripts/mob_spawning.js"
+hash = "5976e5d92c17ecdec98ed562b696b5f2f15fd5470ac9d69030bc2e4c50ff8f42"
+
+[[files]]
 file = "kubejs/server_scripts/no_free_resources.js"
 hash = "61f1333b39b3988241513cad064788da8e4cd5c296263fa0c735a705a858a66f"
 
 [[files]]
 file = "kubejs/server_scripts/smoke_test.js"
-hash = "6ea8b6a0b81a9be9d04c6ff6368e79938ffc5b63d44de6b92b983505abd3ce78"
+hash = "aecf85912c18490746aa96bfe43d935bf616927aa9c2ec19955a5af92c80827b"
 
 [[files]]
 file = "kubejs/startup_scripts/free_resource_items.js"
