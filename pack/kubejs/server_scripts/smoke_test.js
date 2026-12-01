@@ -749,8 +749,48 @@ const SMOKE_TEST_ASSERTIONS = [
       if (!server.getGameRules().getBoolean(rule)) throw 'keepInventory is false'
       return true
     }
-  }
+  },
   // --- end keep inventory ---
+
+  // --- mob spawning sized for the Run area (server_scripts/mob_spawning.js) ---
+  // EntityType.spawn fires the same FinalizeSpawnEvent as natural spawning, with the spawn type it is given, and
+  // returns null when a listener cancels the spawn. Every mob spawned here is discarded again.
+  {
+    name: 'natural spawns are denied outside the world border and monsters are capped inside it; other spawns are not',
+    check: server => {
+      const level = server.overworld()
+      const border = level.getWorldBorder()
+      const cap = runAreaMonsterCap(border)
+      if (cap != 9) throw 'Run area monster cap is ' + cap + ', expected 9 (border size ' + border.getSize() + ')'
+      const zombie = Java.loadClass('net.minecraft.world.entity.EntityType').ZOMBIE
+      const spawnType = Java.loadClass('net.minecraft.world.entity.MobSpawnType')
+      const BlockPos = Java.loadClass('net.minecraft.core.BlockPos')
+      const spawned = []
+      const spawnAt = (x, z, type) => {
+        const mob = zombie['spawn(net.minecraft.server.level.ServerLevel,net.minecraft.core.BlockPos,net.minecraft.world.entity.MobSpawnType)'](
+          level, new BlockPos(Math.floor(x), 100, Math.floor(z)), type)
+        if (mob != null) spawned.push(mob)
+        return mob != null
+      }
+      const outsideX = border.getMaxX() + 8
+      const midZ = border.getCenterZ()
+      let before = 0
+      let natural = 0
+      try {
+        if (spawnAt(outsideX, midZ, spawnType.NATURAL)) throw 'a natural zombie spawned outside the border'
+        if (!spawnAt(outsideX, midZ, spawnType.SPAWN_EGG)) throw 'a spawn-egg zombie was denied outside the border'
+        before = runAreaMonsterCount(level, null)
+        for (let i = 0; i < cap + 5; i++) if (spawnAt(border.getCenterX(), midZ, spawnType.NATURAL)) natural++
+        if (natural != Math.max(0, cap - before)) throw natural + ' natural zombies spawned inside with ' + before + ' already there, cap ' + cap
+        if (runAreaMonsterCount(level, null) != Math.max(cap, before)) throw 'monster count ' + runAreaMonsterCount(level, null) + ' after filling the cap'
+        if (!spawnAt(border.getCenterX(), midZ, spawnType.SPAWNER)) throw 'a spawner zombie was denied inside the border at the cap'
+        return true
+      } finally {
+        spawned.forEach(mob => mob.discard())
+      }
+    }
+  }
+  // --- end mob spawning ---
 ]
 
 if (JsonIO.read('smoke-test.json') != null) {
