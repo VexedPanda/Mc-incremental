@@ -2,7 +2,7 @@
 
 A Minecraft modpack played as an incremental game. Each **Run** is confined to a tiny, resource-starved patch of an ordinary world (a 3×3-chunk Run area). Progress through GregTech until the area runs dry, then **Prestige**. Everything you built is refunded as EMC, and you start again in a fresh area, keeping the world's Knowledge (every resource it has learned) and its EMC balance.
 
-The current build is **PoC 1**, the first test of whether the loop is fun. It runs on Minecraft 1.21.1 with NeoForge 21.1.264.
+The current build is **PoC 1**, the first test of whether the loop is fun. It runs on Minecraft 1.21.1 with NeoForge 21.1.268.
 
 ## The loop
 
@@ -31,7 +31,7 @@ You need Java 21 and a launcher that can run NeoForge, such as [Prism Launcher](
 
 Every launch pulls the latest pack from a branch using [packwiz-installer](https://packwiz.infra.link/tutorials/installing/packwiz-installer/).
 
-1. In Prism, choose **Add Instance**, then **Custom**: Minecraft **1.21.1**, loader **NeoForge 21.1.264**.
+1. In Prism, choose **Add Instance**, then **Custom**: Minecraft **1.21.1**, loader **NeoForge 21.1.268**.
 2. Download [`packwiz-installer-bootstrap.jar`](https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest) into the instance's `minecraft` folder (**Edit → Folder**).
 3. Under **Edit → Settings → Custom commands**, tick the box and set the **Pre-launch command**. Replace `main` with the branch you want to test, for example `integration/poc1-pack`:
    ```
@@ -54,7 +54,7 @@ This doesn't update itself: re-import to get a newer pack.
 
 ```sh
 mkdir server && cd server
-java -jar neoforge-21.1.264-installer.jar --installServer   # from maven.neoforged.net
+java -jar neoforge-21.1.268-installer.jar --installServer   # from maven.neoforged.net
 curl -LO https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest/download/packwiz-installer-bootstrap.jar
 java -jar packwiz-installer-bootstrap.jar -g -s server https://raw.githubusercontent.com/VexedPanda/Mc-incremental/main/pack/pack.toml
 echo eula=true > eula.txt && ./run.sh nogui
