@@ -12,3 +12,4 @@ So ProjectE's Energy Collectors and power flowers are disabled, Monifactory-styl
 - Fluids that are real fuels or resources keep an explicit EMC value; water is free. Lava uses ProjectE's default (64 EMC per bucket), low enough that ProjectE's Volcanite Amulet (lava from EMC fuel, not automatable) stays.
 - Villager trades are welcome as a way to discover resources missing from the Run area (issue #12); an exploitable trade gets fixed individually.
 - Monifactory remains a reference for recipe and progression design only.
+- Power generation, including GT's free generators, is settled in ADR-0011: it can't create EMC because EU is priced from the cheapest generator and never turns back into EMC.
