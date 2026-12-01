@@ -11,9 +11,8 @@ The balancing metric: about 5-10 Prestiges per tier, counting the Runs spent dis
   (KIT_MULTIBLOCKS: EBF, vacuum freezer, large chemical reactor, assembly line, fusion reactors). The sweep refunds a
   kit at full value, so it is a float: one kit's worth of EMC has to be earned once per tier.
 - **Net EMC per Run** is what one Run area yields when mined and banked, in the best Run dimension the world can
-  reach while working towards the tier (DIMENSION_FROM): ORE_FRACTION of its ore blocks (the reach of the miner the
-  previous tier has: GT's LV/MV/HV miners mine a radius of 8/16/24 blocks, so a 48x48 area is covered from HV) and
-  ROCK_FRACTION of its other blocks (dug by hand; nothing in GT quarries rock), at their EMC (ore_counts.json).
+  reach while working towards the tier (DIMENSION_FROM): ORE_FRACTION of its ore blocks (players mine the area's ore
+  veins out, not the whole area) and ROCK_FRACTION of its other blocks, at their EMC (ore_counts.json).
 - **Discovery Runs** come from a Monte Carlo game (GAMES games): each Run the players see 3 Candidate areas
   (ADR-0008) in a dimension they can reach, each with its veins drawn by GT's vein weights (VEINS, from
   docs/research/dimensions.md), pick the one that holds the most still-undiscovered sources the current tier needs
@@ -52,10 +51,11 @@ KIT_MULTIBLOCKS = {
     'uv': {'uv_fusion_reactor': 1, 'fusion_casing_mk3': 95, 'fusion_coil': 4, 'uv_energy_input_hatch': 16,
            'uv_input_hatch': 2, 'uv_output_hatch': 1},
 }
-# Share of a Run area's ore blocks mined while working towards each tier (the previous tier's reach: by hand and a
-# steam miner for LV, the LV miner (17x17 of 48x48) for MV, the MV miner (33x33) for HV, the HV miner for the rest).
-ORE_FRACTION = {'lv': 0.1, 'mv': 0.15, 'hv': 0.5, 'ev': 1.0, 'iv': 1.0, 'luv': 1.0, 'zpm': 1.0, 'uv': 1.0}
-ROCK_FRACTION = 0.1
+# Share of a Run area's ore blocks mined while working towards each tier. Players are expected to mine the Run area's
+# ore veins out, by hand at first, and not the rest of the area (owner decision: digging out the whole area by hand is
+# too slow), so every tier mines all of the veins and none of the other blocks.
+ORE_FRACTION = {t: 1.0 for t in TIERS}
+ROCK_FRACTION = 0.0
 # The first tier worked towards from each Run dimension (Dimension gates: the Nether needs obsidian and flint and
 # steel; the End an eye of ender, so blaze powder: a fortress blaze, or GT's HV chemical reactor).
 DIMENSION_FROM = {'overworld': 'lv', 'the_nether': 'mv', 'the_end': 'ev'}
