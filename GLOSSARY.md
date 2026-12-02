@@ -49,7 +49,7 @@ The Knowledge a world must hold before its players can pick a Run dimension; it 
 _Avoid_: Unlock, key, tier lock
 
 **Prestige**:
-Deliberately ending the current Run and starting a new one in a fresh, never-visited Run area, keeping only Knowledge (and whatever else is designed to carry over).
+Deliberately ending the current Run and starting a new one in a fresh, never-visited Run area, keeping Knowledge, the EMC balance and the players' inventories.
 _Avoid_: Reset, rebirth, ascension, new game+
 
 **Prestige sweep**:
