@@ -236,7 +236,7 @@ metafile = true
 
 [[files]]
 file = "mods/mcincremental-prestige.pw.toml"
-hash = "2904648dd504fdf1f5d41d900cc35aa4fd5bac4b5c1c47a09c4aa423db2344f1"
+hash = "bdf4d61483df6272f2fe0ff0a9c39dd86d22c1facbd74bb0d75c7fbd5597de89"
 metafile = true
 
 [[files]]
