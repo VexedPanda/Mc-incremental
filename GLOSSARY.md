@@ -45,7 +45,7 @@ One of the Run areas offered at a Prestige, previewed so the players can pick wh
 _Avoid_: Option, roll
 
 **Dimension gate**:
-The Knowledge a world must hold before its players can pick a Run dimension; it mirrors the progression normally needed to reach that dimension.
+The Knowledge a world must hold before its players can pick a Run dimension; it mirrors the progression normally needed to reach that dimension. A gate *opens* the first time the world's Knowledge holds everything it needs, and then stays open for good, even if Knowledge later loses something.
 _Avoid_: Unlock, key, tier lock
 
 **Prestige**:
