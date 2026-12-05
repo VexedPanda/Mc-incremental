@@ -18,6 +18,12 @@
    }
   },
   {
+   "why": "The Crafting Transmutation Tablet is crafted from the free Transmutation Tablet and a crafting table, so it is worth the crafting table (32): burning it gives back what was paid, and ProjectE can't map the recipe itself because the tablet is pinned at 0.",
+   "items": {
+    "craftingtransmutationtablet:crafting_transmutation_tablet": 32
+   }
+  },
+  {
    "why": "GT's own stones, which generate in the world and come out of the Rock Breaker (no consumed input, so ProjectE can't map it): marble and red granite at ProjectE's value for vanilla granite, diorite and andesite (16). Light concrete sets in the world from concrete fluid (made from water and stone dust), at a nominal 1. Their cobblestone forms and dark concrete derive from their recipes (forge hammer, chemical bath; #72).",
    "items": {
     "gtceu:marble": 16,

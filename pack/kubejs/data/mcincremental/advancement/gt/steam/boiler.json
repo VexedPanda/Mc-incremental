@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/root",
+  "parent": "mcincremental:gt/steam/bronze",
   "display": {
     "icon": {
       "id": "gtceu:lp_steam_solid_boiler",

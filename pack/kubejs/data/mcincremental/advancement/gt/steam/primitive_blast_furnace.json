@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/steam/coke_oven",
+  "parent": "mcincremental:gt/steam/firebricks",
   "display": {
     "icon": {
       "id": "gtceu:primitive_blast_furnace",

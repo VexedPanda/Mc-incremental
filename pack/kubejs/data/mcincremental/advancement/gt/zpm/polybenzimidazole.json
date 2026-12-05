@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/zpm/naquadah_alloy",
+  "display": {
+    "icon": {
+      "id": "gtceu:polybenzimidazole_plate",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.zpm.polybenzimidazole.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.zpm.polybenzimidazole.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:polybenzimidazole_plate"
+          }
+        ]
+      }
+    }
+  }
+}

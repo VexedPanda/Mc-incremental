@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/iv/circuit",
+  "parent": "mcincremental:gt/iv/ptfe",
   "display": {
     "icon": {
       "id": "gtceu:iv_machine_hull",

@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/ev/hull",
+  "parent": "mcincremental:gt/ev/solid_casing",
   "display": {
     "icon": {
       "id": "gtceu:implosion_compressor",

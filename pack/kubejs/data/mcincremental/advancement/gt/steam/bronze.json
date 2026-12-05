@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/root",
+  "display": {
+    "icon": {
+      "id": "gtceu:bronze_ingot",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.steam.bronze.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.steam.bronze.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:bronze_ingot"
+          }
+        ]
+      }
+    }
+  }
+}

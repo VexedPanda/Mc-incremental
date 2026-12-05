@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/luv/circuit",
+  "parent": "mcincremental:gt/luv/rhodium_plated_palladium",
   "display": {
     "icon": {
       "id": "gtceu:luv_machine_hull",

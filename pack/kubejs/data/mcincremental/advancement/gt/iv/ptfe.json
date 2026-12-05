@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/iv/tungsten_steel",
+  "display": {
+    "icon": {
+      "id": "gtceu:polytetrafluoroethylene_plate",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.iv.ptfe.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.iv.ptfe.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:polytetrafluoroethylene_plate"
+          }
+        ]
+      }
+    }
+  }
+}

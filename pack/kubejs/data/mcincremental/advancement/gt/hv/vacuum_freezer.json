@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/hv/hull",
+  "parent": "mcincremental:gt/hv/frostproof_casing",
   "display": {
     "icon": {
       "id": "gtceu:vacuum_freezer",

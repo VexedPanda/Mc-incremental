@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/hv/filter_casing",
+  "display": {
+    "icon": {
+      "id": "gtceu:cleanroom",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.hv.cleanroom.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.hv.cleanroom.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:cleanroom"
+          }
+        ]
+      }
+    }
+  }
+}

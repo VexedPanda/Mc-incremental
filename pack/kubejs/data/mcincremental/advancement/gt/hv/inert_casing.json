@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/hv/hull",
+  "display": {
+    "icon": {
+      "id": "gtceu:inert_machine_casing",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.hv.inert_casing.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.hv.inert_casing.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:inert_machine_casing"
+          }
+        ]
+      }
+    }
+  }
+}

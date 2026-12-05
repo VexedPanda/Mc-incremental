@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/hv/clean_casing",
+  "display": {
+    "icon": {
+      "id": "gtceu:cracker",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.hv.cracker.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.hv.cracker.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:cracker"
+          }
+        ]
+      }
+    }
+  }
+}

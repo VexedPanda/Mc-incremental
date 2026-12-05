@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/iv/circuit",
+  "display": {
+    "icon": {
+      "id": "gtceu:tungsten_steel_ingot",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.iv.tungsten_steel.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.iv.tungsten_steel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:tungsten_steel_ingot"
+          }
+        ]
+      }
+    }
+  }
+}

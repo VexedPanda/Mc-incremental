@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/zpm/circuit",
+  "display": {
+    "icon": {
+      "id": "gtceu:naquadah_coil_block",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.zpm.naquadah_coil.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.zpm.naquadah_coil.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:naquadah_coil_block"
+          }
+        ]
+      }
+    }
+  }
+}

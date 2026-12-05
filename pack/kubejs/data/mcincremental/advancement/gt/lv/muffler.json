@@ -1,0 +1,40 @@
+{
+  "parent": "mcincremental:gt/lv/energy_hatch",
+  "display": {
+    "icon": {
+      "id": "gtceu:lv_muffler_hatch",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.lv.muffler.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.lv.muffler.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "gtceu:lv_muffler_hatch",
+              "gtceu:mv_muffler_hatch",
+              "gtceu:hv_muffler_hatch",
+              "gtceu:ev_muffler_hatch",
+              "gtceu:iv_muffler_hatch",
+              "gtceu:luv_muffler_hatch",
+              "gtceu:zpm_muffler_hatch",
+              "gtceu:uv_muffler_hatch"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

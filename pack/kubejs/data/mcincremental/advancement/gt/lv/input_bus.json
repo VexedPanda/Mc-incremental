@@ -1,0 +1,42 @@
+{
+  "parent": "mcincremental:gt/lv/muffler",
+  "display": {
+    "icon": {
+      "id": "gtceu:lv_input_bus",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.lv.input_bus.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.lv.input_bus.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "gtceu:ulv_input_bus",
+              "gtceu:lv_input_bus",
+              "gtceu:mv_input_bus",
+              "gtceu:hv_input_bus",
+              "gtceu:ev_input_bus",
+              "gtceu:iv_input_bus",
+              "gtceu:luv_input_bus",
+              "gtceu:zpm_input_bus",
+              "gtceu:uv_input_bus",
+              "gtceu:uhv_input_bus"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/hv/vacuum_freezer",
+  "display": {
+    "icon": {
+      "id": "gtceu:kanthal_ingot",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.hv.kanthal.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.hv.kanthal.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:kanthal_ingot"
+          }
+        ]
+      }
+    }
+  }
+}

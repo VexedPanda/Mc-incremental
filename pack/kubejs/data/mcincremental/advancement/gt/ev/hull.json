@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/ev/circuit",
+  "parent": "mcincremental:gt/ev/titanium",
   "display": {
     "icon": {
       "id": "gtceu:ev_machine_hull",
