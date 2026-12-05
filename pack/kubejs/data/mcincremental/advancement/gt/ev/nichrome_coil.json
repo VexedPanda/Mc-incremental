@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/ev/hull",
+  "display": {
+    "icon": {
+      "id": "gtceu:nichrome_coil_block",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.ev.nichrome_coil.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.ev.nichrome_coil.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:nichrome_coil_block"
+          }
+        ]
+      }
+    }
+  }
+}

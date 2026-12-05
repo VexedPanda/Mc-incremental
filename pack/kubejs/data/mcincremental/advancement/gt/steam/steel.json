@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/steam/primitive_blast_furnace",
+  "display": {
+    "icon": {
+      "id": "gtceu:steel_ingot",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.steam.steel.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.steam.steel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:steel_ingot"
+          }
+        ]
+      }
+    }
+  }
+}

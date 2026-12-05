@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/iv/hull",
+  "parent": "mcincremental:gt/iv/assembly_line_unit",
   "display": {
     "icon": {
       "id": "gtceu:assembly_line",

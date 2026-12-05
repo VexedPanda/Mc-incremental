@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/ev/hull",
+  "display": {
+    "icon": {
+      "id": "gtceu:solid_machine_casing",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.ev.solid_casing.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.ev.solid_casing.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:solid_machine_casing"
+          }
+        ]
+      }
+    }
+  }
+}

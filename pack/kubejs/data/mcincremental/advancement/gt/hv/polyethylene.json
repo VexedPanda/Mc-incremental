@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/hv/stainless_steel",
+  "display": {
+    "icon": {
+      "id": "gtceu:polyethylene_plate",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.hv.polyethylene.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.hv.polyethylene.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:polyethylene_plate"
+          }
+        ]
+      }
+    }
+  }
+}

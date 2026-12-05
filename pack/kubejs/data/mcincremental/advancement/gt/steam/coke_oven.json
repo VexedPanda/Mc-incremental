@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/steam/machine",
+  "parent": "mcincremental:gt/steam/coke_oven_bricks",
   "display": {
     "icon": {
       "id": "gtceu:coke_oven",

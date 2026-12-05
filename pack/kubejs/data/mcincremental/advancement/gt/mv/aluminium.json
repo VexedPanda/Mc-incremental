@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/mv/circuit",
+  "display": {
+    "icon": {
+      "id": "gtceu:aluminium_ingot",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.mv.aluminium.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.mv.aluminium.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:aluminium_ingot"
+          }
+        ]
+      }
+    }
+  }
+}

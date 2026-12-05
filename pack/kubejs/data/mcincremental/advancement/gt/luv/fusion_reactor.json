@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/luv/hull",
+  "parent": "mcincremental:gt/luv/fusion_casing",
   "display": {
     "icon": {
       "id": "gtceu:luv_fusion_reactor",

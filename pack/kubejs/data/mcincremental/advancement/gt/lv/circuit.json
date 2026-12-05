@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/ulv/circuit",
+  "parent": "mcincremental:gt/ulv/hull",
   "display": {
     "icon": {
       "id": "gtceu:basic_electronic_circuit",

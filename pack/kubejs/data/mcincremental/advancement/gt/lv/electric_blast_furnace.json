@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/lv/hull",
+  "parent": "mcincremental:gt/lv/input_bus",
   "display": {
     "icon": {
       "id": "gtceu:electric_blast_furnace",

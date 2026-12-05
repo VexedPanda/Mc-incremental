@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/hv/hull",
+  "display": {
+    "icon": {
+      "id": "gtceu:multi_smelter",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.hv.multi_smelter.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.hv.multi_smelter.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:multi_smelter"
+          }
+        ]
+      }
+    }
+  }
+}

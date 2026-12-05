@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/zpm/hull",
+  "parent": "mcincremental:gt/zpm/fusion_casing_mk2",
   "display": {
     "icon": {
       "id": "gtceu:zpm_fusion_reactor",

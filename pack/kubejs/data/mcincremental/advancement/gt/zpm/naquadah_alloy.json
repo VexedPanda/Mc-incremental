@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/zpm/naquadah_coil",
+  "display": {
+    "icon": {
+      "id": "gtceu:naquadah_alloy_ingot",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.zpm.naquadah_alloy.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.zpm.naquadah_alloy.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:naquadah_alloy_ingot"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/zpm/hull",
+  "display": {
+    "icon": {
+      "id": "gtceu:fusion_coil",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.zpm.fusion_coil.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.zpm.fusion_coil.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:fusion_coil"
+          }
+        ]
+      }
+    }
+  }
+}

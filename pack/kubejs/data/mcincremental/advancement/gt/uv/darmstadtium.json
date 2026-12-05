@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/zpm/fusion_reactor",
+  "display": {
+    "icon": {
+      "id": "gtceu:darmstadtium_ingot",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.uv.darmstadtium.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.uv.darmstadtium.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:darmstadtium_ingot"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -712,10 +712,19 @@ const SMOKE_TEST_ASSERTIONS = [
     name: 'GregTech Progression advancements are loaded, each with a display and its parent, and no others under gt/',
     check: server => {
       const tiers = {
-        steam: ['boiler', 'machine', 'coke_oven', 'primitive_blast_furnace'], ulv: ['circuit'],
-        lv: ['circuit', 'hull', 'electric_blast_furnace'], mv: ['circuit', 'hull'], hv: ['circuit', 'hull', 'vacuum_freezer'],
-        ev: ['circuit', 'hull', 'implosion_compressor', 'distillation_tower'], iv: ['circuit', 'hull', 'assembly_line'],
-        luv: ['circuit', 'hull', 'fusion_reactor'], zpm: ['circuit', 'hull', 'fusion_reactor'], uv: ['circuit', 'hull', 'fusion_reactor']
+        steam: ['bronze', 'boiler', 'machine', 'coke_oven_brick', 'coke_oven_bricks', 'coke_oven', 'coke', 'wrought_iron',
+          'firebrick', 'firebricks', 'primitive_blast_furnace', 'steel'],
+        ulv: ['red_alloy', 'glass_tube', 'circuit', 'hull'],
+        lv: ['circuit', 'hull', 'invar', 'heatproof_casing', 'cupronickel', 'cupronickel_coil', 'maintenance_hatch', 'energy_hatch',
+          'muffler', 'input_bus', 'electric_blast_furnace'],
+        mv: ['circuit', 'aluminium', 'hull', 'pyrolyse_oven'],
+        hv: ['circuit', 'stainless_steel', 'polyethylene', 'hull', 'frostproof_casing', 'vacuum_freezer', 'kanthal', 'kanthal_coil',
+          'multi_smelter', 'inert_casing', 'large_chemical_reactor', 'clean_casing', 'cracker', 'plascrete', 'filter_casing', 'cleanroom'],
+        ev: ['circuit', 'titanium', 'hull', 'solid_casing', 'implosion_compressor', 'distillation_tower', 'nichrome_coil'],
+        iv: ['circuit', 'tungsten_steel', 'ptfe', 'hull', 'assembly_line_casing', 'assembly_line_unit', 'assembly_line', 'rtm_alloy_coil'],
+        luv: ['circuit', 'rhodium_plated_palladium', 'hull', 'superconducting_coil', 'fusion_casing', 'fusion_reactor'],
+        zpm: ['circuit', 'naquadah_coil', 'naquadah_alloy', 'polybenzimidazole', 'hull', 'fusion_coil', 'fusion_casing_mk2', 'fusion_reactor'],
+        uv: ['circuit', 'darmstadtium', 'hull', 'fusion_casing_mk3', 'fusion_reactor']
       }
       const expected = ['gt/root']
       Object.keys(tiers).forEach(tier => tiers[tier].forEach(step => expected.push('gt/' + tier + '/' + step)))

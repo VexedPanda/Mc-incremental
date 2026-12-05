@@ -1,0 +1,53 @@
+{
+  "parent": "mcincremental:gt/lv/maintenance_hatch",
+  "display": {
+    "icon": {
+      "id": "gtceu:lv_energy_input_hatch",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.lv.energy_hatch.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.lv.energy_hatch.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "gtceu:lv_energy_input_hatch",
+              "gtceu:mv_energy_input_hatch",
+              "gtceu:hv_energy_input_hatch",
+              "gtceu:ev_energy_input_hatch",
+              "gtceu:ev_energy_input_hatch_4a",
+              "gtceu:ev_energy_input_hatch_16a",
+              "gtceu:iv_energy_input_hatch",
+              "gtceu:iv_energy_input_hatch_4a",
+              "gtceu:iv_energy_input_hatch_16a",
+              "gtceu:luv_energy_input_hatch",
+              "gtceu:luv_energy_input_hatch_4a",
+              "gtceu:luv_energy_input_hatch_16a",
+              "gtceu:zpm_energy_input_hatch",
+              "gtceu:zpm_energy_input_hatch_4a",
+              "gtceu:zpm_energy_input_hatch_16a",
+              "gtceu:uv_energy_input_hatch",
+              "gtceu:uv_energy_input_hatch_4a",
+              "gtceu:uv_energy_input_hatch_16a",
+              "gtceu:uhv_energy_input_hatch",
+              "gtceu:uhv_energy_input_hatch_4a",
+              "gtceu:uhv_energy_input_hatch_16a"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

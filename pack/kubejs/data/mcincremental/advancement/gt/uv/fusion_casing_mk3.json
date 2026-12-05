@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/uv/hull",
+  "display": {
+    "icon": {
+      "id": "gtceu:fusion_casing_mk3",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.uv.fusion_casing_mk3.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.uv.fusion_casing_mk3.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:fusion_casing_mk3"
+          }
+        ]
+      }
+    }
+  }
+}

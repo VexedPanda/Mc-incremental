@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/hv/plascrete",
+  "display": {
+    "icon": {
+      "id": "gtceu:filter_casing",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.hv.filter_casing.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.hv.filter_casing.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:filter_casing"
+          }
+        ]
+      }
+    }
+  }
+}
