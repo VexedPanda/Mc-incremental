@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/ProjectE/custom_emc.json"
-hash = "a6d933b54514ac1c3fce95e05010983110edcdfe00e74279ca802db0d11689d2"
+hash = "3eb73bb581296fd92d749fe2f87bf7c5410b7230e4ea4b6e612d49813bb5d93b"
 
 [[files]]
 file = "config/ProjectE/mapping.toml"
