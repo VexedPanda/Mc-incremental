@@ -1,0 +1,13 @@
+name = "Crafting Transmutation Tablet"
+filename = "crafting-transmutation-tablet-1.21.1-1.1.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "7fc1886cda260a72b52ae4124bb2cbd9525a61fd"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9098636
+project-id = 1644381
