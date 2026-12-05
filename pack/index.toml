@@ -200,6 +200,11 @@ hash = "2acaff560bbda5741538528a2967355ec86a8f7564adba0b2316989c66892374"
 metafile = true
 
 [[files]]
+file = "mods/crafting-transmutation-tablet.pw.toml"
+hash = "1b5eb6fd2bff83306babcf5758b78b0bcd838bcbeb1c468496b093e5b27ea077"
+metafile = true
+
+[[files]]
 file = "mods/emi.pw.toml"
 hash = "67bb77eae0b644960be3b1074178ceb5d54facbb42f326981b9d94625238a54a"
 metafile = true
