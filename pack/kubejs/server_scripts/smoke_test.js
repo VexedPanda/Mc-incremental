@@ -60,7 +60,6 @@ const SMOKE_ZERO_EMC_ITEMS = [
   /^gtceu:(atomic_casing|industrial_steam_casing|zero_point_module|compressed_clay|treated_wood_hanging_sign|sus_record|purple_drink)$/, // no recipe or loot
   /^gtceu:.*_(fluid_drilling_rig|bedrock_ore_miner)$/,               // recipes removed (#40, ADR-0005)
   /^projecte:(collector_mk[123]|tome)$/,                             // recipes removed (#40) / disabled
-  /^projecte:transmutation_tablet$/,                                 // 0 on purpose: the Prestige mod hands it out
   /^gtceu:(bromine|mc_guffium_239|uu_matter|light_oil|natural_gas)_bucket$/ // buckets of the fluids below
 ]
 // Fluids nothing in this Pack makes (no ore, no recipe; light oil and natural gas only come from bedrock fluid deposits,
@@ -379,9 +378,10 @@ const SMOKE_TEST_ASSERTIONS = [
       server.recipeManager.byKey('projecte:evertide_amulet').isPresent()
   },
   {
-    name: 'Transmutation Tablet is worth 0 EMC (the prestige mod hands it out for free)',
+    name: 'Transmutation Tablet has its normal EMC value (its recipe: the table, 4 dark matter blocks and 4 stone)',
     check: server => {
-      if (smokeEmc('projecte:transmutation_tablet') != 0) throw 'EMC is ' + smokeEmc('projecte:transmutation_tablet')
+      const expected = smokeEmc('projecte:transmutation_table') + 4 * smokeEmc('projecte:dark_matter_block') + 4 * smokeEmc('minecraft:stone')
+      if (smokeEmc('projecte:transmutation_tablet') != expected) throw 'EMC is ' + smokeEmc('projecte:transmutation_tablet') + ', expected ' + expected
       return true
     }
   },

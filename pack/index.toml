@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/ProjectE/custom_emc.json"
-hash = "3eb73bb581296fd92d749fe2f87bf7c5410b7230e4ea4b6e612d49813bb5d93b"
+hash = "5b7a53b805a2c9505bf4982928de868ebefee569fc57e707bd693dfd04f6dc8d"
 
 [[files]]
 file = "config/ProjectE/mapping.toml"
@@ -386,7 +386,7 @@ hash = "61f1333b39b3988241513cad064788da8e4cd5c296263fa0c735a705a858a66f"
 
 [[files]]
 file = "kubejs/server_scripts/smoke_test.js"
-hash = "c950d7800e0c1a444ba4af9a66d706f572b18304d4846f0326224c5b1054730d"
+hash = "7ec128b2f83186506c8c38c59da34c5595cc94985427152be3d9aaa73630a519"
 
 [[files]]
 file = "kubejs/startup_scripts/free_resource_items.js"

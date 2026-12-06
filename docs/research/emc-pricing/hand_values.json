@@ -1,5 +1,5 @@
 {
- "comment": "Hand-set EMC values. generate.py copies 'items' into pack/config/ProjectE/custom_emc.json and 'fluids' (EMC per 1000 mB) into fluid_emc/fluids.json, then adds what it generates. Owner decision on #72: pin only what no recipe can make from cheaper things (natural items no recipe creates, ProjectE's defaults and the overrides they need, the explicit fluid values, the late-tier floors, the 0-EMC Transmutation Tablet); recipes set everything else, through ProjectE and the Prestige mod's GT recipe mapper.",
+ "comment": "Hand-set EMC values. generate.py copies 'items' into pack/config/ProjectE/custom_emc.json and 'fluids' (EMC per 1000 mB) into fluid_emc/fluids.json, then adds what it generates. Owner decision on #72: pin only what no recipe can make from cheaper things (natural items no recipe creates, ProjectE's defaults and the overrides they need, the explicit fluid values, the late-tier floors); recipes set everything else, through ProjectE and the Prestige mod's GT recipe mapper.",
  "groups": [
   {
    "why": "ProjectE's own default values for vanilla items GT's recipe changes leave ProjectE unable to value (its bucket and metal-block recipes need tools or machines): bucket = 3 iron, lava bucket = bucket + redstone, block = 9 ingots.",
@@ -9,18 +9,6 @@
     "minecraft:gold_block": 18432,
     "minecraft:iron_block": 2304,
     "minecraft:lava_bucket": 832
-   }
-  },
-  {
-   "why": "The Transmutation Tablet is free: the Prestige mod hands it out, so burning or sweeping it must yield nothing.",
-   "items": {
-    "projecte:transmutation_tablet": 0
-   }
-  },
-  {
-   "why": "The Crafting Transmutation Tablet is crafted from the free Transmutation Tablet and a crafting table, so it is worth the crafting table (32): burning it gives back what was paid, and ProjectE can't map the recipe itself because the tablet is pinned at 0.",
-   "items": {
-    "craftingtransmutationtablet:crafting_transmutation_tablet": 32
    }
   },
   {
@@ -91,8 +79,9 @@
   ]
  },
  "left_to_recipes": {
-  "why": "Items and fluids an older dump showed at 0 (so game_zero.json pinned them at the offline model's value), which the game now derives, or would if unpinned, for less: their pins held them above a cheaper route and made loops (#63 groups 1, 4 and 5). generate.py never pins them as roots of the game's zeros again (game_roots()); like U-238 (#81), they are left to recipes. Chloroform, dichlorobenzene and titanium tetrachloride (#63): the game left them at 0 because the GT recipe mapper gave chlorine no seed value, and chloroform pinned at 283 (its 6 chlorine and methane cost far more) set chlorine at 93 through its electrolysis, in a loop through hydrochloric acid that never settled. The turbine rotor (#63): one item whose material and durability are data components; the game values each assembled rotor stack from its own recipe and (Prestige mod v0.11.0) the plain item at the cheapest of them, so a pin on the plain item (30,751, from the offline model) made a worn rotor of a cheap material worth far more than it cost. Decalcified bauxite sludge (#63): pinned at 599 per 1000 mB, below its only route (the distillery, about 4,450), so the bauxite sludge centrifuge gained. Sulfuric gas (#63 design call 2A): pinned at 1,339 per 1000 mB, the whole-feed value an old dump froze from a distillery, above what the heavy oil tower makes it for, so that tower could not be split; towers now split their cost by amount. Tiny dark ash (#63 design call 1A): pinned at 139, a share of the primitive blast furnace's steel recipe, far above its own route (unpacking dark ash, under 1 EMC a tiny dust, so sub_unit() pins it at 1); once the main route owns the price, that recipe's steel takes its cost less its byproducts, and the pin priced steel below iron. The PGS separation's secondaries (palladium raw, inert metal mixture, rarest metal mixture; #102, ADR-0010): pinned at 790 as a share of PGS separation, their only route, they alone were worth more than the recipe, which gained 6,320 a run; the GT mapper now splits that recipe by amount. Tiny aluminium, tiny sodium and small and tiny silicon dust (#101): pinned from an old dump at a share of their dust's old price, they lagged behind the dust once it fell; the game values a small or tiny dust at its share of the dust.",
+  "why": "Items and fluids an older dump showed at 0 (so game_zero.json pinned them at the offline model's value), which the game now derives, or would if unpinned, for less: their pins held them above a cheaper route and made loops (#63 groups 1, 4 and 5). generate.py never pins them as roots of the game's zeros again (game_roots()); like U-238 (#81), they are left to recipes. Chloroform, dichlorobenzene and titanium tetrachloride (#63): the game left them at 0 because the GT recipe mapper gave chlorine no seed value, and chloroform pinned at 283 (its 6 chlorine and methane cost far more) set chlorine at 93 through its electrolysis, in a loop through hydrochloric acid that never settled. The turbine rotor (#63): one item whose material and durability are data components; the game values each assembled rotor stack from its own recipe and (Prestige mod v0.11.0) the plain item at the cheapest of them, so a pin on the plain item (30,751, from the offline model) made a worn rotor of a cheap material worth far more than it cost. Decalcified bauxite sludge (#63): pinned at 599 per 1000 mB, below its only route (the distillery, about 4,450), so the bauxite sludge centrifuge gained. Sulfuric gas (#63 design call 2A): pinned at 1,339 per 1000 mB, the whole-feed value an old dump froze from a distillery, above what the heavy oil tower makes it for, so that tower could not be split; towers now split their cost by amount. Tiny dark ash (#63 design call 1A): pinned at 139, a share of the primitive blast furnace's steel recipe, far above its own route (unpacking dark ash, under 1 EMC a tiny dust, so sub_unit() pins it at 1); once the main route owns the price, that recipe's steel takes its cost less its byproducts, and the pin priced steel below iron. The PGS separation's secondaries (palladium raw, inert metal mixture, rarest metal mixture; #102, ADR-0010): pinned at 790 as a share of PGS separation, their only route, they alone were worth more than the recipe, which gained 6,320 a run; the GT mapper now splits that recipe by amount. Tiny aluminium, tiny sodium and small and tiny silicon dust (#101): pinned from an old dump at a share of their dust's old price, they lagged behind the dust once it fell; the game values a small or tiny dust at its share of the dust. The Transmutation Tablet and the Crafting Transmutation Tablet: pinned at 0 and 32 while the Prestige mod's free tablet was worth nothing; the owner asked for its normal value, so ProjectE derives both from their recipes (the tablet from the table, 4 dark matter blocks and 4 stone; the crafting tablet from the tablet and a crafting table), and the dumps taken while the pin held show them at 0.",
   "items": [
+   "craftingtransmutationtablet:crafting_transmutation_tablet",
    "gtceu:inert_metal_mixture_dust",
    "gtceu:iridium_dust",
    "gtceu:olivine_rod",
@@ -106,7 +95,8 @@
    "gtceu:tiny_dark_ash_dust",
    "gtceu:tiny_silicon_dust",
    "gtceu:tiny_sodium_dust",
-   "gtceu:turbine_rotor"
+   "gtceu:turbine_rotor",
+   "projecte:transmutation_tablet"
   ],
   "fluids": [
    "gtceu:allyl_chloride",
