@@ -11,8 +11,7 @@ method and its decisions are in `docs/pocs/poc-1.md` ("How EMC values are made")
 **The rule (owner decision on #72): pin only what no recipe can make from cheaper things, and let recipes set
 everything else.** Pinned: raw materials (ore products, mob drops and other natural items no recipe creates) at their
 rarity price, the late-tier floors, ProjectE's vanilla defaults (and the override where a recipe undercuts one: the
-nether star), the explicit fluid values (water, lava, steam, milk, raw oil at its rarity price) and the 0-EMC
-Transmutation Tablet; plus the plumbing ProjectE needs to see anything at all (ore blocks and processing forms at
+nether star) and the explicit fluid values (water, lava, steam, milk, raw oil at its rarity price); plus the plumbing ProjectE needs to see anything at all (ore blocks and processing forms at
 their yield, filled buckets, what the game leaves at 0 from valued inputs, values below 1 EMC). ProjectE takes the
 cheapest route by itself, so nothing else is capped: `game_caps.json` and #41's hand-set GT fuels are gone, and so are
 the hand pins a recipe derives (steel, wrought iron, GT cobblestone forms, dark concrete, magnesite and magnesia). A
