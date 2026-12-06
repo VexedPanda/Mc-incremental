@@ -704,6 +704,28 @@ const SMOKE_TEST_ASSERTIONS = [
   },
   // --- end #42 ---
 
+  // --- Prestige advancements (mcincremental_prestige v0.17.0: Nether and End Runs) ---
+  // The mod ships them in its jar; one that fails to parse or loses its parent is dropped by the server.
+  {
+    name: 'Prestige advancements (root, nether, end) are loaded, each with a display, and nether/end with a loaded parent',
+    check: server => {
+      const manager = server.getAdvancements()
+      ;['prestige/root', 'prestige/nether', 'prestige/end'].forEach(path => {
+        const holder = manager.get(smokeRL.fromNamespaceAndPath('mcincremental_prestige', path))
+        if (holder == null) throw 'mcincremental_prestige:' + path + ' not loaded'
+        const adv = holder.value()
+        if (!adv.display().isPresent()) throw 'mcincremental_prestige:' + path + ' has no display'
+        if (path != 'prestige/root') {
+          if (!adv.parent().isPresent()) throw 'mcincremental_prestige:' + path + ' has no parent'
+          const parent = adv.parent().get()
+          if (manager.get(parent) == null) throw 'mcincremental_prestige:' + path + ' parent ' + parent + ' not loaded'
+        }
+      })
+      return true
+    }
+  },
+  // --- end Prestige advancements ---
+
   // --- GregTech Progression advancement tab (kubejs/data/mcincremental/advancement/gt/) ---
   // A file that fails to parse (bad JSON, an unknown item or tag) or whose parent is missing is dropped by the
   // server, so every expected advancement must be loaded with its display and parent. smoke-test.sh also fails on
