@@ -386,7 +386,7 @@ hash = "61f1333b39b3988241513cad064788da8e4cd5c296263fa0c735a705a858a66f"
 
 [[files]]
 file = "kubejs/server_scripts/smoke_test.js"
-hash = "4353b4cafe72cdeecfe95e9227a355527af2ece5c92a7f18c184322fd98d265e"
+hash = "c950d7800e0c1a444ba4af9a66d706f572b18304d4846f0326224c5b1054730d"
 
 [[files]]
 file = "kubejs/startup_scripts/free_resource_items.js"
@@ -449,7 +449,7 @@ metafile = true
 
 [[files]]
 file = "mods/mcincremental-prestige.pw.toml"
-hash = "7e64e2561fe684132ca86e18228080de2d6097a3ca88b73d899b6405dbefb95c"
+hash = "f62fcef9f476a2b7d34af06a5c77b535214e0a852874b62465f5662b34af0889"
 metafile = true
 
 [[files]]
