@@ -22,6 +22,8 @@ The design is still evolving: see [`docs/pocs/poc-1.md`](docs/pocs/poc-1.md), th
 | [Mc-incremental Prestige](https://github.com/VexedPanda/mc-incremental-prestige) | Run areas, Prestige, Prestige sweep, EMC barrel, EMC intake |
 | KubeJS (+ Rhino) | Recipe and EMC changes in the pack |
 | EMI, Jade, Better Advanced Tooltips | Quality of life |
+| JEI (+ MezzConfig) | Runs alongside EMI only for JEI-only integrations; EMI stays the recipe viewer you see |
+| Crafting Transmutation Tablet | Crafting grid and furnace in the Transmutation Tablet; its recipe fill (the **+** in a recipe's EMI view) takes ingredients from your inventory first, then from learned EMC |
 
 ## Playing and testing
 
