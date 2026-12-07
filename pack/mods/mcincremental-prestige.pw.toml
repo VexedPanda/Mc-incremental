@@ -1,8 +1,8 @@
 name = "Mc-incremental Prestige"
-filename = "mcincremental_prestige-0.23.0.jar"
+filename = "mcincremental_prestige-0.24.0.jar"
 side = "both"
 
 [download]
-url = "https://github.com/VexedPanda/mc-incremental-prestige/releases/download/v0.23.0/mcincremental_prestige-0.23.0.jar"
+url = "https://github.com/VexedPanda/mc-incremental-prestige/releases/download/v0.24.0/mcincremental_prestige-0.24.0.jar"
 hash-format = "sha256"
-hash = "57a78d395c241cf2bc681e634755ccf21a41f441f35835184d04bbdf3ad08f52"
+hash = "e91c5ad8c7f40975649837c932e2e8e0d3d8a086b6ff4e50379b0feceb1dfcf0"
