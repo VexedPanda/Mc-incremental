@@ -23,7 +23,7 @@ The design is still evolving: see [`docs/pocs/poc-1.md`](docs/pocs/poc-1.md), th
 | KubeJS (+ Rhino) | Recipe and EMC changes in the pack |
 | EMI, Jade, Better Advanced Tooltips | Quality of life |
 | JEI (+ MezzConfig) | Runs alongside EMI only for JEI-only integrations; EMI stays the recipe viewer you see |
-| Crafting Transmutation Tablet | Crafting grid and furnace in the Transmutation Tablet; its recipe fill (the **+** in a recipe's EMI view) takes ingredients from your inventory first, then from learned EMC |
+| Crafting Transmutation Tablet | Crafting grid and furnace in the Transmutation Tablet; its recipe fill (the **+** in a recipe's EMI view) takes ingredients from your inventory first, then from learned EMC; its **X** (clear grid) turns every grid item with an EMC value into EMC, as if put in the tablet (learned, value added to the world balance), and gives back the rest |
 
 ## Playing and testing
 
