@@ -50,7 +50,7 @@ const SMOKE_MIN_METALS_CHECKED = 100
 // Items no survival player can obtain, or that ProjectE values only through data components:
 const SMOKE_ZERO_EMC_ITEMS = [
   /^minecraft:air$/,
-  /_spawn_egg$/,                                                     // creative only
+  /^(?!minecraft:villager_spawn_egg$).*_spawn_egg$/,                 // creative only; the villager egg is craftable
   /^minecraft:(command_block|chain_command_block|repeating_command_block|command_block_minecart|structure_block|structure_void|jigsaw|barrier|light|debug_stick|knowledge_book)$/, // creative/technical
   /^gtceu:(creative_.*|test_mui|gui_module|portable_debug_scanner|(overworld|the_nether|the_end)_marker)$/, // GT creative/technical
   /^minecraft:(bedrock|end_portal_frame|spawner|trial_spawner|vault|budding_amethyst|reinforced_deepslate|farmland|frogspawn|petrified_oak_slab|player_head|bundle|infested_.*)$/, // no survival way to pick up (bundle: experimental)
@@ -434,6 +434,21 @@ const SMOKE_TEST_ASSERTIONS = [
     name: '#55 emerald has ProjectE\'s default value (' + SMOKE_DEFAULT_EMERALD_EMC + ')',
     check: server => {
       if (smokeEmc('minecraft:emerald') != SMOKE_DEFAULT_EMERALD_EMC) throw 'emerald EMC is ' + smokeEmc('minecraft:emerald')
+      return true
+    }
+  },
+  {
+    name: 'Villager spawn egg is craftable, has EMC and its advancement is loaded (villager_spawn_egg.js)',
+    check: server => {
+      const recipe = server.recipeManager.byKey('mcincremental:villager_spawn_egg')
+      if (!recipe.isPresent()) throw 'recipe mcincremental:villager_spawn_egg is missing'
+      if (!(smokeEmc('minecraft:villager_spawn_egg') > 0)) throw 'villager spawn egg EMC is ' + smokeEmc('minecraft:villager_spawn_egg')
+      const manager = server.getAdvancements()
+      const holder = manager.get(smokeRL.fromNamespaceAndPath('mcincremental', 'villager_spawn_egg'))
+      if (holder == null) throw 'advancement mcincremental:villager_spawn_egg not loaded'
+      if (!holder.value().display().isPresent()) throw 'advancement mcincremental:villager_spawn_egg has no display'
+      const parent = holder.value().parent()
+      if (!parent.isPresent() || manager.get(parent.get()) == null) throw 'advancement mcincremental:villager_spawn_egg has no loaded parent'
       return true
     }
   },
