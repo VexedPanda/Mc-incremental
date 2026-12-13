@@ -30,7 +30,7 @@ hash = "de30f0dad9de0a067b7b027bf7f085652beea08c7f46c9908c623482a69482da"
 
 [[files]]
 file = "kubejs/assets/mcincremental/lang/en_us.json"
-hash = "d817bb55d0bfdd9b730264564dcc54f43d77721f02294ee4a4b65db87ae4b8c6"
+hash = "d7f4422078872f836d31d71d4e165957ed316bdff6909488ac62dc1a7c0bbadf"
 
 [[files]]
 file = "kubejs/client_scripts/hide_free_resources.js"
@@ -365,6 +365,10 @@ file = "kubejs/data/mcincremental/advancement/gt/zpm/polybenzimidazole.json"
 hash = "26f1250d41cdf9183087357c1da90edd7887e2281d20edaacb558eadff05ef22"
 
 [[files]]
+file = "kubejs/data/mcincremental/advancement/villager_spawn_egg.json"
+hash = "85605c6c9073a04ca37e03e4fd53230592713ff6635d371099cf40d2fd4995be"
+
+[[files]]
 file = "kubejs/data/mcincremental_prestige/fluid_emc/fluids.json"
 hash = "a7828b020dec9eafe1ac1eec74cdd0d1c01e9df7c1f90028cfc76cd078254557"
 
@@ -390,7 +394,7 @@ hash = "61f1333b39b3988241513cad064788da8e4cd5c296263fa0c735a705a858a66f"
 
 [[files]]
 file = "kubejs/server_scripts/smoke_test.js"
-hash = "59db29ca0ca5eead9a8188fa5abf73cb353b468590cad9c5afda173a3b5c4d64"
+hash = "0ea999751b5d592b939e1e386524abaf4d99bfbf6b5fcaa6290eaece3597063e"
 
 [[files]]
 file = "kubejs/server_scripts/villager_spawn_egg.js"

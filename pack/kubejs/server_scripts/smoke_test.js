@@ -438,11 +438,17 @@ const SMOKE_TEST_ASSERTIONS = [
     }
   },
   {
-    name: 'Villager spawn egg is craftable and has EMC (villager_spawn_egg.js)',
+    name: 'Villager spawn egg is craftable, has EMC and its advancement is loaded (villager_spawn_egg.js)',
     check: server => {
       const recipe = server.recipeManager.byKey('mcincremental:villager_spawn_egg')
       if (!recipe.isPresent()) throw 'recipe mcincremental:villager_spawn_egg is missing'
       if (!(smokeEmc('minecraft:villager_spawn_egg') > 0)) throw 'villager spawn egg EMC is ' + smokeEmc('minecraft:villager_spawn_egg')
+      const manager = server.getAdvancements()
+      const holder = manager.get(smokeRL.fromNamespaceAndPath('mcincremental', 'villager_spawn_egg'))
+      if (holder == null) throw 'advancement mcincremental:villager_spawn_egg not loaded'
+      if (!holder.value().display().isPresent()) throw 'advancement mcincremental:villager_spawn_egg has no display'
+      const parent = holder.value().parent()
+      if (!parent.isPresent() || manager.get(parent.get()) == null) throw 'advancement mcincremental:villager_spawn_egg has no loaded parent'
       return true
     }
   },

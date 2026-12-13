@@ -162,5 +162,7 @@
   "advancements.mcincremental.gt.uv.fusion_casing_mk3.title": "Hardened Shell",
   "advancements.mcincremental.gt.uv.fusion_casing_mk3.description": "Assemble Fusion Machine Casings MK III in a Cleanroom from a UV Machine Casing, a Fusion Coil, UV voltage coils, a ZPM field generator, americium plates and polybenzimidazole. Next: a Fusion Reactor Computer MK III.",
   "advancements.mcincremental.gt.uv.fusion_reactor.title": "Supernova",
-  "advancements.mcincremental.gt.uv.fusion_reactor.description": "Make a Fusion Reactor Computer MK III in the Assembly Line and build the ring from Fusion Machine Casings MK III, Fusion Glass and 4 Fusion Coils, with UV Energy Hatches (40M EU of start-up storage each). Use EMI's multiblock preview on the controller for the exact layout. This is the end of the tree; beyond it lie the UHV tiers."
+  "advancements.mcincremental.gt.uv.fusion_reactor.description": "Make a Fusion Reactor Computer MK III in the Assembly Line and build the ring from Fusion Machine Casings MK III, Fusion Glass and 4 Fusion Coils, with UV Energy Hatches (40M EU of start-up storage each). Use EMI's multiblock preview on the controller for the exact layout. This is the end of the tree; beyond it lie the UHV tiers.",
+  "advancements.mcincremental.villager_spawn_egg.title": "Some Assembly Required",
+  "advancements.mcincremental.villager_spawn_egg.description": "Craft a Villager Spawn Egg from rotten flesh, bread, a golden apple and an emerald. Villages are rare in a Run, so this is how you get someone to trade with."
 }

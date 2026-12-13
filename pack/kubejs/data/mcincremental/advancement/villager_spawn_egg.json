@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:villager_spawn_egg",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.villager_spawn_egg.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.villager_spawn_egg.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:villager_spawn_egg"
+          }
+        ]
+      }
+    }
+  }
+}
