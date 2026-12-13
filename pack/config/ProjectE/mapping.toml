@@ -151,9 +151,9 @@ logFoundExploits = true
 	#Increases the EMC value to take into account any enchantments on an item.
 	[processors.Enchantment-Processor]
 		#Determines whether this Data Component Processor is enabled and can adjust the EMC value of items.
-		enabled = false
+		enabled = true
 		#Determines whether this Data Component Processor can affect the persistent data that gets saved to knowledge/copied in a condenser.
-		persistent = false
+		persistent = true
 		#The amount (scaled by rarity) to increase EMC value by for enchantments.
 		# Default: 5000
 		# Range: 0 ~ 9223372036854775807
