@@ -1,7 +1,11 @@
 # Mc-incremental Prestige mod common config, shipped by the Pack (#68). Without preserve, so a Pack update brings new
 # settings; startingItems is the mod's default. Since v0.5.0 the GT recipe EMC rates (time and EU) are built into the
-# mod, with no config (#71, #72).
+# mod, with no config (#71, #72). startingItemSubstitutes is set explicitly: a player carrying a Portable Transmutation
+# Crafting Table (TransTable Overhaul) is not given, or charged for, a Transmutation Tablet.
 
 #Item ids every player is given after every Prestige, one of each. On every join a player is also
 #given any of these they don't hold.
 startingItems = ["projecte:transmutation_tablet"]
+
+#starting_item=substitute pairs: a player holding the substitute is not given the starting item.
+startingItemSubstitutes = ["projecte:transmutation_tablet=transtable_overhaul:portable_transmutation_crafting_table"]
