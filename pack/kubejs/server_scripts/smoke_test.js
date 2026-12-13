@@ -842,7 +842,9 @@ const SMOKE_TEST_ASSERTIONS = [
 
   // --- mob spawning sized for the Run area (server_scripts/mob_spawning.js) ---
   // EntityType.spawn fires the same FinalizeSpawnEvent as natural spawning, with the spawn type it is given, and
-  // returns null when a listener cancels the spawn. Every mob spawned here is discarded again.
+  // returns null when a listener cancels the spawn. Every mob spawned here is discarded again, with its mount.
+  // A natural zombie is now and then a chicken jockey (a baby zombie that spawns riding a chicken). A rider requires
+  // custom persistence, so the cap doesn't count it, as vanilla's cap doesn't: such a spawn doesn't use up a slot.
   {
     name: 'natural spawns are denied outside the world border and monsters are capped inside it; other spawns are not',
     check: server => {
@@ -858,23 +860,40 @@ const SMOKE_TEST_ASSERTIONS = [
         const mob = zombie['spawn(net.minecraft.server.level.ServerLevel,net.minecraft.core.BlockPos,net.minecraft.world.entity.MobSpawnType)'](
           level, new BlockPos(Math.floor(x), 100, Math.floor(z)), type)
         if (mob != null) spawned.push(mob)
-        return mob != null
+        return mob
       }
+      // Whether the cap counts `mob` (see runAreaMonsterCount): not a rider or otherwise persistent.
+      const counted = mob => !mob.isPersistenceRequired() && !mob.requiresCustomPersistence()
       const outsideX = border.getMaxX() + 8
       const midZ = border.getCenterZ()
       let before = 0
       let natural = 0
+      let riders = 0
+      let denied = false
+      let mob = null
       try {
-        if (spawnAt(outsideX, midZ, spawnType.NATURAL)) throw 'a natural zombie spawned outside the border'
-        if (!spawnAt(outsideX, midZ, spawnType.SPAWN_EGG)) throw 'a spawn-egg zombie was denied outside the border'
+        if (spawnAt(outsideX, midZ, spawnType.NATURAL) != null) throw 'a natural zombie spawned outside the border'
+        if (spawnAt(outsideX, midZ, spawnType.SPAWN_EGG) == null) throw 'a spawn-egg zombie was denied outside the border'
         before = runAreaMonsterCount(level, null)
-        for (let i = 0; i < cap + 5; i++) if (spawnAt(border.getCenterX(), midZ, spawnType.NATURAL)) natural++
-        if (natural != Math.max(0, cap - before)) throw natural + ' natural zombies spawned inside with ' + before + ' already there, cap ' + cap
+        // Spawn until the first denial; uncounted riders don't use up an attempt.
+        for (let attempts = 0; !denied && attempts <= cap; ) {
+          mob = spawnAt(border.getCenterX(), midZ, spawnType.NATURAL)
+          if (mob == null) denied = true
+          else if (counted(mob)) { natural++; attempts++ }
+          else riders++
+        }
+        if (!denied || natural != Math.max(0, cap - before)) throw natural + ' counted natural zombies spawned inside (and ' + riders +
+          ' uncounted riders) with ' + before + ' already there, cap ' + cap + (denied ? '' : ', none denied')
         if (runAreaMonsterCount(level, null) != Math.max(cap, before)) throw 'monster count ' + runAreaMonsterCount(level, null) + ' after filling the cap'
-        if (!spawnAt(border.getCenterX(), midZ, spawnType.SPAWNER)) throw 'a spawner zombie was denied inside the border at the cap'
+        if (spawnAt(border.getCenterX(), midZ, spawnType.NATURAL) != null) throw 'a natural zombie spawned inside the border at the cap'
+        if (spawnAt(border.getCenterX(), midZ, spawnType.SPAWNER) == null) throw 'a spawner zombie was denied inside the border at the cap'
         return true
       } finally {
-        spawned.forEach(mob => mob.discard())
+        spawned.forEach(mob => {
+          const mount = mob.getVehicle()
+          if (mount != null) mount.discard()
+          mob.discard()
+        })
       }
     }
   }
