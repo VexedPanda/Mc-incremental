@@ -390,7 +390,11 @@ hash = "61f1333b39b3988241513cad064788da8e4cd5c296263fa0c735a705a858a66f"
 
 [[files]]
 file = "kubejs/server_scripts/smoke_test.js"
-hash = "5c0ee10177874a0c6076aa6bb98ae3d423de79cbbfb9df72f619419288001f7d"
+hash = "59db29ca0ca5eead9a8188fa5abf73cb353b468590cad9c5afda173a3b5c4d64"
+
+[[files]]
+file = "kubejs/server_scripts/villager_spawn_egg.js"
+hash = "5764d49ae74f1c3fd44a162be98124d16d5a6b51e8c5208b9cfa478c7c91402d"
 
 [[files]]
 file = "kubejs/startup_scripts/free_resource_items.js"
