@@ -1,0 +1,4 @@
+# Keep EMC on items that hold other items (chests, shulker boxes, alchemical bags, GT machines): TTO Tweaks' container
+# protection would set them to 0, so they couldn't be learned or transmuted. The Pack prices them from their recipes.
+[containerProtection]
+enabled = false
