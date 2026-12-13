@@ -394,7 +394,7 @@ hash = "59db29ca0ca5eead9a8188fa5abf73cb353b468590cad9c5afda173a3b5c4d64"
 
 [[files]]
 file = "kubejs/server_scripts/villager_spawn_egg.js"
-hash = "5764d49ae74f1c3fd44a162be98124d16d5a6b51e8c5208b9cfa478c7c91402d"
+hash = "345b161cd9558b924a2638f0893cee48fae158c89a96266fd45ae2b67a93685e"
 
 [[files]]
 file = "kubejs/startup_scripts/free_resource_items.js"

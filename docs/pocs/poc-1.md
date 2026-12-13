@@ -63,4 +63,4 @@ The review flagged these as possible mismatches; the owner kept them as they are
 
 ## Open
 
-- **Resources missing from the Run area** (e.g. no diamonds): issue #12. Villager trades and EMC from earlier Runs are the current answers. Villages are rare in a Run, so the villager spawn egg is craftable (rotten flesh, bread and a golden apple, like curing a zombie villager; `pack/kubejs/server_scripts/villager_spawn_egg.js`).
+- **Resources missing from the Run area** (e.g. no diamonds): issue #12. Villager trades and EMC from earlier Runs are the current answers. Villages are rare in a Run, so the villager spawn egg is craftable (rotten flesh, bread, a golden apple and an emerald, like curing a zombie villager; `pack/kubejs/server_scripts/villager_spawn_egg.js`).
