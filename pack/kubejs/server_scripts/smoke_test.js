@@ -720,6 +720,28 @@ const SMOKE_TEST_ASSERTIONS = [
   },
   // --- end #63 rotor ---
 
+  // --- #146: enchantments add EMC and are kept in Knowledge (ProjectE's Enchantment processor is on) ---
+  {
+    name: '#146 an enchanted book keeps its enchantment in Knowledge and is worth the enchantment bonus more',
+    check: server => {
+      const registries = Java.loadClass('net.minecraft.core.registries.Registries')
+      const key = Java.loadClass('net.minecraft.resources.ResourceKey')
+        .create(registries.ENCHANTMENT, Java.loadClass('net.minecraft.resources.ResourceLocation').parse('minecraft:mending'))
+      const mending = server.registryAccess().registryOrThrow(registries.ENCHANTMENT).getHolderOrThrow(key)
+      const book = Item.of('minecraft:enchanted_book')
+      book['enchant(net.minecraft.core.Holder,int)'](mending, 1)
+      const info = smokeItemInfo.fromStack(book)
+      const persistent = smokeEmcProxy.INSTANCE.getPersistentInfo(info)
+      if (!persistent.equals(info)) throw 'Knowledge keeps ' + persistent + ', not ' + info
+      const bonus = Math.floor(5000 / mending.value().definition().weight())
+      const value = Number(smokeEmcProxy.INSTANCE['getValue(moze_intel.projecte.api.ItemInfo)'](info))
+      const plain = smokeEmc('minecraft:enchanted_book')
+      if (!(plain > 0) || value !== plain + bonus) throw 'mending book ' + value + ', expected ' + plain + ' + ' + bonus
+      return true
+    }
+  },
+  // --- end #146 ---
+
   // --- #46: view and simulation distance default to the Run area plus one chunk (radius 2) ---
   // Values come from the Pack's shipped server.properties (the smoke script keeps them).
   // Simulation distance has no server-side clamp; 2 is the lowest value that keeps the

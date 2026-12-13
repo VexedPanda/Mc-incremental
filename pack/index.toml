@@ -6,7 +6,7 @@ hash = "5b7a53b805a2c9505bf4982928de868ebefee569fc57e707bd693dfd04f6dc8d"
 
 [[files]]
 file = "config/ProjectE/mapping.toml"
-hash = "99165b0af31f860a443e86caeaa408a9149c6ca1fe57338eb541fef9dd0ad169"
+hash = "b7bae67b57971a2a2af424075bc2bc80ac014f20f01575bff9d888980cdfef3a"
 
 [[files]]
 file = "config/ProjectE/server.toml"
@@ -394,7 +394,7 @@ hash = "61f1333b39b3988241513cad064788da8e4cd5c296263fa0c735a705a858a66f"
 
 [[files]]
 file = "kubejs/server_scripts/smoke_test.js"
-hash = "7ca2ecf6f16e4c30ce8f3f75a9a79479c5a5df4d8f19ba37cf00c56889cb2a2c"
+hash = "807381c8e918641f03267ead509778ab6781b33343489175350a88087ba5d4f3"
 
 [[files]]
 file = "kubejs/server_scripts/villager_spawn_egg.js"
