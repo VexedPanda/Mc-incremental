@@ -1,0 +1,13 @@
+name = "ProjectE Addon (TTO Tweaks)"
+filename = "projecte_tto_tweaks-1.21.1-1.5.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "6d873df9e45e8f0d4667574b89ec3673349299f9"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10153882
+project-id = 1822395

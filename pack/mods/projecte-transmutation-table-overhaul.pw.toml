@@ -1,0 +1,13 @@
+name = "ProjectE Transmutation Table Overhaul"
+filename = "transtable_overhaul-1.21.1-1.1.3.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "8868b35f8ccf5d82e0c9c1998eefcb11b9d7bb2e"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9548733
+project-id = 1771687

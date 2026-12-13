@@ -23,12 +23,24 @@ Line numbers below are at that tag.
 - `extraHandlers` (line 43): one `BiFunction<menu, recipe, handler>` fallback. EMI's JEI compatibility layer (JEMI)
   sets it to `JemiPlugin::getRecipeHandler` ([`JemiPlugin`](https://github.com/emilyploszaj/emi/blob/1.1.24%2B1.21.1/xplat/src/main/java/dev/emi/emi/jemi/JemiPlugin.java) line 206, lookup at line 409),
   which wraps the JEI recipe-transfer handler for the menu and the recipe's category in a fresh `JemiRecipeHandler`.
-  Crafting Transmutation Tablet only registers a JEI transfer handler (`CraftingTabletRecipeTransferHandler`), so it
-  is reachable only here. The Prestige mod's handler reads `extraHandlers` directly to find it and passes fills to it.
-  **This is the dependency most likely to break:** it is a public static field on an internal class.
+  Crafting Transmutation Tablet only registered a JEI transfer handler (`CraftingTabletRecipeTransferHandler`), so it
+  was reachable only here, and the Prestige mod's handler used to read `extraHandlers` directly to find it and pass
+  fills to it. **The Pack no longer ships Crafting Transmutation Tablet or JEI** (so JEMI is inactive), and the
+  Prestige mod no longer reads `extraHandlers`; the notes on delegating to it are history, kept in case a JEI-only
+  integration returns.
 
 `JemiRecipeHandler.getInventory` returns an empty inventory, which doesn't matter: JEMI handlers are never consulted for
 inventory, only for filling.
+
+## Which handlers cover which screens now
+
+- **ProjectE's own transmutation table and Tablet** (`PEContainerTypes.TRANSMUTATION_CONTAINER`): the Prestige mod's
+  handler only. It covers ProjectE's screen and nothing else.
+- **TransTable Overhaul's Transmutation Crafting Table and Portable Transmutation Crafting Table**
+  (`com.transtableoverhaul.crafting.TransmutationCraftingMenu`): TTO Tweaks registers its own native EMI handler
+  (`com.berke.projectettotweaks.emi.TransmutationCraftingEmiHandler`, from `TtoTweaksEmiPlugin`) for the Overhaul's
+  crafting menu, so recipe fill there goes through `handlers`, not JEMI. The Overhaul also ships a JEI transfer handler
+  (`integration/jei`), unused without JEI. The Prestige mod doesn't register a handler for this menu.
 
 ## `getAllHandlers` falls back to `CoercedRecipeHandler`
 
@@ -39,8 +51,8 @@ for a vanilla `ResultSlot` (Yarn: `CraftingResultSlot`) with a non-empty craftin
 
 `getFirstValidHandler` (line 99) takes the first handler from `getAllHandlers` that `supportsRecipe`. If there is
 none, or it is a `CoercedRecipeHandler` outside the player inventory screen, it uses `extraHandlers` instead. That is
-why filling went through the tablet's JEI handler before, and why the Prestige mod's handler must itself delegate
-`craft` to it now that it supports those recipes. `performFill` (line 116) then calls `getInventory`, `canCraft` and
+why filling went through Crafting Transmutation Tablet's JEI handler, and why the Prestige mod's handler had to
+delegate `craft` to it while the Pack shipped that mod. `performFill` (line 116) then calls `getInventory`, `canCraft` and
 `craft` on the chosen handler.
 
 ## The first handler decides inventory and craftables
@@ -82,4 +94,5 @@ resource.
   Knowledge size changes) but can't avoid EMI's own whole-inventory passes above.
 - Does a newer EMI expose a public way to reach wrapped JEI handlers, or a per-stack inventory query? Either would
   remove the `extraHandlers` dependency or the whole-inventory build.
-- Would Crafting Transmutation Tablet accept a native EMI handler upstream? That would make the delegation unnecessary.
+- Does TTO Tweaks' handler count learned resources for EMI's recipe tree and craftables in the Overhaul's crafting
+  screen, as the Prestige mod's does in ProjectE's? Not checked.

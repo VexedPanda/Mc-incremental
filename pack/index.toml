@@ -18,7 +18,11 @@ hash = "3316b8ddb7b3c8ce0602eefb369445ebaca2879d24520547013c09d9d43af140"
 
 [[files]]
 file = "config/mcincremental_prestige-common.toml"
-hash = "d69cc319f7e0d39b3eabff1f268a9e8d07935730e3a01e20e2e31a63b3f3037e"
+hash = "e78e73b1037866b5c794f72ee2e28464471818526914d5ad8ec46443d7aa6483"
+
+[[files]]
+file = "config/projecte_tto_tweaks-common.toml"
+hash = "81014e20b448a3c0ccbdb47a97dbda18f9c90010fb2b7aeab4bada8f98fd6bee"
 
 [[files]]
 file = "kubejs/assets/gtceu/lang/en_us.json"
@@ -386,7 +390,7 @@ hash = "61f1333b39b3988241513cad064788da8e4cd5c296263fa0c735a705a858a66f"
 
 [[files]]
 file = "kubejs/server_scripts/smoke_test.js"
-hash = "7ec128b2f83186506c8c38c59da34c5595cc94985427152be3d9aaa73630a519"
+hash = "5c0ee10177874a0c6076aa6bb98ae3d423de79cbbfb9df72f619419288001f7d"
 
 [[files]]
 file = "kubejs/startup_scripts/free_resource_items.js"
@@ -405,11 +409,6 @@ metafile = true
 [[files]]
 file = "mods/clumps.pw.toml"
 hash = "2acaff560bbda5741538528a2967355ec86a8f7564adba0b2316989c66892374"
-metafile = true
-
-[[files]]
-file = "mods/crafting-transmutation-tablet.pw.toml"
-hash = "1b5eb6fd2bff83306babcf5758b78b0bcd838bcbeb1c468496b093e5b27ea077"
 metafile = true
 
 [[files]]
@@ -443,23 +442,13 @@ hash = "4de3e4a1a49e332c1ad313283e0403c4273b628d634c17a9ff0c9da3d6b67f9a"
 metafile = true
 
 [[files]]
-file = "mods/jei.pw.toml"
-hash = "ceae33d762a9e4d3fda14f576fec5d00f93983cbfdee6aef27fe24e009937d78"
-metafile = true
-
-[[files]]
 file = "mods/kubejs.pw.toml"
 hash = "7e0eca275f27b6543f06c36dec433851a956960cbedd2be57d19e159d636bfc1"
 metafile = true
 
 [[files]]
 file = "mods/mcincremental-prestige.pw.toml"
-hash = "74745533f8c08e40242030d012f731f415c0ab6e122c356aa94239c99940efda"
-metafile = true
-
-[[files]]
-file = "mods/mezzconfig.pw.toml"
-hash = "f1fecbcbee6806a14efb3bd38ccf10166b48004967fbe72b6c31224e5e9fc5ea"
+hash = "4f8b181a8ca17d4afa2221365b123ccf50ddac1ed165f683457c0dd98806d58f"
 metafile = true
 
 [[files]]
@@ -475,6 +464,16 @@ metafile = true
 [[files]]
 file = "mods/mouse-tweaks.pw.toml"
 hash = "6bc414cc0f2d4c078fe83f384d786343f701f371d657c5279b5b0df1595804bd"
+metafile = true
+
+[[files]]
+file = "mods/projecte-addon-tto-tweaks.pw.toml"
+hash = "5989fdafab6dc9301441f57ebd0ae0ce3362d156e0e578e4d8b0420997682f7f"
+metafile = true
+
+[[files]]
+file = "mods/projecte-transmutation-table-overhaul.pw.toml"
+hash = "36e2d5895b059f115676595d894ed284f48fa130c50ea73a22f11e4fa5760ead"
 metafile = true
 
 [[files]]

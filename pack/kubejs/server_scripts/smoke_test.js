@@ -385,6 +385,48 @@ const SMOKE_TEST_ASSERTIONS = [
       return true
     }
   },
+  {
+    name: 'TransTable Overhaul\'s crafting tables have their normal EMC value (their recipes: the tablet or table, and a dark matter)',
+    check: server => {
+      const expected = {
+        'transtable_overhaul:portable_transmutation_crafting_table': smokeEmc('projecte:transmutation_tablet') + smokeEmc('projecte:dark_matter'),
+        'transtable_overhaul:transmutation_crafting_table': smokeEmc('projecte:transmutation_table') + smokeEmc('projecte:dark_matter')
+      }
+      Object.keys(expected).forEach(id => {
+        if (!(expected[id] > 0)) throw id + ' expected EMC is ' + expected[id]
+        if (smokeEmc(id) != expected[id]) throw id + ' EMC is ' + smokeEmc(id) + ', expected ' + expected[id]
+      })
+      return true
+    }
+  },
+  {
+    name: 'Prestige startingItemSubstitutes: the Portable Transmutation Crafting Table stands in for the Tablet, both real items',
+    check: server => {
+      const pairs = Java.loadClass('io.github.vexedpanda.mcincremental.prestige.Config').STARTING_ITEM_SUBSTITUTES.get()
+      const want = 'projecte:transmutation_tablet=transtable_overhaul:portable_transmutation_crafting_table'
+      let found = false
+      pairs.forEach(p => {
+        String(p).split('=').forEach(id => { if (!Item.exists(id)) throw 'not an item: ' + id })
+        if (String(p) === want) found = true
+      })
+      if (!found) throw 'startingItemSubstitutes is ' + pairs + ', missing ' + want
+      return true
+    }
+  },
+  {
+    name: 'No transmutation furnace or JEI: Crafting Transmutation Tablet, JEI and MezzConfig are gone, the Overhaul adds no furnace',
+    check: server => {
+      ;['craftingtransmutationtablet', 'jei', 'mezzconfig'].forEach(mod => { if (Platform.isLoaded(mod)) throw mod + ' is loaded' })
+      ;['transtable_overhaul', 'projecte_tto_tweaks'].forEach(mod => { if (!Platform.isLoaded(mod)) throw mod + ' is not loaded' })
+      const furnaces = []
+      smokeRegistries.ITEM.keySet().forEach(rl => {
+        const id = String(rl)
+        if (/^(transtable_overhaul|projecte_tto_tweaks):.*(furnace|smelt)/.test(id)) furnaces.push(id)
+      })
+      if (furnaces.length > 0) throw 'furnace items: ' + furnaces.join(', ')
+      return true
+    }
+  },
   // --- end #47 ---
 
   // --- #55: every obtainable item and fluid has EMC; ores in line with their ingots; GT values derived (#52) ---

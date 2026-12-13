@@ -22,8 +22,8 @@ The design is still evolving: see [`docs/pocs/poc-1.md`](docs/pocs/poc-1.md), th
 | [Mc-incremental Prestige](https://github.com/VexedPanda/mc-incremental-prestige) | Run areas, Prestige, Prestige sweep, EMC barrel, EMC intake |
 | KubeJS (+ Rhino) | Recipe and EMC changes in the pack |
 | EMI, Jade, Better Advanced Tooltips | Quality of life |
-| JEI (+ MezzConfig) | Runs alongside EMI only for JEI-only integrations; EMI stays the recipe viewer you see |
-| Crafting Transmutation Tablet | Crafting grid and furnace in the Transmutation Tablet; its recipe fill (the **+** in a recipe's EMI view) takes ingredients from your inventory first, then from learned EMC; its **X** (clear grid) turns every grid item with an EMC value into EMC, as if put in the tablet (learned, value added to the world balance), and gives back the rest |
+| ProjectE Transmutation Table Overhaul | Transmutation Crafting Table (placed) and Portable Transmutation Crafting Table (carried): a crafting grid beside the transmutation terminal that can pay for ingredients from learned EMC. A player carrying a portable table isn't given, or charged for, a Transmutation Tablet (the Prestige mod's `startingItemSubstitutes`). Its clear button turns every grid item with an EMC value into EMC, as if burned (learned, value added to the world balance), and gives back the rest |
+| ProjectE Addon (TTO Tweaks) | EMI recipe fill for the Overhaul's crafting grid, and the Pickup Upgrade (and Advanced Pickup Upgrade) for the portable table: items it picks up are converted to EMC and learned straight away, without a Discovery announcement in chat, and an upgrade installed in a portable table is lost if that table is burned or taken by the Prestige sweep. Its container protection is turned off (`pack/config/projecte_tto_tweaks-common.toml`), so chests and other item holders keep their EMC |
 
 ## Playing and testing
 
