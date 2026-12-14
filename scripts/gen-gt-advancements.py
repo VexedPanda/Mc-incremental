@@ -152,8 +152,10 @@ adv('mv/circuit', 'lv/electric_blast_furnace', 'task', True, '#gtceu:circuits/mv
     'Make an MV circuit: a Good Electronic Circuit is a phenolic circuit board, 2 Basic Electronic Circuits, 2 diodes '
     'and copper wire.', icon='gtceu:good_electronic_circuit')
 adv('mv/aluminium', 'mv/circuit', 'task', True, 'gtceu:aluminium_ingot', 'an Aluminium ingot', 'Light Metal',
-    'Blast aluminium dust (from bauxite electrolysis or ore byproducts) in the Electric Blast Furnace: 1700 K, so '
-    'cupronickel coils do, at MV power. Aluminium defines MV.')
+    'No MV machine is needed. Get aluminium dust in an LV Electrolyzer from sapphire or green sapphire dust (deep '
+    'sapphire veins), or as a macerating byproduct; bauxite and ruby electrolysis need an MV Electrolyzer, so they '
+    'come later. Blast it in the Electric Blast Furnace (1700 K: cupronickel coils do) with two LV Energy Hatches, '
+    'which together give MV power. Aluminium defines MV.')
 adv('mv/hull', 'mv/aluminium', 'task', True, 'gtceu:mv_machine_hull', 'an MV Machine Hull', 'Stepping Up',
     'Craft an MV Machine Hull: an MV Machine Casing (8 aluminium plates) with wrought iron plates, an aluminium plate '
     'and 2 copper cables.')
