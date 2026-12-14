@@ -30,7 +30,7 @@ hash = "de30f0dad9de0a067b7b027bf7f085652beea08c7f46c9908c623482a69482da"
 
 [[files]]
 file = "kubejs/assets/mcincremental/lang/en_us.json"
-hash = "c8b59e9e8c32c67c6d2b6b8781e9c767bd38480a47e7cf812aa751db18052dd9"
+hash = "af063e145128dc03ae8004307b0143976e25503d2024e548d2008b9cc967cced"
 
 [[files]]
 file = "kubejs/client_scripts/hide_free_resources.js"

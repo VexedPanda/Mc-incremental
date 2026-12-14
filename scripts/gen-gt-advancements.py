@@ -142,7 +142,7 @@ adv('lv/input_bus', 'lv/muffler', 'task', False, INPUT_BUSES, 'an Input Bus', 'L
     icon='gtceu:lv_input_bus')
 adv('lv/electric_blast_furnace', 'lv/input_bus', 'goal', True, 'gtceu:electric_blast_furnace',
     'an Electric Blast Furnace', 'Hotter Than Bronze',
-    'Craft an Electric Blast Furnace (3 furnaces, a Heat Proof Casing, LV circuits, tin cables) and build it from '
+    'Craft an Electric Blast Furnace (3 vanilla blast furnaces, a Heat Proof Casing, LV circuits, tin cables) and build it from '
     'Heat Proof Casings and two rings of matching coils, with a Muffler Hatch on top, 1-2 Energy Hatches, buses and '
     '1 Maintenance Hatch. Every blast recipe needs MV power, so give it two LV Energy Hatches. ' + EMI)
 
@@ -231,7 +231,8 @@ adv('hv/large_chemical_reactor', 'hv/inert_casing', 'goal', True, 'gtceu:large_c
     'a Large Chemical Reactor', 'Better Living Through Chemistry',
     'Craft a Large Chemical Reactor (HV hull and motor, stainless rotor, PTFE pipes, HV circuits) and build it from '
     'Chemically Inert Casings around one PTFE Pipe Casing, with exactly one heating coil, 1-2 Energy Hatches and any '
-    'buses and hatches. ' + MAINT + ' ' + EMI, tail='This branch ends here.')
+    'buses and hatches. ' + MAINT + ' ' + EMI,
+    tail='Later chemistry needs it: radon, iridium, naquadah and PBI steps are Large Chemical Reactor only.')
 adv('hv/clean_casing', 'hv/hull', 'task', False, 'gtceu:clean_machine_casing', 'a Clean Stainless Steel Casing',
     'Squeaky Clean', 'Craft Clean Stainless Steel Casings from 6 stainless steel plates and a stainless steel frame.')
 adv('hv/cracker', 'hv/clean_casing', 'goal', True, 'gtceu:cracker', 'a Cracker', 'Crack It Open',
@@ -247,7 +248,7 @@ adv('hv/filter_casing', 'hv/plascrete', 'task', False, 'gtceu:filter_casing', 'a
 adv('hv/cleanroom', 'hv/filter_casing', 'goal', True, 'gtceu:cleanroom', 'a Cleanroom', 'Dust-Free Zone',
     'Craft a Cleanroom (HV hull and motors, stainless rotors, item filters, HV circuits) and build a room of '
     'Plascrete or Cleanroom Glass walls under a ceiling of Filter Casings, with iron doors and 1-3 Energy Hatches. '
-    + MAINT + ' Every EV and higher circuit, LPIC chip cutting (so the HV Energy Hatch), all phosphorus-wafer work '
+    + MAINT + ' Every EV to ZPM circuit, LPIC chip cutting (so the HV Energy Hatch), all phosphorus-wafer work '
     'and fusion parts must be made inside one. ' + EMI)
 
 # --- EV ---
@@ -282,7 +283,8 @@ adv('ev/distillation_tower', 'ev/circuit', 'goal', True, 'gtceu:distillation_tow
     'Tower of Power',
     'Craft a Distillation Tower (HV hull and pumps, stainless pipes, EV circuits) and stack hollow layers of Clean '
     'Stainless Steel Casings: the bottom layer holds the controller, 1-2 Energy Hatches and exactly one fluid input '
-    'hatch, and each layer above takes one fluid output hatch. ' + MAINT + ' ' + EMI, tail='This branch ends here.')
+    'hatch, and each layer above takes one fluid output hatch. ' + MAINT + ' ' + EMI,
+    tail='Keep it: osmium, ethylene from cracking and helium from liquid air all go through it.')
 adv('ev/nichrome_coil', 'ev/hull', 'task', False, 'gtceu:nichrome_coil_block', 'a Nichrome Coil Block',
     'Red Hot',
     'Mix 4 nickel and 1 chromium into nichrome, blast it at 2700 K with EV power (two HV Energy Hatches, whose LPIC '
@@ -308,10 +310,9 @@ adv('iv/hull', 'iv/tungsten_steel', 'task', True, 'gtceu:iv_machine_hull', 'an I
 adv('iv/assembly_line_casing', 'iv/hull', 'task', False, 'gtceu:assembly_line_casing',
     'an Assembly Line Casing', 'Control Freak',
     'Craft Assembly Line Casings from an HPIC chip, 4 EV circuits, an IV sensor, emitter and motor and a '
-    'tungstensteel frame. HPIC: a phosphorus boule (HV, 2484 K, nitrogen) cut into wafers and engraved with a brown '
-    'lens, then treated with indium gallium phosphide and molten vanadium gallium in an IV chemical reactor, all in '
-    'the Cleanroom; indium needs Nether sphalerite and galena. IV sensors and emitters each need a quantum star '
-    '(a nether star bathed in radon).')
+    'tungstensteel frame. HPIC: phosphorus wafers (HV boule, 2484 K, nitrogen) engraved with a brown lens, then '
+    'indium gallium phosphide and molten vanadium gallium (IV chemical reactor), all in the Cleanroom; indium needs '
+    'Nether sphalerite. IV sensors and emitters each need a quantum star (nether star and radon).')
 adv('iv/assembly_line_unit', 'iv/assembly_line_casing', 'task', False, 'gtceu:assembly_line_unit',
     'an Assembly Line Unit', 'Moving Parts',
     'Craft Assembly Line Units from steel plates, 2 ruridit gears, 2 IV robot arms and a tungstensteel frame. '
@@ -322,8 +323,8 @@ adv('iv/assembly_line', 'iv/assembly_line_unit', 'goal', True, 'gtceu:assembly_l
     'Craft an Assembly Line (IV hull, 2 IV robot arms, 4 Assembly Line Casings, IV circuits) and build its slices '
     'from Assembly Line Casings and Units, gratings, Laminated Glass and Solid Steel Casings: ULV Input Buses only, up '
     'to 4 fluid input hatches, 1-2 Energy Hatches, a data access hatch and one output bus at the far end; no '
-    'Maintenance Hatch. Its recipes need research: scan the item onto a data stick in a Scanner. The data access '
-    'hatch and data sticks are made in the Cleanroom. ' + EMI, tail='This branch ends here.')
+    'Maintenance Hatch. Its recipes need research: scan the item onto a data stick (Cleanroom-made) in a Scanner. '
+    + EMI, tail='This branch ends here.')
 adv('iv/rtm_alloy_coil', 'iv/hull', 'task', False, 'gtceu:rtm_alloy_coil_block', 'an RTM Alloy Coil Block',
     'White Hot',
     'Mix 4 ruthenium, 2 tungsten and 1 molybdenum (Nether or End veins) into RTM alloy, blast it at 3000 K with EV '
@@ -346,7 +347,8 @@ adv('luv/rhodium_plated_palladium', 'luv/circuit', 'task', True, 'gtceu:rhodium_
     'a Rhodium-Plated Palladium ingot', 'Precious',
     'Palladium comes from the raw palladium of platinum group sludge (MV chemical reactor, hydrochloric acid), rhodium '
     'from the rhodium sulfate of its inert metal mixture (EV chemical reactor, then MV electrolyzer). Mix 3 palladium '
-    'and 1 rhodium dust (IV mixer), blast at 4500 K with RTM Alloy coils and IV power, and cool the hot ingot in the '
+    'and 1 rhodium dust (IV mixer), blast at 4500 K with RTM Alloy coils and IV power (two EV Energy Hatches: MPIC '
+    'chips from phosphorus wafers, cut in the Cleanroom), and cool the hot ingot in the '
     'Vacuum Freezer. It defines LuV.')
 adv('luv/hull', 'luv/rhodium_plated_palladium', 'task', True, 'gtceu:luv_machine_hull', 'a LuV Machine Hull',
     'Ludicrous',
@@ -362,12 +364,14 @@ adv('luv/superconducting_coil', 'zpm/naquadah_coil', 'task', False, 'gtceu:super
     'a Superconducting Coil Block', 'Superconductor',
     'Assemble a Superconducting Coil from 32 indium tin barium titanium cuprate double wires, 32 niobium-titanium '
     'foils and molten trinium (LuV assembler). The cuprate is mixed with oxygen (LuV mixer), blasted at 6000 K, so '
-    'Naquadah coils, and cooled with liquid helium. Trinium comes from naquadah (see the Naquadah Alloy).')
+    'Naquadah coils, and cooled with liquid helium. Trinium: dissolve naquadah dust in fluoroantimonic acid (LuV '
+    'Large Chemical Reactor), centrifuge the impure enriched naquadah solution (EV) for trinium sulfide and blast '
+    'that with zinc at 7200 K.')
 adv('zpm/polybenzimidazole', 'luv/superconducting_coil', 'task', False, 'gtceu:polybenzimidazole_plate',
     'a Polybenzimidazole sheet', 'Polymer Peak',
-    'React diaminobenzidine with diphenyl isophthalate in an IV chemical reactor, then solidify the molten '
+    'React diaminobenzidine with diphenyl isophthalate (IV), then solidify the molten '
     'polybenzimidazole with a plate mold. Diaminobenzidine: dichlorobenzidine (from nitrochlorobenzene) with ammonia; '
-    'diphenyl isophthalate: phenol, sulfuric acid and phthalic acid. Fusion casings need it.')
+    'diphenyl isophthalate: phenol, sulfuric acid and phthalic acid; both only in the Large Chemical Reactor.')
 adv('luv/fusion_casing', 'zpm/polybenzimidazole', 'task', False, 'gtceu:fusion_casing',
     'a Fusion Machine Casing', 'Containment',
     'Assemble Fusion Machine Casings in a Cleanroom from a LuV Machine Casing, a Superconducting Coil, a neutron '
@@ -375,10 +379,9 @@ adv('luv/fusion_casing', 'zpm/polybenzimidazole', 'task', False, 'gtceu:fusion_c
     'polybenzimidazole.')
 adv('luv/fusion_reactor', 'luv/fusion_casing', 'goal', True, 'gtceu:luv_fusion_reactor',
     'a Fusion Reactor Computer MK I', 'Star Power',
-    'Make a Fusion Reactor Computer MK I in the Assembly Line: it takes 4 ZPM circuits, 64 UHPIC chips (HPIC wafers '
-    'treated with molten naquadah in a LuV chemical reactor, in the Cleanroom) and plutonium-241 (centrifuged '
-    'plutonium-239). Build its ring of Fusion Machine Casings, Fusion Glass and 4 Superconducting Coils, with at '
-    'least 2 fluid input hatches, output hatches and LuV or better Energy Hatches (10M EU of start-up storage each); '
+    'Make a Fusion Reactor Computer MK I in the Assembly Line (4 ZPM circuits, 64 UHPIC chips: HPIC wafers with '
+    'molten naquadah, LuV chemical reactor, Cleanroom). Build its ring of Fusion Machine Casings, Fusion Glass and 4 '
+    'Superconducting Coils, with at least 2 fluid input hatches, output hatches and LuV or better Energy Hatches (10M EU of start-up storage each); '
     'no Maintenance Hatch. ' + EMI, tail='This branch ends here; the MK II comes at ZPM.')
 
 # --- ZPM ---
@@ -389,10 +392,9 @@ adv('zpm/circuit', 'luv/hull', 'task', True, '#gtceu:circuits/zpm', 'a ZPM circu
     'uranium-238 and air (HV Large Chemical Reactor).', icon='gtceu:quantum_processor_mainframe')
 adv('zpm/naquadah_alloy', 'zpm/circuit', 'task', True, 'gtceu:naquadah_alloy_ingot', 'a Naquadah Alloy ingot',
     'Out of This World',
-    'Trinium: dissolve naquadah dust in fluoroantimonic acid (LuV Large Chemical Reactor), centrifuge the impure '
-    'enriched naquadah solution (EV) for trinium sulfide and blast that with zinc at 7200 K. Osmiridium is osmium and '
-    'iridium. Mix 2 naquadah, 1 osmiridium and 1 trinium dust, blast at 7200 K with Naquadah coils and LuV power, '
-    'and cool the hot ingot with liquid helium. It defines ZPM.')
+    'Osmiridium is 1 osmium and 3 iridium (LuV mixer). Mix 2 naquadah, 1 osmiridium and 1 trinium dust, blast at '
+    '7200 K with Naquadah coils and LuV power (two IV Energy Hatches, with HPIC chips, give it) and cool the hot '
+    'ingot with liquid helium. It defines ZPM.')
 adv('zpm/hull', 'zpm/naquadah_alloy', 'task', True, 'gtceu:zpm_machine_hull', 'a ZPM Machine Hull',
     'Point of No Return',
     'Craft a ZPM Machine Hull: a ZPM Machine Casing (8 naquadah alloy plates) with polybenzimidazole sheets and 2 '
