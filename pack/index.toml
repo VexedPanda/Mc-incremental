@@ -30,7 +30,7 @@ hash = "de30f0dad9de0a067b7b027bf7f085652beea08c7f46c9908c623482a69482da"
 
 [[files]]
 file = "kubejs/assets/mcincremental/lang/en_us.json"
-hash = "c754ba1c11d421508d1d408d721fe4b840687c824a4f6b4dd7332d74071b411c"
+hash = "c8b59e9e8c32c67c6d2b6b8781e9c767bd38480a47e7cf812aa751db18052dd9"
 
 [[files]]
 file = "kubejs/client_scripts/hide_free_resources.js"
@@ -38,11 +38,11 @@ hash = "30f63c616328836a8ea0b42e715b60a9ab8f7833732195dad091b5298500ec72"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/ev/circuit.json"
-hash = "14292aa717019d1b45e2d15e9616cf7347f08f57cdd0ecaeea9517202d6dad2b"
+hash = "c272a1c045f314fa55f9b2e25297668e29f1841c795026e450f66b137455894b"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/ev/distillation_tower.json"
-hash = "1578266a034ca60cf3d24fe999fee15553bdc97db1470ee4f27de75e9598d044"
+hash = "5bc06f593e463cafb673b61c455d4fecb6bc024c722655e866545861370f35fb"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/ev/hull.json"
@@ -62,11 +62,11 @@ hash = "a88ccd77983256e10b5140a3958ae7ebac1e43b58e6abf9f89594e5d04356f60"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/ev/titanium.json"
-hash = "03e29b1176171a4fb2209f6590d8c6836e2778eac107b11960d04529c6d6517d"
+hash = "e8a3b2c1069b38361e91018cf227f5f60eefb7a2c9eccf341d3717dbfacb3a9b"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/hv/circuit.json"
-hash = "439ed2c1e53de76151e1e18cc5303d4cc8a96c2fa0a713f8eaec4d2e7c644702"
+hash = "046664b686816276e74cafdaa5bbec2d924c9b78c05c39bc72ec41396690ae61"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/hv/clean_casing.json"
@@ -86,19 +86,19 @@ hash = "e02287534ce47a482d14cc8d4f9c01ba0f9538b714da7b5c078cca38cf3e16c8"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/hv/frostproof_casing.json"
-hash = "881e78885ad4cfdd817cdef0392c98f2b4183f2d3415ac2997816dc2a3dac908"
+hash = "4478e05efafc5e150787ffe261f5e185a1aeb2673d85c6a3b4703b70f3540faf"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/hv/hull.json"
-hash = "af93ca4312aeed22646021d94e181bda7a13be77bc76de5d6e30a95d06df2384"
+hash = "39ed95d7786e8a78cab30469840092bad37c096bb4ec6480b9e7dff2c853a9d6"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/hv/inert_casing.json"
-hash = "b71e26b30b9e93758f573172237da76eeab0d6c0bb7158fa1a2e71120b2fc21c"
+hash = "32ed6eb5b1f15d9f6e9dea4760905ff7ec658496b918824d83feacce9a74d0d0"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/hv/kanthal.json"
-hash = "54999fbc38b940465c97b28ed931f8a8ed995fb292eddf6c24d2ef7e3cdcfa8b"
+hash = "1bba925dcb17e57434ad0137e74643c57fe0a3831505e7e40244062edfaf6ac2"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/hv/kanthal_coil.json"
@@ -118,15 +118,27 @@ hash = "349b67a38f7e3aa62265ba3dc18a3c22ff2ff7117af1db86b6aaa4626a20f2ed"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/hv/polyethylene.json"
-hash = "7b4d00cc38931d6ab14a61d46ddc0c3ceab8bbb6034da565f266d6841c8581b3"
+hash = "c09aafca9090234ad5814cb9abedce2e5b2f1251f930b38dd1f0fb3b9ca31a1f"
+
+[[files]]
+file = "kubejs/data/mcincremental/advancement/gt/hv/silicon_boule.json"
+hash = "91d78a6a0978d571913a6f434e9611779069f1a445122abaedb810c672fa0b3c"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/hv/stainless_steel.json"
 hash = "cedee02941d2b51caa44971772d3ccdef3830ef0d6f74a383f9dc5de8b122e1e"
 
 [[files]]
+file = "kubejs/data/mcincremental/advancement/gt/hv/transistor.json"
+hash = "0c3a70bcbf8bb5002ec9a5bcf1c3a3ddb2924cf7e994e1b0354c84303a8dfae1"
+
+[[files]]
 file = "kubejs/data/mcincremental/advancement/gt/hv/vacuum_freezer.json"
 hash = "6dd86e7736b1c4df308fc74de9c711a7b52f9bd52867cf3e3af732a25a4c331e"
+
+[[files]]
+file = "kubejs/data/mcincremental/advancement/gt/hv/wafer.json"
+hash = "78fdd7b08f953d81f0fc487986111d5e641cdd087f21050336e07e8bd3efd6a0"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/iv/assembly_line.json"
@@ -145,12 +157,16 @@ file = "kubejs/data/mcincremental/advancement/gt/iv/circuit.json"
 hash = "562c9ad46cdd6269bf833029f21d8aec9a39e967d2ea1d1ae7e0fdc7f8273483"
 
 [[files]]
+file = "kubejs/data/mcincremental/advancement/gt/iv/hssg_coil.json"
+hash = "362dbee7d96b400da8eda11338a4f1e2145ea0202bbfc1e323f6eebbbbe315f1"
+
+[[files]]
 file = "kubejs/data/mcincremental/advancement/gt/iv/hull.json"
-hash = "708688d0d099d096397fb05ecf4a35c6d2fbbc9acbb20e9852c679539302165b"
+hash = "f873bbd5f67281a05ee8cc72f6d5fbddc67fe22e222fb4923a00b6f4010148bf"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/iv/ptfe.json"
-hash = "94009a32f6af953c51c3927b92acae227ea5347027c84af989d4dd8f1927e895"
+hash = "b75d7c1589b1e88151e8f76ede3beda41ab2c9256b8fcbdf006dc1c04a00c458"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/iv/rtm_alloy_coil.json"
@@ -166,7 +182,7 @@ hash = "27035ab17a4f13941f8f35f2742bed992ce764d3ab7f57ab9d4f076ece78b33a"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/luv/fusion_casing.json"
-hash = "435f587ddb1a12f61e28798439d08e513c600fbb1b07d4039c7add2d7fec73e7"
+hash = "07600b7d4f6187a345e75ae80cbc5d70a476b3a5ca680d8d616eed96cbee2df3"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/luv/fusion_reactor.json"
@@ -182,7 +198,7 @@ hash = "18f578ecfcce37f766939bbe0572efa3430fdeac21abf78d2dcbb1e56a6ebd10"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/luv/superconducting_coil.json"
-hash = "b4efcb74c149909c2b06ba44e69c368815d079e44f12e2a7ef2f6519b2f8f152"
+hash = "c5517a5dd0baefbd3ca85bbeef3a254df55de3e29c191a8fa0c9bf0237ab5a17"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/lv/circuit.json"
@@ -234,7 +250,11 @@ hash = "320204d000c5f90b7972d1d3af8ce0ecacc49bc81677d9e966ae0544e8ab82de"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/mv/circuit.json"
-hash = "d3acdc7fee72388245112a410da4f5c8772587d2e5466d420278ae604707b164"
+hash = "88dfbef665bd3070c6169df8fd86ddf3e9dc62c3eb348d4f2e1c5507aa08cf6e"
+
+[[files]]
+file = "kubejs/data/mcincremental/advancement/gt/mv/gallium_arsenide.json"
+hash = "6d9d3fad75afcea2ecb90c9ddd6f1637a586d5a35501b0ea1cdf8ec7f8b2dc24"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/mv/hull.json"
@@ -326,11 +346,15 @@ hash = "91b94b2177903e7715b84f48b49f66855c8ab64eb0c4e15d74c14746c4f22669"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/uv/fusion_reactor.json"
-hash = "17276044b718d6ab859157b37cde11bde030baa0d11cb500c34aa3fc4d8175d6"
+hash = "8a13f22dcec2db2e745f94510de4bc8c8efcec18775455dcf72be841726d3faa"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/uv/hull.json"
 hash = "7868a4390727118f32a0b16060b243df5777b46fe5f43573f41ca4a3f1ec57d6"
+
+[[files]]
+file = "kubejs/data/mcincremental/advancement/gt/uv/tritanium_coil.json"
+hash = "c83e1e451111dc10bbdf797e49b52abad13069fa7b9366d786138ff56db3b952"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/zpm/circuit.json"
@@ -346,23 +370,27 @@ hash = "53193a43a9f5791d6214dacf8111272f0db86e59048414981253611345eff445"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/zpm/fusion_reactor.json"
-hash = "838edeb7667021fa57624db42229a4b3369a67a341b959a7167c99bbc43d0132"
+hash = "5a356f1a88dc6f2fa3a7806b95d15a1f8c8ffddb1200963f6523a6543438eb64"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/zpm/hull.json"
-hash = "72f9b61b67c1ad3051ade3fa772b512591c78f59ba34314daf72a48d2af00419"
+hash = "c25105acca72fa7fa80431aa39c87f04ac077b462512ba48ffa479033b22ae78"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/zpm/naquadah_alloy.json"
-hash = "c07ce8709e8cf0a1764f5cbfcffe7e9df032ca2a295819a52e546f9791928bb3"
+hash = "7f0cbc07fbce5cab900ea02a23b4b26cb89e7fff33a8c5d59cecb12d23cf562d"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/zpm/naquadah_coil.json"
-hash = "ba50f546c6a81748ef8ce63e3cbcf3ef34a52fc30296b1a9ca994fb91b56961c"
+hash = "42ad52d000c07748327726603312044e9213c49d9cc50713efcb4ffe72392e53"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/zpm/polybenzimidazole.json"
-hash = "26f1250d41cdf9183087357c1da90edd7887e2281d20edaacb558eadff05ef22"
+hash = "51f93f6f4a6e8596be2096826430b4a13bb2bbbd24cf4a21a93bfc396d9ca479"
+
+[[files]]
+file = "kubejs/data/mcincremental/advancement/gt/zpm/trinium_coil.json"
+hash = "23a75db764b5a730ec66646677cc85acea17945495f5fee5fe56edc14d70d1fb"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/villager_spawn_egg.json"
@@ -394,7 +422,7 @@ hash = "61f1333b39b3988241513cad064788da8e4cd5c296263fa0c735a705a858a66f"
 
 [[files]]
 file = "kubejs/server_scripts/smoke_test.js"
-hash = "807381c8e918641f03267ead509778ab6781b33343489175350a88087ba5d4f3"
+hash = "d561dceb2740ff1109968725baacd859444b8a031e76fada8ad1ec989e485a89"
 
 [[files]]
 file = "kubejs/server_scripts/villager_spawn_egg.js"

@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/lv/electric_blast_furnace",
+  "parent": "mcincremental:gt/mv/gallium_arsenide",
   "display": {
     "icon": {
       "id": "gtceu:good_electronic_circuit",

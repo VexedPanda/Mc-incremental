@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/hv/hull",
+  "parent": "mcincremental:gt/hv/cleanroom",
   "display": {
     "icon": {
       "id": "gtceu:micro_processor_computer",

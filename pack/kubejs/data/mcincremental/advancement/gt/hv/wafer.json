@@ -1,0 +1,36 @@
+{
+  "parent": "mcincremental:gt/hv/silicon_boule",
+  "display": {
+    "icon": {
+      "id": "gtceu:ram_chip",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.hv.wafer.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.hv.wafer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "gtceu:ilc_chip",
+              "gtceu:ram_chip",
+              "gtceu:ulpic_chip",
+              "gtceu:cpu_chip"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

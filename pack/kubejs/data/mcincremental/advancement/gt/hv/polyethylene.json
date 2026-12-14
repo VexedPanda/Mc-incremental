@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/hv/stainless_steel",
+  "parent": "mcincremental:gt/mv/hull",
   "display": {
     "icon": {
       "id": "gtceu:polyethylene_plate",

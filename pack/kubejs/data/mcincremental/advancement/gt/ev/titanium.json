@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/ev/circuit",
+  "parent": "mcincremental:gt/hv/vacuum_freezer",
   "display": {
     "icon": {
       "id": "gtceu:titanium_ingot",

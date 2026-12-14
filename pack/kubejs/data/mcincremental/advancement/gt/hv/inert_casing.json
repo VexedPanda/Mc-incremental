@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/hv/hull",
+  "parent": "mcincremental:gt/iv/ptfe",
   "display": {
     "icon": {
       "id": "gtceu:inert_machine_casing",

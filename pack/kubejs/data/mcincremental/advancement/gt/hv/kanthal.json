@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/hv/vacuum_freezer",
+  "parent": "mcincremental:gt/hv/wafer",
   "display": {
     "icon": {
       "id": "gtceu:kanthal_ingot",

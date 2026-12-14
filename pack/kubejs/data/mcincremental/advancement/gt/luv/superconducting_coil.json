@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/luv/hull",
+  "parent": "mcincremental:gt/zpm/naquadah_coil",
   "display": {
     "icon": {
       "id": "gtceu:superconducting_coil",

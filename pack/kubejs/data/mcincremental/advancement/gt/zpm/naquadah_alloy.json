@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/zpm/naquadah_coil",
+  "parent": "mcincremental:gt/zpm/circuit",
   "display": {
     "icon": {
       "id": "gtceu:naquadah_alloy_ingot",
