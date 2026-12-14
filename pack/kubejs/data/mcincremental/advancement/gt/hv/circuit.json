@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/mv/hull",
+  "parent": "mcincremental:gt/hv/transistor",
   "display": {
     "icon": {
       "id": "gtceu:advanced_integrated_circuit",

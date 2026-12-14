@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/hv/polyethylene",
+  "parent": "mcincremental:gt/hv/stainless_steel",
   "display": {
     "icon": {
       "id": "gtceu:hv_machine_hull",

@@ -818,14 +818,14 @@ const SMOKE_TEST_ASSERTIONS = [
         ulv: ['red_alloy', 'glass_tube', 'circuit', 'hull'],
         lv: ['circuit', 'hull', 'invar', 'heatproof_casing', 'cupronickel', 'cupronickel_coil', 'maintenance_hatch', 'energy_hatch',
           'muffler', 'input_bus', 'electric_blast_furnace'],
-        mv: ['circuit', 'aluminium', 'hull', 'pyrolyse_oven'],
-        hv: ['circuit', 'stainless_steel', 'polyethylene', 'hull', 'frostproof_casing', 'vacuum_freezer', 'kanthal', 'kanthal_coil',
-          'multi_smelter', 'inert_casing', 'large_chemical_reactor', 'clean_casing', 'cracker', 'plascrete', 'filter_casing', 'cleanroom'],
+        mv: ['gallium_arsenide', 'circuit', 'aluminium', 'hull', 'pyrolyse_oven'],
+        hv: ['polyethylene', 'silicon_boule', 'wafer', 'kanthal', 'kanthal_coil', 'transistor', 'circuit', 'stainless_steel',
+          'hull', 'frostproof_casing', 'vacuum_freezer', 'multi_smelter', 'inert_casing', 'large_chemical_reactor', 'clean_casing', 'cracker', 'plascrete', 'filter_casing', 'cleanroom'],
         ev: ['circuit', 'titanium', 'hull', 'solid_casing', 'implosion_compressor', 'distillation_tower', 'nichrome_coil'],
-        iv: ['circuit', 'tungsten_steel', 'ptfe', 'hull', 'assembly_line_casing', 'assembly_line_unit', 'assembly_line', 'rtm_alloy_coil'],
+        iv: ['circuit', 'tungsten_steel', 'ptfe', 'hull', 'assembly_line_casing', 'assembly_line_unit', 'assembly_line', 'rtm_alloy_coil', 'hssg_coil'],
         luv: ['circuit', 'rhodium_plated_palladium', 'hull', 'superconducting_coil', 'fusion_casing', 'fusion_reactor'],
-        zpm: ['circuit', 'naquadah_coil', 'naquadah_alloy', 'polybenzimidazole', 'hull', 'fusion_coil', 'fusion_casing_mk2', 'fusion_reactor'],
-        uv: ['circuit', 'darmstadtium', 'hull', 'fusion_casing_mk3', 'fusion_reactor']
+        zpm: ['circuit', 'naquadah_coil', 'naquadah_alloy', 'polybenzimidazole', 'hull', 'fusion_coil', 'fusion_casing_mk2', 'trinium_coil', 'fusion_reactor'],
+        uv: ['circuit', 'darmstadtium', 'hull', 'fusion_casing_mk3', 'tritanium_coil', 'fusion_reactor']
       }
       const expected = ['gt/root']
       Object.keys(tiers).forEach(tier => tiers[tier].forEach(step => expected.push('gt/' + tier + '/' + step)))

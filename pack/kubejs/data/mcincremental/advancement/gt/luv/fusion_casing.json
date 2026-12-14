@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/luv/superconducting_coil",
+  "parent": "mcincremental:gt/zpm/polybenzimidazole",
   "display": {
     "icon": {
       "id": "gtceu:fusion_casing",

@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/hv/polyethylene",
+  "display": {
+    "icon": {
+      "id": "gtceu:silicon_boule",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.hv.silicon_boule.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.hv.silicon_boule.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:silicon_boule"
+          }
+        ]
+      }
+    }
+  }
+}
