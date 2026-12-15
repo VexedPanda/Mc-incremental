@@ -25,6 +25,10 @@ ADV_DIR = os.path.join(ROOT, 'pack/kubejs/data/mcincremental/advancement/gt')
 LANG = os.path.join(ROOT, 'pack/kubejs/assets/mcincremental/lang/en_us.json')
 DUMP = os.path.join(ROOT, 'docs/research/emc-pricing/dump.txt.xz')
 KEY = 'advancements.mcincremental.gt.'
+# Longest description, Next: line included. The Prestige mod wraps long advancement descriptions up to 300 px wide
+# (AdvancementWidgetMixin; vanilla wraps them to the title's width), about 50 characters a line, so 600 characters is
+# about 12 lines: a box that still fits on a small screen. Past that, cut the text rather than raising this.
+MAX_DESCRIPTION = 600
 
 TIERS = ['ulv', 'lv', 'mv', 'hv', 'ev', 'iv', 'luv', 'zpm', 'uv', 'uhv']
 ENERGY_HATCHES = ['gtceu:%s_energy_input_hatch%s' % (t, s) for t in TIERS[1:]
@@ -502,6 +506,10 @@ def description(e, children):
 def main():
     check(T)
     kids = {e['id']: [c for c in T if c['parent'] == e['id']] for e in T}
+    long = ['%s: description is %d characters, over %d' % (e['id'], len(d), MAX_DESCRIPTION)
+            for e in T for d in [description(e, kids[e['id']])] if len(d) > MAX_DESCRIPTION]
+    if long:
+        sys.exit('\n'.join(long))
     lang_gt = {}
     wanted = set()
     for e in T:
