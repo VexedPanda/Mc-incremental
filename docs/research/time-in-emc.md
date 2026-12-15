@@ -122,7 +122,7 @@ Run's EMC is raw blocks. Each cell is Prestiges, with the kit cost in millions o
 | flat 4 | full / half / none | 5.4 / 4.9 / 4.4 | 5.7 / 4.1 / 2.5 | 9.3 / 5.2 / 1.2 | 9.9 / 5.8 / 2.5 |
 | Prestige-derived | full / half / none | 5.4 / 4.9 / 4.5 | 6.4 / 5.2 / 3.9 | 11.4 / 8.2 / 5.1 | 14.6 / 11.2 / 10.4 |
 
-LV to EV don't move (6.3–6.4, 8.2, 6.8, 4.5): those tiers' kits are cheap and their Prestiges come from discovery
+LV to EV don't move (6.3–6.4, 8.2, 6.8, 4.5): those tiers' kits are cheap and their Prestiges come from learning
 Runs.
 
 **The Prestige-derived schedule.** It follows LV 1 ×4 up to EV, then sets IV 2,048, LuV 4,096, ZPM 8,192 and

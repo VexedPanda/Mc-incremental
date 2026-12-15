@@ -2,9 +2,9 @@
 
 Usage: python3 prestiges_per_tier.py [DUMP] [--model GEN_OUT.json] [--games N] > prestiges_per_tier.txt
 
-The balancing metric: about 5-10 Prestiges per tier, counting the Runs spent discovering the tier's materials.
+The balancing metric: about 5-10 Prestiges per tier, counting the Runs spent learning the tier's materials.
 
-    Prestiges(tier) = discovery Runs(tier) + kit cost(tier) / net EMC per Run(tier)
+    Prestiges(tier) = learning Runs(tier) + kit cost(tier) / net EMC per Run(tier)
 
 - **Kit cost** is what the tier's kit is worth in game (EMCDUMP values from DUMP, by default the committed
   dump.txt.xz; or a generate.py GEN_OUT model with --model): KIT_MACHINES at the tier plus the tier's key multiblock
@@ -13,10 +13,10 @@ The balancing metric: about 5-10 Prestiges per tier, counting the Runs spent dis
 - **Net EMC per Run** is what one Run area yields when mined and banked, in the best Run dimension the world can
   reach while working towards the tier (DIMENSION_FROM): ORE_FRACTION of its ore blocks (players mine the area's ore
   veins out, not the whole area) and ROCK_FRACTION of its other blocks, at their EMC (ore_counts.json).
-- **Discovery Runs** come from a Monte Carlo game (GAMES games): each Run the players see 3 Candidate areas
+- **Learning Runs** come from a Monte Carlo game (GAMES games): each Run the players see 3 Candidate areas
   (ADR-0008) in a dimension they can reach, each with its veins drawn by GT's vein weights (VEINS, from
-  docs/research/dimensions.md), pick the one that holds the most still-undiscovered sources the current tier needs
-  (DISCOVERY), and discover everything their area holds (ADR-0009). A tier's discovery Runs are the Runs spent before
+  docs/research/dimensions.md), pick the one that holds the most still-unlearned sources the current tier needs
+  (LEARNING), and learn everything their area holds (ADR-0009). A tier's learning Runs are the Runs spent before
   all its sources are found; sources found by chance in earlier Runs cost nothing. Fusion products need no Run.
 
 Every assumption is a named constant below; final balance comes from playtesting.
@@ -78,10 +78,10 @@ VEINS = {
                      'sheldonite': 10},
         'rock': {'end_stone': 100}},
 }
-# What each tier must discover first, and the veins (or structures) that hold each source (docs/research/dimensions.md:
+# What each tier must learn first, and the veins (or structures) that hold each source (docs/research/dimensions.md:
 # "Material -> first tier it appears in a machine bill", "Overworld materials that come from one vein only", and the
 # gating materials).
-DISCOVERY = {
+LEARNING = {
     'lv': {'antimony': {'copper_tin', 'tetrahedrite'}},
     'mv': {'gallium': {'mica', 'end_bauxite'}, 'vanadium': {'magnetite', 'end_magnetite'}, 'boron': {'salts'},
            'emerald': {'emerald_mountains', 'beryllium'}},
@@ -140,14 +140,14 @@ def draw_area(rng, dim):
     return found
 
 
-def discovery_runs(games, seed=59):
+def learning_runs(games, seed=59):
     rng = random.Random(seed)
     total = {t: 0 for t in TIERS}
     for _ in range(games):
         seen = set()
         for t in TIERS:
             dims = [d for d, first in DIMENSION_FROM.items() if TIERS.index(first) <= TIERS.index(t)]
-            need = lambda: [srcs for srcs in DISCOVERY[t].values() if not srcs & seen]
+            need = lambda: [srcs for srcs in LEARNING[t].values() if not srcs & seen]
             while need():
                 cands = [draw_area(rng, d) for d in dims for _ in range(CANDIDATES)]
                 best = max(cands, key=lambda a: sum(1 for srcs in need() if srcs & a))
@@ -161,14 +161,14 @@ def main(argv):
     games = int(argv[argv.index('--games') + 1]) if '--games' in argv else GAMES
     counts = json.load(open(os.path.join(HERE, 'ore_counts.json')))
     rv = run_value(values, counts)
-    disc = discovery_runs(games)
+    disc = learning_runs(games)
     print('# Prestiges per tier (#59), from %s' % source)
     print()
     print('EMC per Run area when fully mined and banked (ores | other blocks | total):')
     for d, (o, b) in rv.items():
         print('  %-10s %12s | %12s | %12s' % (d, '{:,.0f}'.format(o), '{:,.0f}'.format(b), '{:,.0f}'.format(o + b)))
     print()
-    print('| Tier | Kit cost | Net EMC/Run (dimension) | Kit Runs | Discovery Runs | Prestiges |')
+    print('| Tier | Kit cost | Net EMC/Run (dimension) | Kit Runs | Learning Runs | Prestiges |')
     print('|---|---:|---|---:|---:|---:|')
     rows, prev, problems = [], 0, []
     for t in TIERS:
