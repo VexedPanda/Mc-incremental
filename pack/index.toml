@@ -438,6 +438,11 @@ hash = "03084ff4f74cedc1b8ac6c85a98842f75956fb4fa811d285d8ca7caa8d54da5d"
 metafile = true
 
 [[files]]
+file = "mods/boxlib.pw.toml"
+hash = "a3b90a8f997f9f1ad5785be60e036626345436944c09a2ba797c3fddd36117af"
+metafile = true
+
+[[files]]
 file = "mods/bridging-mod.pw.toml"
 hash = "c50696cd98b02ba03425574c7850443f5cba8e097af4b6ae1c8b42bd5316a8eb"
 metafile = true
@@ -445,6 +450,11 @@ metafile = true
 [[files]]
 file = "mods/clumps.pw.toml"
 hash = "2acaff560bbda5741538528a2967355ec86a8f7564adba0b2316989c66892374"
+metafile = true
+
+[[files]]
+file = "mods/coordinates-display.pw.toml"
+hash = "c38a24ecb0e48e5a10ce9afe4fec52f2a9be0219291160bfc1696cd5f35fcb19"
 metafile = true
 
 [[files]]
