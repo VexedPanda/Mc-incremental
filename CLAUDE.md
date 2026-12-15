@@ -18,6 +18,10 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root, created lazi
 
 Use workflows and subagents for substantive work, to keep the main conversation's token usage low: delegate exploration, implementation, testing and reviews, and keep the main thread to orchestration and reporting.
 
+## Adding features
+
+Prefer an existing mod over custom code (KubeJS scripts, the Prestige mod) for a feature a mod already provides. Before adding either, research the candidate mods (NeoForge 1.21.1 support, maintenance, dependencies, client/server side, licence), recommend one, and ask the user before installing it.
+
 ## Pull requests
 
 This is a vibe-coded project: merge PRs yourself as soon as they're pushed, without waiting for review. Open them ready for review (not draft) and squash-merge them into `main`.
