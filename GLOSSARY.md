@@ -60,9 +60,9 @@ _Avoid_: Cleanup, refund, salvage
 The set of resources learned in this world, shared by every player, that can be recreated from EMC; it survives Prestige.
 _Avoid_: Unlocks, research, memory
 
-**Discovery**:
-A resource entering the world's Knowledge, which happens automatically as soon as anything in the world produces it or a player holds it.
-_Avoid_: Learning (ProjectE's manual step), research, unlocking
+**Learning**:
+A resource entering the world's Knowledge, which happens automatically as soon as anything in the world produces it or a player holds it, as well as through a transmutation table. A resource in Knowledge is **learned**; one not yet in it is **unlearned**.
+_Avoid_: Discovery, discovered, research, unlocking
 
 **EMC barrel**:
 A placed block linked to the world's EMC balance that hands out one configured learned resource (item or fluid), paid for from the balance; it only outputs.
