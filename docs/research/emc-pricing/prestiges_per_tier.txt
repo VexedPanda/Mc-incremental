@@ -5,7 +5,7 @@ EMC per Run area when fully mined and banked (ores | other blocks | total):
   the_end      16,851,184 |      707,640 |   17,558,824
   the_nether   30,806,358 |    6,750,652 |   37,557,010
 
-| Tier | Kit cost | Net EMC/Run (dimension) | Kit Runs | Discovery Runs | Prestiges |
+| Tier | Kit cost | Net EMC/Run (dimension) | Kit Runs | Learning Runs | Prestiges |
 |---|---:|---|---:|---:|---:|
 | LV | 286,730 | 63,492,621 (overworld) | 0.0 | 6.3 | **6.3** |
 | MV | 378,089 | 63,492,621 (overworld) | 0.0 | 8.2 | **8.2** |

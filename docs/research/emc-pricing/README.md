@@ -124,7 +124,7 @@ down. Crafting them back gains under 9 EMC per dust, accepted as rounding. `gene
 tiny dust the game values through its dust, nor keeps a sub-unit pin only because the last dump showed it at that pin.
 
 The balancing metric (owner decision, #59) is **Prestiges per tier: about 5-10 per tier**, counting the Runs spent
-discovering the tier's materials. `prestiges_per_tier.py` reports it from a dump; its output is committed as
+learning the tier's materials. `prestiges_per_tier.py` reports it from a dump; its output is committed as
 `prestiges_per_tier.txt`, and the audit's as `audit.txt`.
 
 ## Files
@@ -137,7 +137,7 @@ discovering the tier's materials. `prestiges_per_tier.py` reports it from a dump
 | `rarity.py` → `rarity.json` | Rarity prices: material units per Run in the dimension that yields the most, and their EMC value. `EXPONENT` and `MAX_VALUE` are the dials. |
 | `extract_ores.py` → `ore_counts.json` | Mean blocks per Run area per dimension (ores and every other block), from the research dumps (`../emc-economy.md`, `../dimensions.md`). End areas with too little land are left out. |
 | `extract_yields.py` → `ore_yields.json` | What crushing and processing each ore yields (ore washer and chemical bath routes), and what crushing each rock yields, from a recipe dump. |
-| `prestiges_per_tier.py` → `prestiges_per_tier.txt` | Prestiges per tier: kit cost, net EMC per Run by dimension, discovery Runs (a Monte Carlo over Candidate areas). |
+| `prestiges_per_tier.py` → `prestiges_per_tier.txt` | Prestiges per tier: kit cost, net EMC per Run by dimension, learning Runs (a Monte Carlo over Candidate areas). |
 | `audit.py` → `audit.txt` | GT recipes whose outputs are worth more than 1.1x their inputs at machine speed, including those ProjectE's scan can't see; the loops' total gain per run, and the accepted loops (`hand_values.json` `accepted_exploits` recipes) apart. |
 | `dump.js` | KubeJS dump (items, fluids, tags, recipes with their duration and voltage tier) for a smoke-test server. |
 | `dump.txt.xz` | The dump the committed values were generated from (Pack with the values it generated running). |

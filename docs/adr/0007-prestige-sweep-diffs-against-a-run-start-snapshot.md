@@ -11,7 +11,7 @@ When a Run starts, the Prestige controller waits until the Run area's chunks are
 
 - Blocks whose Block is unchanged but whose properties changed (fence connections, crop age, leaf distance, redstone power) count as unchanged.
 - Only changed positions with EMC value, a block entity, or a fluid source are swept, which filters out natural noise (mined-out holes, leaf decay, flowing water).
-- Changes the world makes by itself are judged by the snapshot→live pair and are neither swept nor discovered: grass and mycelium spreading onto dirt, snow and mushrooms appearing in air, water freezing, lava meeting water (obsidian, cobblestone, stone, basalt). The same block placed where it couldn't have grown is still swept.
+- Changes the world makes by itself are judged by the snapshot→live pair and are neither swept nor learned: grass and mycelium spreading onto dirt, snow and mushrooms appearing in air, water freezing, lava meeting water (obsidian, cobblestone, stone, basalt). The same block placed where it couldn't have grown is still swept.
 - The sweep only takes back what the world's Knowledge holds (items, fluids, an entity's or block's item form). Anything unknown was never a player's (whatever they held is already known), so it is left in place, uncredited: natural changes the table misses, falling sand, loot left in an opened chest.
 - The sweep never destroys an item uncredited. Container items (shulker boxes, bundles) are unpacked and each content is credited on its own. Worthless or unknown items stay where they were, inside their container item, and the block or entity holding them is kept.
 - Unopened loot containers are skipped so the sweep can't roll loot into free EMC.
