@@ -918,8 +918,57 @@ const SMOKE_TEST_ASSERTIONS = [
         })
       }
     }
-  }
+  },
   // --- end mob spawning ---
+
+  // --- GregTech medical condition notices (server_scripts/medical_condition_notices.js) ---
+  {
+    name: 'every condition with a cure names a GT medical condition and a registered pill',
+    check: server => {
+      const conditions = Java.loadClass('com.gregtechceu.gtceu.api.registry.GTRegistries').MEDICAL_CONDITIONS
+      Object.keys(MEDICAL_CONDITION_CURES).forEach(id => {
+        if (conditions.get(smokeRL.parse(id)) == null) throw 'no GT medical condition ' + id
+        const pill = MEDICAL_CONDITION_CURES[id]
+        if (!smokeRegistries.ITEM.containsKey(smokeRL.parse(pill))) throw id + "'s cure " + pill + ' is not registered'
+      })
+      return true
+    }
+  },
+  {
+    name: 'a player who catches Cancer is told it and its cure, and told again when it is gone',
+    check: server => {
+      const medPlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayerFactory').getMinecraft(server.overworld())
+      const medCancer = Java.loadClass('com.gregtechceu.gtceu.api.registry.GTRegistries').MEDICAL_CONDITIONS
+        .get(smokeRL.parse('gtceu:carcinogen'))
+      const medTracker = medicalGTCapabilities.getMedicalConditionTracker(medPlayer)
+      let medFresh, medCaught, medCaughtText, medCured, medGoneText
+      try {
+        medFresh = medicalConditionChanges(medPlayer, {})
+        if (medFresh.caught.length != 0) throw 'a fresh player already has ' + Object.keys(medFresh.now)
+        medTracker.progressCondition(medCancer, 1)
+        medCaught = medicalConditionChanges(medPlayer, medFresh.now)
+        if (medCaught.caught.length != 1 || String(medCaught.caught[0].id) != 'gtceu:carcinogen') {
+          throw 'caught ' + medCaught.caught.map(c => String(c.id)) + ', expected gtceu:carcinogen'
+        }
+        medCaughtText = medicalCaughtMessage(medCaught.caught[0]).getString()
+        if (medCaughtText.indexOf('Cancer') < 0 || medCaughtText.indexOf('RadAway') < 0) throw 'the caught message is: ' + medCaughtText
+        // GT flags a cured condition and drops it on its next tick, as after a pill.
+        medTracker.removeMedicalCondition(medCancer)
+        medTracker.tick()
+        medCured = medicalConditionChanges(medPlayer, medCaught.now)
+        if (medCured.gone.length != 1 || medCured.caught.length != 0) {
+          throw 'after the cure: ' + medCured.gone.length + ' gone, ' + medCured.caught.length + ' caught'
+        }
+        medGoneText = medicalGoneMessage(medCured.gone[0]).getString()
+        if (medGoneText.indexOf('Cancer') < 0) throw 'the gone message is: ' + medGoneText
+        return true
+      } finally {
+        medTracker.removeMedicalCondition(medCancer)
+        medTracker.tick()
+      }
+    }
+  }
+  // --- end GregTech medical condition notices ---
 ]
 
 if (JsonIO.read('smoke-test.json') != null) {
