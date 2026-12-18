@@ -30,7 +30,7 @@ hash = "de30f0dad9de0a067b7b027bf7f085652beea08c7f46c9908c623482a69482da"
 
 [[files]]
 file = "kubejs/assets/mcincremental/lang/en_us.json"
-hash = "e2a6dca4de51528bb15ec545119d206bed5e36bdae0dbe0e86c852b0cba52a35"
+hash = "fdfc3262a9aff0d003cf5e45ffdf0d769deb0462113e6085c9a064f622adf3e5"
 
 [[files]]
 file = "kubejs/client_scripts/hide_free_resources.js"
@@ -325,6 +325,10 @@ file = "kubejs/data/mcincremental/advancement/gt/steam/primitive_blast_furnace.j
 hash = "697223827c9e543fbaf23ad024073d15618a41acbc96a42b2a1c41612b6dcc70"
 
 [[files]]
+file = "kubejs/data/mcincremental/advancement/gt/steam/protective_gear.json"
+hash = "9124370276afbd9e9c7e8bb250bdb226b0e5018ab26b31b806ff00874a1317af"
+
+[[files]]
 file = "kubejs/data/mcincremental/advancement/gt/steam/steel.json"
 hash = "9d59332f9552a81cb415ae256ab9a89e711efc263ca47edf775e148ec7f1541c"
 
@@ -346,7 +350,7 @@ hash = "a030e660f7bab84ec87b94863c31962275a5efb48ad062f97afd456924e7fdbf"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/ulv/red_alloy.json"
-hash = "3409a661dec699c8bb496a9b4af378ae629474d0e9c1ccf979505081a29e10ba"
+hash = "b4e8a7d8655ac6d78e724435c6ab7452c760d3bce29bb9b4b48943af59a98f28"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/uv/circuit.json"
@@ -442,7 +446,7 @@ hash = "61f1333b39b3988241513cad064788da8e4cd5c296263fa0c735a705a858a66f"
 
 [[files]]
 file = "kubejs/server_scripts/smoke_test.js"
-hash = "5a6aa202564e6ed9a6fdb186eaa0b4d5c72c0c4b14ea2bd7851c66704cc3fe7a"
+hash = "c60eaddf9e9cf3e80bfd24179c532d8238a5d706eb59235264a7f1f29f560264"
 
 [[files]]
 file = "kubejs/server_scripts/villager_spawn_egg.js"
