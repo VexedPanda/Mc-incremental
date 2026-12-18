@@ -58,6 +58,13 @@
     "minecraft:wither_skeleton_skull": 8192,
     "minecraft:nether_star": 24772
    }
+  },
+  {
+   "why": "Building Gadgets 2 templates and redprints: the Template Manager makes them from paper, a conversion ProjectE can't see, so they're worth the paper (ProjectE's 32).",
+   "items": {
+    "buildinggadgets2:template": 32,
+    "buildinggadgets2:redprint": 32
+   }
   }
  ],
  "fluids_comment": "Water is the one free fluid (ADR-0005). Lava is ProjectE's default lava bucket (832) minus the empty bucket (768). Steam is nominal (boilers make it from water and fuel, which no recipe maps). Milk is ProjectE's milk bucket (784) minus the empty bucket. Every other fluid is generated; GT's fuels (oil, diesel, gasoline, creosote, ethanol, seed oil, ...) derive from their recipes (#72, retiring #41's hand-set fuels), and natural gas and light oil, which only the removed Fluid Drilling Rig taps, have no value. Raw oil generates in the overworld (GT's raw oil sprouts, about 87 blocks per Run area, ore_counts.json) and no recipe makes it, so it is pinned at its rarity price (#63): 256 x iron's 1,886.6 units per Run / 87.07, about 5,547, at the nearest power of two, 4,096 per 1000 mB (a lower bound: the count includes flowing blocks).",
