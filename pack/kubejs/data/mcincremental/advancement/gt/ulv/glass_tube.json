@@ -1,5 +1,5 @@
 {
-  "parent": "mcincremental:gt/ulv/red_alloy",
+  "parent": "mcincremental:gt/ulv/terminal",
   "display": {
     "icon": {
       "id": "gtceu:glass_tube",

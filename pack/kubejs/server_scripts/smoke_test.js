@@ -815,7 +815,7 @@ const SMOKE_TEST_ASSERTIONS = [
       const tiers = {
         steam: ['bronze', 'boiler', 'machine', 'coke_oven_brick', 'coke_oven_bricks', 'coke_oven', 'coke', 'wrought_iron',
           'firebrick', 'firebricks', 'primitive_blast_furnace', 'steel', 'protective_gear'],
-        ulv: ['red_alloy', 'glass_tube', 'circuit', 'hull'],
+        ulv: ['red_alloy', 'terminal', 'glass_tube', 'circuit', 'hull'],
         lv: ['circuit', 'hull', 'invar', 'heatproof_casing', 'cupronickel', 'cupronickel_coil', 'maintenance_hatch', 'energy_hatch',
           'muffler', 'input_bus', 'electric_blast_furnace'],
         mv: ['gallium_arsenide', 'circuit', 'aluminium', 'hull', 'polyvinyl_chloride', 'pyrolyse_oven', 'activated_carbon', 'mask_filter',
