@@ -8,7 +8,7 @@
 // and on the action bar, with the pill that cures it; it also says when one is gone. The known conditions live only
 // in memory: after a login or a /reload the player is told again about the conditions they have, as a reminder.
 
-// GregTech's antidotes (GTItems: AntidoteBehavior) and the conditions each cures. The rest have no cure but time.
+// GregTech's antidotes (GTItems: AntidoteBehavior) and the conditions each cures. The rest have no pill.
 const MEDICAL_CONDITION_CURES = {
   'gtceu:carcinogen': 'gtceu:rad_away_pill',
   'gtceu:chemical_burns': 'gtceu:paracetamol_pill',
@@ -57,6 +57,11 @@ function medicalCaughtMessage(medCondition) {
   } else {
     medMessage.append(medicalComponent.literal('No pill cures it.'))
   }
+  // What it does while the player isn't exposed (permanent conditions, which GT doesn't expose, never heal).
+  const medIdle = String(medCondition.idleProgressionType)
+  if (medIdle == 'HEAL') medMessage.append(medicalComponent.literal(' It wears off once you stop handling what caused it.'))
+  else if (medIdle == 'UNTREATED_PROGRESSION') medMessage.append(medicalComponent.literal(' It gets worse until treated.'))
+  else medMessage.append(medicalComponent.literal(" It doesn't wear off."))
   return medMessage.append(medicalComponent.literal(' Protective gear (face mask, rubber gloves, hazmat suit) prevents it.'))
     ['withStyle(net.minecraft.ChatFormatting)'](medicalFormatting.RED)
 }
@@ -66,10 +71,10 @@ function medicalGoneMessage(medCondition) {
     .append(medicalComponent.literal('.'))['withStyle(net.minecraft.ChatFormatting)'](medicalFormatting.GREEN)
 }
 
-PlayerEvents.tick(event => {
-  const medPlayer = event.player
+// Once every MEDICAL_CONDITION_CHECK_TICKS of the player's ticks, tells them which conditions they caught or lost.
+function medicalNotify(medPlayer) {
   if (medPlayer.tickCount % MEDICAL_CONDITION_CHECK_TICKS != 0) return
-  const medUuid = String(medPlayer.getUUID())
+  const medUuid = String(medPlayer.getStringUuid())
   const medChanges = medicalConditionChanges(medPlayer, medicalKnownConditions[medUuid] || {})
   medicalKnownConditions[medUuid] = medChanges.now
   medChanges.caught.forEach(medCondition => {
@@ -78,8 +83,10 @@ PlayerEvents.tick(event => {
       ['withStyle(net.minecraft.ChatFormatting)'](medicalFormatting.RED), true)
   })
   medChanges.gone.forEach(medCondition => medPlayer.sendSystemMessage(medicalGoneMessage(medCondition)))
-})
+}
+
+PlayerEvents.tick(event => medicalNotify(event.player))
 
 PlayerEvents.loggedOut(event => {
-  delete medicalKnownConditions[String(event.player.getUUID())]
+  delete medicalKnownConditions[String(event.player.getStringUuid())]
 })

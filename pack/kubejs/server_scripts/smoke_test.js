@@ -941,7 +941,7 @@ const SMOKE_TEST_ASSERTIONS = [
       const medCancer = Java.loadClass('com.gregtechceu.gtceu.api.registry.GTRegistries').MEDICAL_CONDITIONS
         .get(smokeRL.parse('gtceu:carcinogen'))
       const medTracker = medicalGTCapabilities.getMedicalConditionTracker(medPlayer)
-      let medFresh, medCaught, medCaughtText, medCured, medGoneText
+      let medFresh, medCaught, medCaughtText, medKnownIds, medCured, medGoneText, medPoisonText
       try {
         medFresh = medicalConditionChanges(medPlayer, {})
         if (medFresh.caught.length != 0) throw 'a fresh player already has ' + Object.keys(medFresh.now)
@@ -952,6 +952,10 @@ const SMOKE_TEST_ASSERTIONS = [
         }
         medCaughtText = medicalCaughtMessage(medCaught.caught[0]).getString()
         if (medCaughtText.indexOf('Cancer') < 0 || medCaughtText.indexOf('RadAway') < 0) throw 'the caught message is: ' + medCaughtText
+        // The per-tick check runs (a fake player's messages go nowhere) and remembers the condition.
+        medicalNotify(medPlayer)
+        medKnownIds = Object.keys(medicalKnownConditions[String(medPlayer.getStringUuid())] || {})
+        if (medKnownIds.indexOf('gtceu:carcinogen') < 0) throw 'the tick check knows ' + medKnownIds + ', expected gtceu:carcinogen'
         // GT flags a cured condition and drops it on its next tick, as after a pill.
         medTracker.removeMedicalCondition(medCancer)
         medTracker.tick()
@@ -961,10 +965,15 @@ const SMOKE_TEST_ASSERTIONS = [
         }
         medGoneText = medicalGoneMessage(medCured.gone[0]).getString()
         if (medGoneText.indexOf('Cancer') < 0) throw 'the gone message is: ' + medGoneText
+        // Poisoning (from holding a poisonous material) has no pill and heals once the player isn't exposed.
+        medPoisonText = medicalCaughtMessage(Java.loadClass('com.gregtechceu.gtceu.api.registry.GTRegistries')
+          .MEDICAL_CONDITIONS.get(smokeRL.parse('gtceu:poison'))).getString()
+        if (medPoisonText.indexOf('No pill') < 0 || medPoisonText.indexOf('wears off') < 0) throw 'the poison message is: ' + medPoisonText
         return true
       } finally {
         medTracker.removeMedicalCondition(medCancer)
         medTracker.tick()
+        delete medicalKnownConditions[String(medPlayer.getStringUuid())]
       }
     }
   }
