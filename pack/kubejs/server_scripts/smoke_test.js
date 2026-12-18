@@ -453,6 +453,23 @@ const SMOKE_TEST_ASSERTIONS = [
     }
   },
   {
+    name: 'Building Gadgets 2 gadgets are made around an HV power unit and have EMC (building_gadgets.js)',
+    check: server => {
+      const gadgets = ['gadget_cut_paste', 'gadget_copy_paste', 'gadget_building', 'gadget_exchanging', 'gadget_destruction']
+      gadgets.forEach(gadget => {
+        if (server.recipeManager.byKey('buildinggadgets2:' + gadget).isPresent()) throw 'default recipe buildinggadgets2:' + gadget + ' still loaded'
+        const recipe = server.recipeManager.byKey('mcincremental:' + gadget)
+        if (!recipe.isPresent()) throw 'recipe mcincremental:' + gadget + ' is missing'
+        const usesPowerUnit = recipe.get().value().getIngredients().stream()
+          .anyMatch(ingredient => ingredient.test(Item.of('gtceu:hv_power_unit')))
+        if (!usesPowerUnit) throw 'recipe mcincremental:' + gadget + ' has no HV power unit'
+        if (!(smokeEmc('buildinggadgets2:' + gadget) > 0)) throw gadget + ' EMC is ' + smokeEmc('buildinggadgets2:' + gadget)
+      })
+      if (!server.recipeManager.byKey('buildinggadgets2:template_manager').isPresent()) throw 'template manager recipe is missing'
+      return true
+    }
+  },
+  {
     name: '#55 every registered item has EMC > 0, except the allow-list (SMOKE_ZERO_EMC_ITEMS)',
     check: server => {
       const zero = []
