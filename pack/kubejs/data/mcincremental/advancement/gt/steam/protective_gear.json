@@ -1,0 +1,41 @@
+{
+  "parent": "mcincremental:gt/steam/steel",
+  "display": {
+    "icon": {
+      "id": "gtceu:face_mask",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.steam.protective_gear.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.steam.protective_gear.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "face_mask": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:face_mask"
+          }
+        ]
+      }
+    },
+    "rubber_gloves": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:rubber_gloves"
+          }
+        ]
+      }
+    }
+  }
+}
