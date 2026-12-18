@@ -1,0 +1,31 @@
+{
+  "parent": "mcincremental:gt/mv/pyrolyse_oven",
+  "display": {
+    "icon": {
+      "id": "gtceu:activated_carbon_dust",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.mv.activated_carbon.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.mv.activated_carbon.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:activated_carbon_dust"
+          }
+        ]
+      }
+    }
+  }
+}

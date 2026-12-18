@@ -30,7 +30,7 @@ hash = "de30f0dad9de0a067b7b027bf7f085652beea08c7f46c9908c623482a69482da"
 
 [[files]]
 file = "kubejs/assets/mcincremental/lang/en_us.json"
-hash = "af063e145128dc03ae8004307b0143976e25503d2024e548d2008b9cc967cced"
+hash = "e2a6dca4de51528bb15ec545119d206bed5e36bdae0dbe0e86c852b0cba52a35"
 
 [[files]]
 file = "kubejs/client_scripts/hide_free_resources.js"
@@ -122,7 +122,7 @@ hash = "c09aafca9090234ad5814cb9abedce2e5b2f1251f930b38dd1f0fb3b9ca31a1f"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/hv/silicon_boule.json"
-hash = "91d78a6a0978d571913a6f434e9611779069f1a445122abaedb810c672fa0b3c"
+hash = "2d512892f1a45cdf28b0ed21f69985a1767a44effab3050595321d891adc4c9e"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/hv/stainless_steel.json"
@@ -245,6 +245,10 @@ file = "kubejs/data/mcincremental/advancement/gt/lv/muffler.json"
 hash = "35f1bacba406d55d71967272095b5d711be457bdeb724c35c323ea49d3ad35a6"
 
 [[files]]
+file = "kubejs/data/mcincremental/advancement/gt/mv/activated_carbon.json"
+hash = "b757e980112559648a0dad5da83fbec3430d5338a78eb15b963d4a289ed0c21d"
+
+[[files]]
 file = "kubejs/data/mcincremental/advancement/gt/mv/aluminium.json"
 hash = "320204d000c5f90b7972d1d3af8ce0ecacc49bc81677d9e966ae0544e8ab82de"
 
@@ -257,12 +261,24 @@ file = "kubejs/data/mcincremental/advancement/gt/mv/gallium_arsenide.json"
 hash = "6d9d3fad75afcea2ecb90c9ddd6f1637a586d5a35501b0ea1cdf8ec7f8b2dc24"
 
 [[files]]
+file = "kubejs/data/mcincremental/advancement/gt/mv/hazmat_suit.json"
+hash = "4480a8a744ff44e3c942514c45b53e060fa69bd1fb2c6f4874c324484ffcf900"
+
+[[files]]
 file = "kubejs/data/mcincremental/advancement/gt/mv/hull.json"
 hash = "620d7f1cab1632ec070d3b5ebfd3731e3b1c23d6f3fad4a0654d7a0499eaf24c"
 
 [[files]]
+file = "kubejs/data/mcincremental/advancement/gt/mv/mask_filter.json"
+hash = "890ad74036b1ed8112dd7c5ea211a376b64c0a11c6a0e60b3ef7eaf3ff6379f5"
+
+[[files]]
+file = "kubejs/data/mcincremental/advancement/gt/mv/polyvinyl_chloride.json"
+hash = "e54dddfc4d3681d23e36a989e6a178d4736b9a701f3d484cba7a1a9973587f5c"
+
+[[files]]
 file = "kubejs/data/mcincremental/advancement/gt/mv/pyrolyse_oven.json"
-hash = "8c74abc35c8bc82bdabeb9966aa65e27600d2b53381f6ad2381847a9a1db272f"
+hash = "82f8517f41df0a5b89a38dd7a6553391277c0e39b8e6ebf3df898f7a598b6ac9"
 
 [[files]]
 file = "kubejs/data/mcincremental/advancement/gt/root.json"
@@ -426,7 +442,7 @@ hash = "61f1333b39b3988241513cad064788da8e4cd5c296263fa0c735a705a858a66f"
 
 [[files]]
 file = "kubejs/server_scripts/smoke_test.js"
-hash = "d39681a43e51ddbf385132059e06acc2d7394accea574a51efa89bac26067d80"
+hash = "5a6aa202564e6ed9a6fdb186eaa0b4d5c72c0c4b14ea2bd7851c66704cc3fe7a"
 
 [[files]]
 file = "kubejs/server_scripts/villager_spawn_egg.js"

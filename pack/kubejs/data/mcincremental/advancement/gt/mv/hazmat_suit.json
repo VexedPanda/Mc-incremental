@@ -1,0 +1,61 @@
+{
+  "parent": "mcincremental:gt/mv/mask_filter",
+  "display": {
+    "icon": {
+      "id": "gtceu:hazmat_chestpiece",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.mcincremental.gt.mv.hazmat_suit.title"
+    },
+    "description": {
+      "translate": "advancements.mcincremental.gt.mv.hazmat_suit.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "headpiece": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:hazmat_headpiece"
+          }
+        ]
+      }
+    },
+    "chestpiece": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:hazmat_chestpiece"
+          }
+        ]
+      }
+    },
+    "leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:hazmat_leggings"
+          }
+        ]
+      }
+    },
+    "boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:hazmat_boots"
+          }
+        ]
+      }
+    }
+  }
+}
