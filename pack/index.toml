@@ -30,7 +30,7 @@ hash = "de30f0dad9de0a067b7b027bf7f085652beea08c7f46c9908c623482a69482da"
 
 [[files]]
 file = "kubejs/assets/mcincremental/lang/en_us.json"
-hash = "1f5171b91684c23cf0835f674e6a6a05960693e8ddba0f62a69492a036912f6f"
+hash = "acf7edb61f22609397bcd7aaf92cd96e731cc514f4679df196c1109b05f8a97f"
 
 [[files]]
 file = "kubejs/client_scripts/hide_free_resources.js"
@@ -522,7 +522,7 @@ metafile = true
 
 [[files]]
 file = "mods/mcincremental-prestige.pw.toml"
-hash = "8f25def94d09a30a76d98515d63648d12e418a82f046a1a2e282b0950ecb290a"
+hash = "7507ce140a30c3496b7d4461fa9ff40a42a7b0e7fcdbce60fbd0b3e6fd9e4c41"
 metafile = true
 
 [[files]]
